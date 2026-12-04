@@ -4,13 +4,17 @@
  * Todas las operaciones de escritura hacia Supabase.
  * Cada función tiene try/catch silencioso: si Supabase falla,
  * la app sigue funcionando con normalidad y retorna null.
+ *
+ * Con TELEMETRIA_ACTIVA apagada (ver data/funciones.js) ninguna de estas
+ * funciones escribe: devuelven lo mismo que cuando Supabase falla (null, false
+ * o nada), un camino que el resto de la app ya sabe recorrer.
  */
 
 import { supabase } from '../lib/supabase'
 import { logError } from '../lib/logger'
 import useGameStore, { DEMO_MODE } from '../store/useGameStore'
 import { MIN_SCORE_TO_PASS } from '../data/gameConfig'
-import { REGISTRO_ACTIVO } from '../data/funciones'
+import { REGISTRO_ACTIVO, TELEMETRIA_ACTIVA } from '../data/funciones'
 
 // ── Participantes ────────────────────────────────────────────────
 
@@ -31,6 +35,7 @@ import { REGISTRO_ACTIVO } from '../data/funciones'
  */
 export async function createParticipant(firstName, lastName, cohort = 'free', registro = {}) {
   if (DEMO_MODE) return 'demo-user'
+  if (!TELEMETRIA_ACTIVA) return null
   // Registro apagado (ver data/funciones.js): si llega a crearse un
   // participante —p. ej. al recuperar uno huérfano—, nace sin datos personales.
   if (!REGISTRO_ACTIVO) {
@@ -85,7 +90,7 @@ export async function saveParticipantRegistration(
   participantId,
   { name, age, residence, district, country } = {},
 ) {
-  if (!participantId || DEMO_MODE || !REGISTRO_ACTIVO) return false
+  if (!participantId || DEMO_MODE || !REGISTRO_ACTIVO || !TELEMETRIA_ACTIVA) return false
   try {
     const { error } = await supabase
       .from('participant_registration_updates')
@@ -173,7 +178,7 @@ let sesionTrasRecuperar = null
  * Crea una sesión nueva y retorna su ID.
  */
 export async function startSession(participantId, reintento = false) {
-  if (DEMO_MODE) return null
+  if (DEMO_MODE || !TELEMETRIA_ACTIVA) return null
   const sessionId = crypto.randomUUID()
   try {
     const { error } = await supabase
@@ -215,7 +220,7 @@ export async function startSession(participantId, reintento = false) {
 const endedSessions = new Set()
 
 export async function endSession(sessionId, startedAtMs) {
-  if (!sessionId || DEMO_MODE) return
+  if (!sessionId || DEMO_MODE || !TELEMETRIA_ACTIVA) return
   if (endedSessions.has(sessionId)) return
   endedSessions.add(sessionId)
   try {
@@ -241,7 +246,7 @@ export async function endSession(sessionId, startedAtMs) {
  * @param {{ id: string|number, title: string }} lesson
  */
 export async function startLessonAttempt(participantId, sessionId, lesson, reintento = false) {
-  if (DEMO_MODE) return null
+  if (DEMO_MODE || !TELEMETRIA_ACTIVA) return null
   const attemptId = crypto.randomUUID()
   try {
     const { error } = await supabase
@@ -281,7 +286,7 @@ export async function startLessonAttempt(participantId, sessionId, lesson, reint
  * @param {number} xpEarned
  */
 export async function completeLessonAttempt(attemptId, startedAtMs, score, stars, xpEarned) {
-  if (!attemptId || DEMO_MODE) return
+  if (!attemptId || DEMO_MODE || !TELEMETRIA_ACTIVA) return
   try {
     const durationSeconds = Math.round((Date.now() - startedAtMs) / 1000)
 
@@ -320,7 +325,7 @@ export async function logExerciseResponse(
   exerciseStartedAtMs,
   reintento = false
 ) {
-  if (!participantId || DEMO_MODE) return
+  if (!participantId || DEMO_MODE || !TELEMETRIA_ACTIVA) return
   try {
     const responseTimeSec = parseFloat(
       ((Date.now() - exerciseStartedAtMs) / 1000).toFixed(2)
@@ -373,7 +378,7 @@ async function hashText(text) {
  * @param {string} consentText - texto mostrado, para calcular hash de auditoría
  */
 export async function saveConsent(participantId, consentVersion, consentText) {
-  if (DEMO_MODE) return
+  if (DEMO_MODE || !TELEMETRIA_ACTIVA) return
   try {
     const hashedText = await hashText(consentText)
     const { error } = await supabase.from('consent_records').insert({
@@ -408,7 +413,7 @@ export async function saveQuestionnaireResponse(
   itemCode,
   { valueNumeric = null, valueText = null, valueOther = null, responseTimeMs = null } = {}
 ) {
-  if (DEMO_MODE) return
+  if (DEMO_MODE || !TELEMETRIA_ACTIVA) return
   try {
     const { error } = await supabase.rpc('save_questionnaire_response', {
       p_participant_id: participantId,
@@ -437,7 +442,7 @@ export async function saveQuestionnaireResponse(
  * con now(), no el reloj del dispositivo, que puede venir corrido.
  */
 async function markMilestone(participantId, milestone) {
-  if (DEMO_MODE) return
+  if (DEMO_MODE || !TELEMETRIA_ACTIVA) return
   try {
     const { error } = await supabase.rpc('mark_intervention_milestone', {
       p_participant_id: participantId,

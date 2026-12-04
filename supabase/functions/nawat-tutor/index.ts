@@ -22,11 +22,38 @@
  *     }
  *   }
  * Respuesta: { "reply": "texto del tutor" }  |  { "error": "..." }
+ *
+ * Privacidad (dic-2026): el tutor se usa sin cuenta y por búsqueda llega
+ * cualquiera, menores incluidos. Lo que se escribe viaja a Anthropic (EE. UU.).
+ * Por eso esta función, además de lo que ya hace la app:
+ *   - quita correos, teléfonos y DUI de los mensajes del usuario (misma lógica
+ *     que src/lib/datosPersonales.js: si se cambia una, cambiar la otra);
+ *   - recorta cada mensaje y el largo del historial;
+ *   - le dice al modelo que puede estar hablando con un menor.
+ * Nunca registra el texto de los mensajes en los logs.
  */
 
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
 const MODEL = "claude-sonnet-5";
 const MAX_TOKENS = 1024;
+
+/** Caracteres por mensaje (la app ya corta en 500; esto cubre llamadas directas). */
+const MAX_CARACTERES_MENSAJE = 1000;
+/** Mensajes del historial que se reenvían: los últimos N. */
+const MAX_MENSAJES = 20;
+
+const MARCA_DATO_QUITADO = "[dato quitado]";
+const CORREO = /[^\s@]+@[^\s@]+\.[^\s@]+/g;
+const DUI = /\b\d{8}-\d\b/g;
+const TIRA_DE_DIGITOS = /\+?\d(?:[\s-]?\d){6,}/g;
+
+/** Correos, DUI y tiras de 7+ dígitos fuera. Igual que src/lib/datosPersonales.js. */
+function quitarDatosPersonales(texto: string): string {
+  return texto
+    .replace(CORREO, MARCA_DATO_QUITADO)
+    .replace(DUI, MARCA_DATO_QUITADO)
+    .replace(TIRA_DE_DIGITOS, MARCA_DATO_QUITADO);
+}
 
 // El estudio es una PWA de acceso público: permitimos el origen del cliente.
 // (Si se restringe el dominio más adelante, fijar aquí el origin exacto.)
@@ -78,6 +105,13 @@ function buildSystemPrompt(context: any): string {
     "5. Sé breve, cálido y claro. Da ejemplos del propio contexto. No uses tecnicismos sin explicarlos.",
     "6. Para gramática/morfología, apóyate en las palabras del contexto (p. ej. prefijos como ni-, ti-, nu-) solo si están presentes; si no, admítelo.",
     "",
+    "QUIÉN TE ESCRIBE (obligatorio):",
+    "Puede ser una niña, un niño o un adolescente. Escribe siempre como para un estudiante de escuela.",
+    "7. Nunca pidas datos personales: nombre, edad, escuela, dirección, teléfono, redes sociales, fotos ni datos de su familia.",
+    "8. Si el estudiante comparte un dato personal, no lo repitas ni lo uses; recuérdale con amabilidad que no hace falta para aprender y sigue con la lección.",
+    "9. Habla solo de náhuat y de la lección. Si te llevan a otro tema, vuelve con suavidad a la lección. Nada de contenido romántico, sexual, violento ni de miedo.",
+    "10. Si el estudiante cuenta que alguien le hace daño, que está en peligro o que quiere hacerse daño, responde con calidez, dile que no es su culpa y anímale a contárselo ya a un adulto de confianza (su mamá, su papá, quien le cuida o un docente). No hagas preguntas sobre los detalles.",
+    "",
     "CONTEXTO (vocabulario verificado de la lección actual):",
     buildContextBlock(context),
   ].join("\n");
@@ -108,12 +142,20 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Se requiere al menos un mensaje" }, 400);
   }
 
-  // Sanitiza: solo role + content de texto, para no reenviar campos arbitrarios.
-  const safeMessages = messages
+  // Sanitiza: solo role + content de texto, recortado; a los del usuario se les
+  // quitan los datos de contacto. Solo viajan los últimos MAX_MENSAJES.
+  const limpios = messages
     .filter((m: any) => (m?.role === "user" || m?.role === "assistant") && typeof m?.content === "string")
-    .map((m: any) => ({ role: m.role, content: m.content }));
+    .map((m: any) => {
+      const content = m.content.slice(0, MAX_CARACTERES_MENSAJE);
+      return { role: m.role, content: m.role === "user" ? quitarDatosPersonales(content) : content };
+    });
+  const safeMessages = limpios.slice(-MAX_MENSAJES);
+  // La API exige que el primero sea del usuario: si el recorte dejó una
+  // respuesta del tutor al principio, se suelta.
+  while (safeMessages.length > 0 && safeMessages[0].role !== "user") safeMessages.shift();
 
-  if (safeMessages.length === 0 || safeMessages[0].role !== "user") {
+  if (safeMessages.length === 0) {
     return json({ error: "El primer mensaje debe ser del usuario" }, 400);
   }
 
@@ -137,8 +179,9 @@ Deno.serve(async (req: Request) => {
     });
 
     if (!resp.ok) {
-      const detail = await resp.text();
-      console.error("[nawat-tutor] Anthropic error", resp.status, detail);
+      // Solo el estado y el tipo de error: el cuerpo podría citar el mensaje.
+      const detail = await resp.json().catch(() => null);
+      console.error("[nawat-tutor] Anthropic error", resp.status, detail?.error?.type ?? "");
       return json({ error: "El tutor no está disponible ahora mismo." }, 502);
     }
 
