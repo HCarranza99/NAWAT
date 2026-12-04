@@ -8,6 +8,7 @@ import { computeStars, MIN_SCORE_TO_PASS } from '../data/gameConfig'
 import { useSections } from '../hooks/useSections'
 import { findNextLesson, rutaDeLaLeccion } from '../lib/lessonPath'
 import { debeOfrecerCuenta } from '../lib/ofertaDeCuenta'
+import { TELEMETRIA_ACTIVA } from '../data/funciones'
 
 function ResultStat({ icon: Icon, value, label, tone = 'text-[#1f7a57]' }) {
   return (
@@ -44,9 +45,11 @@ export default function ResultScreen() {
    * hubo recompensa antes de pedir nada, y quien llegó hasta aquí es el que
    * vale la pena describir. `entrySurveyDismissed` queda puesto al pasar por
    * ella, así que no vuelve a aparecer. Sin participante no se ofrece: las
-   * respuestas cuelgan de participant_id y quedarían huérfanas.
+   * respuestas cuelgan de participant_id y quedarían huérfanas. Con la
+   * telemetría apagada tampoco (ver data/funciones.js): no se guardaría.
    */
-  const encuestaPendiente = passed && !entrySurveyDismissed && Boolean(participantId) && !DEMO_MODE
+  const encuestaPendiente =
+    TELEMETRIA_ACTIVA && passed && !entrySurveyDismissed && Boolean(participantId) && !DEMO_MODE
 
   /**
    * ¿Acaba de completar su primer módulo de peso? Es cuando perder el avance

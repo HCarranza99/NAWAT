@@ -31,11 +31,13 @@
  *
  * LO QUE NO SE MANDA
  * Nada escrito por el usuario: ni respuestas, ni nombre, ni texto de encuestas.
+ * Y con la telemetría apagada (ver data/funciones.js), tampoco el participante.
  * Solo el ámbito, el código de error y qué versión de la app lo produjo. Lo
  * prometido en src/data/privacidad.js tiene que seguir siendo cierto.
  */
 import { supabase } from './supabase'
 import { STORAGE_KEY } from '../store/useGameStore'
+import { TELEMETRIA_ACTIVA } from '../data/funciones'
 
 /** Cuántas veces se registra el mismo scope+code antes de callar. */
 const TOPE_POR_CLAVE = 3
@@ -108,7 +110,8 @@ function enviar(fila) {
       .from('error_log')
       .insert({
         ...fila,
-        participant_id: participanteActual(),
+        // Con la telemetría apagada el error no se liga a nadie.
+        participant_id: TELEMETRIA_ACTIVA ? participanteActual() : null,
         app_version: __APP_VERSION__,
         user_agent: recortar(globalThis.navigator?.userAgent, 300),
         url: recortar(globalThis.location?.pathname, 200),
