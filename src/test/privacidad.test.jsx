@@ -98,7 +98,7 @@ describe('el texto del aviso', () => {
 
   it('no dice que el identificador del uso es anónimo cuando puede estar ligado a una cuenta', () => {
     expect(TODO).not.toMatch(/no dice quién sos/i)
-    expect(seccion('que')).toMatch(/puede estar asociado a ella/)
+    expect(seccion('que')).toMatch(/puede estar asociado a tu cuenta/)
     expect(seccion('que')).toMatch(/ya no registramos cómo usa la app nadie/)
   })
 
@@ -106,7 +106,7 @@ describe('el texto del aviso', () => {
     // El cambio se escribió el 4-dic-2026, pero producción siguió con el build
     // del 1-nov hasta el 14-dic-2026 y hubo registros hasta el 11-dic. El aviso
     // anterior decía "desde diciembre" y hablaba solo del uso "antes de noviembre".
-    expect(seccion('que')).toMatch(/hasta el 14 de diciembre de 2026/)
+    expect(seccion('que')).toMatch(/antes del 14 de diciembre de 2026, conservamos el registro de cómo la usaste hasta esa fecha/)
     expect(seccion('que')).toMatch(/Desde el 14 de diciembre de 2026 ya no registramos/)
     expect(TODO).not.toMatch(/Desde diciembre de 2026/)
     expect(TODO).not.toMatch(/Si usaste la app antes de noviembre/)
@@ -120,6 +120,16 @@ describe('el texto del aviso', () => {
     // supabase.auth.signOut() no borra el token si no llega al servidor: el
     // aviso no puede prometer que se borra siempre al cerrar sesión.
     expect(que).toMatch(/sin conexión, puede quedarse guardada/)
+  })
+
+  it('cuenta el borrado del 14 de diciembre y la copia anonimizada', () => {
+    // El 14-dic-2026 se borraron de producción la cohorte de la tesis y la
+    // cohorte libre sin cuenta, tras exportarlas anonimizadas.
+    const que = seccion('que')
+    expect(que).toMatch(/El 14 de diciembre de 2026 borramos el registro de uso/)
+    expect(que).toMatch(/copia anonimizada/)
+    expect(que).toMatch(/Las de quienes no tenían cuenta se borraron el 14 de diciembre de 2026/)
+    expect(TODO).not.toMatch(/PENDIENTE/)
   })
 
   it('menciona la encuesta de entrada', () => {
