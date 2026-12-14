@@ -8,6 +8,7 @@
  */
 
 import { supabase } from '../lib/supabase'
+import { TUTOR_ACTIVO } from '../data/funciones'
 
 /** Extrae el vocabulario verificado de la lección como contexto para el tutor. */
 function buildContext(lesson) {
@@ -38,6 +39,9 @@ function buildContext(lesson) {
  * @throws si la función falla (el llamador muestra un mensaje amable)
  */
 export async function askTutor(lesson, messages) {
+  // Red de seguridad: con el tutor apagado (ver data/funciones.js) nada sale
+  // hacia la edge function, aunque alguna pantalla llegara a llamar esto.
+  if (!TUTOR_ACTIVO) throw new Error('El tutor está desactivado.')
   const { data, error } = await supabase.functions.invoke('nawat-tutor', {
     body: { context: buildContext(lesson), messages },
   })

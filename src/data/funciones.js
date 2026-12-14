@@ -20,3 +20,41 @@ export const REGISTRO_ACTIVO = false
 
 /** Tabla de clasificación en Logros y su interruptor en Perfil. */
 export const CLASIFICACION_VISIBLE = false
+
+/**
+ * Telemetría por persona: sesiones, intentos de lección, respuestas a
+ * ejercicios, cuestionarios, consentimiento e hitos del estudio.
+ *
+ * Apagada el 4-dic-2026. Con el registro apagado ya no nacían participantes
+ * nuevos, pero quien tenía uno de antes (cohorte 'free', que admitía desde 10
+ * años) seguía generando sesiones: 70 en noviembre. Esa cohorte no tiene hoy
+ * cómo saber quién es menor, así que se deja de recoger para todos.
+ *
+ * Con esto apagado:
+ *   - services/analytics.js no escribe nada en Supabase;
+ *   - la encuesta de entrada no se ofrece (ver ResultScreen);
+ *   - user_profiles no recibe participant_id: no se crean enlaces nuevos entre
+ *     una cuenta y un participante, y los que existen no se tocan desde acá;
+ *   - error_log ya no lleva el participante.
+ *
+ * El uso se mide ahora en agregado y sin identificadores (Vercel Web Analytics,
+ * ver main.jsx). Volver a encender esto exige reescribir antes el aviso de
+ * privacidad (src/data/privacidad.js).
+ */
+export const TELEMETRIA_ACTIVA = false
+
+/**
+ * Tutor de IA dentro de la lección (TutorChat → edge function nawat-tutor →
+ * Anthropic, en EE. UU.).
+ *
+ * Apagado el 14-dic-2026 hasta que existan la confirmación de edad y un
+ * limitador de uso. Se usa sin cuenta, por búsqueda llegan menores, y lo que
+ * escriben sale del país; además casi no se usaba. Con esto apagado ninguna
+ * pantalla muestra el tutor y services/tutor.js no llama a la función. El
+ * código se queda para poder volver a encenderlo.
+ *
+ * Volver a encenderlo exige, antes: publicar la edge function del repo (la de
+ * producción se quita al apagarlo), y devolver al aviso de privacidad
+ * (src/data/privacidad.js) el envío a Anthropic.
+ */
+export const TUTOR_ACTIVO = false

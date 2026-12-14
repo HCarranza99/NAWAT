@@ -1,12 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import './styles/tailwind.css'
 import App from './App.jsx'
 import { vigilarActualizaciones } from './lib/actualizacion'
+import { limpiarEvento } from './lib/medicion'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    {/* Visitas en agregado, sin cookies ni identificadores (ver lib/medicion.js) */}
+    <Analytics beforeSend={limpiarEvento} />
   </StrictMode>,
 )
 

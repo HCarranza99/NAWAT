@@ -14,6 +14,12 @@ import { ENTRY_SURVEY_ITEMS } from '../data/questionnaires'
 
 const saveQuestionnaireResponse = vi.fn().mockResolvedValue(undefined)
 
+// Prueba la telemetría ENCENDIDA a propósito: es el código que vuelve a correr
+// si algún día se reactiva. Con ella apagada, ver telemetriaApagada.test.js.
+vi.mock('../data/funciones', async (importOriginal) => ({
+  ...(await importOriginal()),
+  TELEMETRIA_ACTIVA: true,
+}))
 vi.mock('../services/analytics', () => ({
   saveQuestionnaireResponse: (...args) => saveQuestionnaireResponse(...args),
   createParticipant: vi.fn().mockResolvedValue('mock-participant'),

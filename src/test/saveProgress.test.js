@@ -10,6 +10,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const upsert = vi.fn()
 const getUser = vi.fn()
 
+// Prueba la telemetría ENCENDIDA a propósito: es el código que vuelve a correr
+// si algún día se reactiva. Con ella apagada, ver telemetriaApagada.test.js.
+vi.mock('../data/funciones', async (importOriginal) => ({
+  ...(await importOriginal()),
+  TELEMETRIA_ACTIVA: true,
+}))
 vi.mock('../lib/supabase', () => ({
   supabase: {
     auth: { getUser: (...a) => getUser(...a) },
