@@ -18,8 +18,11 @@ import {
   CLAUSULA_CORTA,
   CONTACTO_DATOS,
   DIAS_HABILES_RESPUESTA,
+  DOMICILIO_RESPONSABLE,
   INTRO,
   MESES_INACTIVIDAD_PARA_BORRADO,
+  NIT_RESPONSABLE,
+  RAZON_SOCIAL,
   RESPONSABLE,
   SECCIONES,
 } from '../data/privacidad'
@@ -66,6 +69,15 @@ describe('el texto del aviso', () => {
     expect(seccion('responsable')).toContain(RESPONSABLE)
     expect(INTRO).toContain(RESPONSABLE)
     expect(TODO).not.toMatch(/una persona, no una empresa/i)
+  })
+
+  it('identifica al responsable con razón social, NIT y domicilio (art. 24)', () => {
+    const responsable = seccion('responsable')
+    expect(responsable).toContain(RAZON_SOCIAL)
+    expect(responsable).toContain(`NIT ${NIT_RESPONSABLE}`)
+    expect(NIT_RESPONSABLE).toMatch(/^\d{4}-\d{6}-\d{3}-\d$/)
+    expect(DOMICILIO_RESPONSABLE).toMatch(/Chalatenango/)
+    expect(responsable).toContain(`con domicilio en ${DOMICILIO_RESPONSABLE}`)
   })
 
   it('dice quién más trata los datos y que salen del país', () => {
