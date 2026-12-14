@@ -82,7 +82,7 @@ describe('el texto del aviso', () => {
 
   it('dice quién más trata los datos y que salen del país', () => {
     const donde = seccion('donde')
-    for (const proveedor of ['Supabase', 'Vercel', 'Google', 'Anthropic', 'PayPal']) {
+    for (const proveedor of ['Supabase', 'Vercel', 'Google', 'PayPal']) {
       expect(donde).toContain(proveedor)
     }
     expect(donde).toMatch(/Estados Unidos/)
@@ -102,10 +102,12 @@ describe('el texto del aviso', () => {
     expect(seccion('que')).toMatch(/ya no registramos cómo usa la app nadie/)
   })
 
-  it('el tutor: dice que va a Anthropic y que Anthropic lo conserva', () => {
-    const queNo = seccion('que_no')
-    expect(queNo).toMatch(/Anthropic lo conserva por un tiempo limitado/)
-    expect(queNo).toMatch(/quita correos, teléfonos y números de DUI/)
+  it('con el tutor apagado no dice que hoy se manda nada a Anthropic', () => {
+    // TUTOR_ACTIVO está en false (ver data/funciones.js). Si se enciende, esta
+    // prueba obliga a volver a contar en el aviso a dónde va lo que se escribe.
+    expect(TODO).not.toMatch(/Anthropic/)
+    expect(seccion('que_no')).toMatch(/tutor de IA está desactivado/)
+    expect(seccion('que_no')).toMatch(/actualizaremos este aviso/)
   })
 
   it('da el plazo de respuesta de las solicitudes', () => {

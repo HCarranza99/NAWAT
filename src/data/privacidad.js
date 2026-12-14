@@ -16,7 +16,9 @@
  *     el 4-dic-2026. 20 de esos participantes están enlazados a una cuenta;
  *   - `error_log`: ámbito, versión, ruta y navegador, sin participante;
  *   - visitas en agregado con Vercel Web Analytics (ver lib/medicion.js);
- *   - lo escrito al tutor, que pasa por Supabase hacia Anthropic sin guardarse.
+ *   - nada al tutor de IA: está apagado desde el 14-dic-2026 (TUTOR_ACTIVO en
+ *     data/funciones.js). Antes de encenderlo, volver a contar acá y en el
+ *     aviso que lo escrito pasa por Supabase hacia Anthropic.
  * Nombre, edad y lugar ya no se piden (ver data/funciones.js) y se borraron de
  * `participants` y `user_profiles`.
  *
@@ -69,7 +71,7 @@ export const DIAS_HABILES_RESPUESTA = 20
 export const MESES_INACTIVIDAD_PARA_BORRADO = 24
 
 /** Versión del aviso. Subirla cuando cambie algo de fondo, no una coma. */
-export const VERSION_AVISO = '2026-12-04'
+export const VERSION_AVISO = '2026-12-14'
 
 const DOMICILIO = DOMICILIO_RESPONSABLE ? `, con domicilio en ${DOMICILIO_RESPONSABLE}` : ''
 
@@ -115,7 +117,7 @@ export const SECCIONES = [
     titulo: 'Quién más los trata, y dónde',
     parrafos: [
       'Para funcionar, la app usa servicios de otras empresas, que tratan tus datos por encargo nuestro. Todas están fuera de El Salvador, principalmente en Estados Unidos.',
-      'Supabase guarda la base de datos y las cuentas. Vercel aloja la app y cuenta las visitas. Google te deja entrar con tu cuenta de Google, si elegís hacerlo. Anthropic recibe lo que le escribís al tutor de IA para poder responderte. PayPal procesa las donaciones en su propia página.',
+      'Supabase guarda la base de datos y las cuentas. Vercel aloja la app y cuenta las visitas. Google te deja entrar con tu cuenta de Google, si elegís hacerlo. PayPal procesa las donaciones en su propia página.',
       'Como en cualquier sitio web, estos servicios ven la dirección IP desde la que te conectás.',
     ],
   },
@@ -126,7 +128,7 @@ export const SECCIONES = [
       'Ya no pedimos tu nombre, tu edad ni dónde vivís. Los que se habían dado en el registro los borramos en noviembre de 2026, y también se borran de este dispositivo al abrir la app.',
       'No usamos rastreadores de publicidad ni vendemos datos a nadie.',
       'Si donás, el pago lo maneja PayPal en su propia página: nosotros nunca vemos tu tarjeta ni tus datos bancarios.',
-      'Lo que le escribís al tutor de IA no lo guardamos. Se manda a Anthropic para que te responda, y Anthropic lo conserva por un tiempo limitado según sus propias condiciones. Antes de enviarlo, la app quita correos, teléfonos y números de DUI, pero lo mejor es no escribir datos personales.',
+      'El tutor de IA está desactivado por ahora, así que la app no le manda a nadie nada de lo que escribís. Antes de volver a activarlo actualizaremos este aviso.',
     ],
   },
   {
@@ -161,7 +163,6 @@ export const SECCIONES = [
     titulo: 'Si tenés menos de 18',
     parrafos: [
       'La app no te pide ningún dato personal para aprender. Si querés crear una cuenta con tu correo, contale primero a tu mamá, papá o a quien te cuide.',
-      'Al tutor de IA no le escribas tu nombre, tu escuela, dónde vivís ni tu teléfono: no hacen falta para aprender.',
       'Si esa persona prefiere que borremos tu cuenta, que nos escriba y lo hacemos sin preguntar nada más.',
     ],
   },
