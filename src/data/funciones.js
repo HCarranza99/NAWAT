@@ -42,3 +42,19 @@ export const CLASIFICACION_VISIBLE = false
  * privacidad (src/data/privacidad.js).
  */
 export const TELEMETRIA_ACTIVA = false
+
+/**
+ * Tutor de IA dentro de la lección (TutorChat → edge function nawat-tutor →
+ * Anthropic, en EE. UU.).
+ *
+ * Apagado el 14-dic-2026 hasta que existan la confirmación de edad y un
+ * limitador de uso. Se usa sin cuenta, por búsqueda llegan menores, y lo que
+ * escriben sale del país; además casi no se usaba. Con esto apagado ninguna
+ * pantalla muestra el tutor y services/tutor.js no llama a la función. El
+ * código se queda para poder volver a encenderlo.
+ *
+ * Volver a encenderlo exige, antes: publicar la edge function del repo (la de
+ * producción se quita al apagarlo), y devolver al aviso de privacidad
+ * (src/data/privacidad.js) el envío a Anthropic.
+ */
+export const TUTOR_ACTIVO = false
