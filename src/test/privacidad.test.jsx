@@ -17,14 +17,24 @@ import PrivacyNotice from '../components/PrivacyNotice'
 import {
   CLAUSULA_CORTA,
   CONTACTO_DATOS,
+  DIAS_HABILES_RESPUESTA,
+  DOMICILIO_RESPONSABLE,
+  INTRO,
   MESES_INACTIVIDAD_PARA_BORRADO,
+  NIT_RESPONSABLE,
+  RAZON_SOCIAL,
+  RESPONSABLE,
   SECCIONES,
 } from '../data/privacidad'
 
+/** Todo el texto del aviso, junto. */
+const TODO = [INTRO, ...SECCIONES.flatMap((s) => s.parrafos)].join(' ')
+const seccion = (id) => SECCIONES.find((s) => s.id === id).parrafos.join(' ')
+
 describe('el texto del aviso', () => {
-  it('cubre los seis temas que la persona necesita saber', () => {
+  it('cubre los ocho temas que la persona necesita saber', () => {
     expect(SECCIONES.map((s) => s.id)).toEqual([
-      'que', 'que_no', 'para_que', 'cuanto', 'derechos', 'menores',
+      'responsable', 'que', 'donde', 'que_no', 'para_que', 'cuanto', 'derechos', 'menores',
     ])
     // Ninguna sección vacía: una sección con título y sin cuerpo es peor que
     // no tenerla, porque aparenta cubrir algo.
@@ -52,6 +62,56 @@ describe('el texto del aviso', () => {
     // el aviso antes de que quede mintiendo.
     const queNo = SECCIONES.find((s) => s.id === 'que_no').parrafos.join(' ')
     expect(queNo).toMatch(/ya no pedimos tu nombre, tu edad ni dónde vivís/i)
+  })
+
+  it('nombra a D Studio como responsable, y no dice que la hace una persona', () => {
+    expect(RESPONSABLE).toBe('D Studio, S.A.S. de C.V.')
+    expect(seccion('responsable')).toContain(RESPONSABLE)
+    expect(INTRO).toContain(RESPONSABLE)
+    expect(TODO).not.toMatch(/una persona, no una empresa/i)
+  })
+
+  it('identifica al responsable con razón social, NIT y domicilio (art. 24)', () => {
+    const responsable = seccion('responsable')
+    expect(responsable).toContain(RAZON_SOCIAL)
+    expect(responsable).toContain(`NIT ${NIT_RESPONSABLE}`)
+    expect(NIT_RESPONSABLE).toMatch(/^\d{4}-\d{6}-\d{3}-\d$/)
+    expect(DOMICILIO_RESPONSABLE).toMatch(/Chalatenango/)
+    expect(responsable).toContain(`con domicilio en ${DOMICILIO_RESPONSABLE}`)
+  })
+
+  it('dice quién más trata los datos y que salen del país', () => {
+    const donde = seccion('donde')
+    for (const proveedor of ['Supabase', 'Vercel', 'Google', 'PayPal']) {
+      expect(donde).toContain(proveedor)
+    }
+    expect(donde).toMatch(/Estados Unidos/)
+    expect(donde).toMatch(/dirección IP/)
+  })
+
+  it('no dice que ya no queda ningún nombre: Google entrega el nombre y la foto', () => {
+    // En auth.users quedan el nombre y la foto de quien entró con Google. El
+    // aviso de noviembre decía que los nombres "se borraron de Supabase".
+    expect(seccion('que')).toMatch(/Google nos entrega además tu nombre y tu foto/)
+    expect(TODO).not.toMatch(/se borraron de Supabase/i)
+  })
+
+  it('no dice que el identificador del uso es anónimo cuando puede estar ligado a una cuenta', () => {
+    expect(TODO).not.toMatch(/no dice quién sos/i)
+    expect(seccion('que')).toMatch(/puede estar asociado a ella/)
+    expect(seccion('que')).toMatch(/ya no registramos cómo usa la app nadie/)
+  })
+
+  it('con el tutor apagado no dice que hoy se manda nada a Anthropic', () => {
+    // TUTOR_ACTIVO está en false (ver data/funciones.js). Si se enciende, esta
+    // prueba obliga a volver a contar en el aviso a dónde va lo que se escribe.
+    expect(TODO).not.toMatch(/Anthropic/)
+    expect(seccion('que_no')).toMatch(/tutor de IA está desactivado/)
+    expect(seccion('que_no')).toMatch(/actualizaremos este aviso/)
+  })
+
+  it('da el plazo de respuesta de las solicitudes', () => {
+    expect(seccion('derechos')).toContain(`${DIAS_HABILES_RESPUESTA} días hábiles`)
   })
 
   it('no promete una tabla de clasificación con nombres', () => {
@@ -89,7 +149,7 @@ describe('la cláusula dentro del registro', () => {
     fireEvent.click(resumen)
     expect(details.open).toBe(true)
 
-    // Y con el aviso abierto, están los seis títulos.
+    // Y con el aviso abierto, están todos los títulos.
     for (const s of SECCIONES) {
       expect(screen.getByText(s.titulo)).toBeInTheDocument()
     }

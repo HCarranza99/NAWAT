@@ -3,7 +3,7 @@ import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react'
 
 import Torogoz from '../components/ui/Torogoz'
 import TorogozBadge from '../components/ui/TorogozBadge'
-import { SECCIONES, CONTACTO_DATOS, VERSION_AVISO } from '../data/privacidad'
+import { SECCIONES, CONTACTO_DATOS, INTRO, VERSION_AVISO } from '../data/privacidad'
 
 /**
  * Aviso de privacidad — /privacidad
@@ -62,8 +62,7 @@ export default function PrivacyScreen() {
         </div>
 
         <p className="text-[0.95rem] font-medium leading-relaxed text-[#3d4a44]">
-          Sin letra chiquita. Esta app la hace una persona, no una empresa, y lo único
-          que se recoge es lo que hace falta para saber si el curso sirve.
+          {INTRO}
         </p>
 
         {SECCIONES.map((seccion) => (

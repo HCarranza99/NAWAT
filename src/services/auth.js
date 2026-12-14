@@ -9,7 +9,7 @@
 import { supabase } from '../lib/supabase'
 import { logError } from '../lib/logger'
 import { PHASES, STUDY_OPEN } from '../store/useGameStore'
-import { REGISTRO_ACTIVO } from '../data/funciones'
+import { REGISTRO_ACTIVO, TELEMETRIA_ACTIVA } from '../data/funciones'
 
 // ── Autenticación ─────────────────────────────────────────────────
 
@@ -140,7 +140,10 @@ function datosDeRegistro(state) {
 function gameStateToProfile(userId, state) {
   return {
     id: userId,
-    participant_id: state.participantId ?? null,
+    // Con la telemetría apagada el campo ni se manda: el upsert no crea un
+    // enlace nuevo entre la cuenta y un participante, y tampoco borra el que
+    // ya exista (eso es una decisión sobre datos, no de la app).
+    ...(TELEMETRIA_ACTIVA ? { participant_id: state.participantId ?? null } : {}),
     // Identidad del registro de entrada. Se guarda con la cuenta porque
     // `participants` no es legible desde el cliente (solo INSERT para anon),
     // así que esta es la única forma de reconstruirla al iniciar sesión en
@@ -213,7 +216,7 @@ export async function saveProgressToCloud(gameState) {
     // Si el participant_id persistido no existe en `participants` (FK, 23503) —
     // p. ej. estado local heredado de un build anterior — reintenta sin el
     // enlace: lo importante es no perder el progreso del usuario (xp, secciones, srs).
-    if (result.error?.code === '23503') {
+    if (TELEMETRIA_ACTIVA && result.error?.code === '23503') {
       result = await supabase
         .from('user_profiles')
         .upsert({ ...profile, participant_id: null }, { onConflict: 'id' })

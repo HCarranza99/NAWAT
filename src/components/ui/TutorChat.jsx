@@ -1,13 +1,21 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Sparkles, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Send, ShieldAlert, Sparkles, X } from 'lucide-react'
 
 import Torogoz from './Torogoz'
 import { askTutor } from '../../services/tutor'
+import { MAX_CARACTERES_MENSAJE, quitarDatosPersonales } from '../../lib/datosPersonales'
 
 /**
  * Panel de chat del tutor de IA, anclado a la lección actual.
  * Se abre desde la lección (LessonRunner). Mantiene su propio historial mientras
  * está montado; el contexto del corpus se toma de `lesson`.
+ *
+ * Privacidad: lo que se escribe acá sale del país (Supabase y Anthropic, en
+ * EE. UU.) y el tutor se usa sin cuenta, también por menores. Por eso el panel
+ * avisa que no se escriban datos personales, y los correos, teléfonos y DUI se
+ * quitan ANTES de enviar: la burbuja muestra exactamente lo que se mandó. Ver
+ * lib/datosPersonales.js.
  */
 export default function TutorChat({ lesson, open, onClose }) {
   const [messages, setMessages] = useState([])
@@ -31,7 +39,7 @@ export default function TutorChat({ lesson, open, onClose }) {
   if (!open) return null
 
   const send = async (text) => {
-    const content = text.trim()
+    const content = quitarDatosPersonales(text.trim().slice(0, MAX_CARACTERES_MENSAJE))
     if (!content || loading) return
 
     const nextMessages = [...messages, { role: 'user', content }]
@@ -105,6 +113,21 @@ export default function TutorChat({ lesson, open, onClose }) {
             </div>
           )}
 
+          {messages.length === 0 && (
+            <div
+              role="note"
+              className="flex gap-2 rounded-2xl border border-[#f4a261]/40 bg-[#fff7ee] p-3 text-[0.78rem] font-semibold leading-snug text-[#5c3b17]"
+            >
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#d9822b]" aria-hidden="true" />
+              <p>
+                No escribas tu nombre, tu dirección, tu teléfono ni datos de tu familia: no hacen
+                falta para aprender. Lo que escribes se envía a Anthropic, en Estados Unidos, para
+                que el tutor te responda.{' '}
+                <Link to="/privacidad" className="underline" onClick={onClose}>Más detalles</Link>
+              </p>
+            </div>
+          )}
+
           {messages.map((m, i) => (
             <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div
@@ -159,7 +182,9 @@ export default function TutorChat({ lesson, open, onClose }) {
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Escribe tu pregunta…"
+            placeholder="Escribe tu pregunta (sin datos personales)…"
+            maxLength={MAX_CARACTERES_MENSAJE}
+            aria-label="Tu pregunta para el tutor"
             disabled={loading}
             className="min-w-0 flex-1 rounded-full border border-[#d8ddd5] bg-[#f7f5ef] px-4 py-2.5 text-sm font-medium text-[#17211d] outline-none focus:border-[#1f7a57] disabled:opacity-60"
           />
