@@ -20,8 +20,8 @@
  * Nombre, edad y lugar ya no se piden (ver data/funciones.js) y se borraron de
  * `participants` y `user_profiles`.
  *
- * Aviso INTERINO: dice la verdad y nombra al responsable, pero faltan el
- * domicilio de D Studio, un correo de la empresa y la revisión de un abogado.
+ * Aviso INTERINO: dice la verdad y nombra al responsable con su domicilio y
+ * NIT, pero faltan un correo de la empresa y la revisión de un abogado.
  *
  * CLAUSULA_CORTA describe el registro, que hoy está apagado: solo se muestra si
  * se vuelve a encender REGISTRO_ACTIVO.
@@ -33,17 +33,22 @@
 /** Quién responde por los datos (art. 24: identificar al responsable). */
 export const RESPONSABLE = 'D Studio, S.A.S. de C.V.'
 
+/** Razón social y NIT, tal como están en la tarjeta de registro de Hacienda. */
+export const RAZON_SOCIAL = 'D STUDIO, SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE'
+export const NIT_RESPONSABLE = '0434-290926-102-6'
+
 /**
- * Domicilio del responsable. PENDIENTE: lo tiene que dar D Studio. Mientras sea
- * null el aviso dice solo "constituida en El Salvador", que es cierto; no se
- * inventa una dirección.
+ * Domicilio del responsable, según la tarjeta de registro de Hacienda. Si
+ * vuelve a ser null, el aviso dice solo "constituida en El Salvador".
  */
-export const DOMICILIO_RESPONSABLE = null
+export const DOMICILIO_RESPONSABLE =
+  'km 82 de la Carretera Troncal del Norte, caserío Vista Hermosa, cantón El Gramal, ' +
+  '200 m antes de la PNC, distrito de La Palma, municipio de Chalatenango'
 
 /**
  * A dónde escribe quien quiere ejercer sus derechos.
- * PENDIENTE: cambiar por un correo de la empresa. Este sigue porque es el que
- * se atiende hoy, y un aviso con un correo que nadie lee es peor.
+ * D Studio todavía no tiene correo propio (14-dic-2026): sigue este, que es el
+ * que se atiende. Cambiarlo acá cuando exista uno de la empresa.
  */
 export const CONTACTO_DATOS = 'chugo9974@gmail.com'
 
@@ -90,7 +95,7 @@ export const SECCIONES = [
     id: 'responsable',
     titulo: 'Quién responde por tus datos',
     parrafos: [
-      `${RESPONSABLE}, sociedad constituida en El Salvador${DOMICILIO}, es la responsable de los datos que se tratan en AprendeNawat.`,
+      `${RESPONSABLE} (${RAZON_SOCIAL}, NIT ${NIT_RESPONSABLE}), sociedad constituida en El Salvador${DOMICILIO}, es la responsable de los datos que se tratan en AprendeNawat.`,
       `Para cualquier cosa sobre tus datos, escribí a ${CONTACTO_DATOS}.`,
     ],
   },
