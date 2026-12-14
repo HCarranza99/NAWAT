@@ -89,7 +89,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,ico,png,webp}'],
+        // woff2: la fuente se sirve desde el sitio (src/styles/fuentes.css) y
+        // tiene que estar en la precarga para que la app se vea igual sin conexión.
+        globPatterns: ['**/*.{js,css,html,svg,ico,png,webp,woff2}'],
         // Sin esto, las precachés de builds anteriores se acumulan en el
         // teléfono de la gente para siempre.
         cleanupOutdatedCaches: true,

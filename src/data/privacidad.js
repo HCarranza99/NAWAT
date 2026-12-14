@@ -6,14 +6,24 @@
  * tienen que decir lo MISMO — si se escriben por separado se separan —, y
  * porque los plazos deben poder cambiarse en un solo lugar.
  *
- * Qué se recoge hoy (4-dic-2026), para que esta lista no se desactualice sin
+ * Qué se recoge hoy (14-dic-2026), para que esta lista no se desactualice sin
  * que nadie lo note:
  *   - el avance: localStorage, y `user_profiles` si hay cuenta;
  *   - el correo de quien crea cuenta (Supabase Auth) y, si entra con Google, el
  *     nombre y la foto que Google entrega (auth.users.raw_user_meta_data);
+ *   - de cada sesión de quien tiene cuenta, la IP y el navegador (user agent)
+ *     que guarda Supabase Auth;
+ *   - en el navegador, el token de sesión de Supabase (localStorage, clave
+ *     sb-…-auth-token), que trae correo, nombre y foto de Google. supabase.auth
+ *     .signOut() lo borra solo si llega al servidor: sin conexión devuelve
+ *     error, el token se queda, y signOutLocal no lo toca;
  *   - el uso de quien tenía participante antes de noviembre (sesiones, intentos
- *     y respuestas), que ya NO se amplía: TELEMETRIA_ACTIVA está apagada desde
- *     el 4-dic-2026. 20 de esos participantes están enlazados a una cuenta;
+ *     y respuestas) y la encuesta de entrada que respondieron algunos de la
+ *     cohorte libre, que ya NO se amplían. TELEMETRIA_ACTIVA se apagó en el
+ *     código el 4-dic-2026, pero producción siguió con el build del 1-nov hasta
+ *     el 14-dic-2026: hubo registros hasta el 11-dic-2026, y lo registrado va
+ *     hasta el 14-dic-2026. 20 de esos participantes están enlazados a una
+ *     cuenta;
  *   - `error_log`: ámbito, versión, ruta y navegador, sin participante;
  *   - visitas en agregado con Vercel Web Analytics (ver lib/medicion.js);
  *   - nada al tutor de IA: está apagado desde el 14-dic-2026 (TUTOR_ACTIVO en
@@ -21,6 +31,9 @@
  *     aviso que lo escrito pasa por Supabase hacia Anthropic.
  * Nombre, edad y lugar ya no se piden (ver data/funciones.js) y se borraron de
  * `participants` y `user_profiles`.
+ * La fuente (Outfit) se sirve desde el propio sitio (styles/fuentes.css), así
+ * que Google ya no recibe la IP de cada visita. Antes del 14-dic-2026 se
+ * cargaba de Google Fonts.
  *
  * Aviso INTERINO: dice la verdad y nombra al responsable con su domicilio y
  * NIT, pero faltan un correo de la empresa y la revisión de un abogado.
@@ -107,7 +120,14 @@ export const SECCIONES = [
     parrafos: [
       'Tu avance en la app —lecciones, XP, racha y repasos— se guarda en este dispositivo. Para usar la app completa no hace falta cuenta.',
       'Si creás una cuenta, también guardamos en la nube tu avance y el correo con el que entrás. Si entrás con Google, Google nos entrega además tu nombre y tu foto de perfil; la app no los usa ni los muestra.',
-      'Si usaste la app antes de noviembre de 2026, conservamos el registro de cómo la usaste —qué lecciones completaste y qué respondiste en los ejercicios— ligado a un identificador aleatorio. Si además tenés cuenta, ese identificador puede estar asociado a ella. Desde diciembre de 2026 ya no registramos cómo usa la app nadie, ni quien llega ni quien ya estaba.',
+      'Si tenés cuenta, Supabase, que maneja las cuentas, guarda también la dirección IP y el navegador desde los que iniciaste cada sesión.',
+      'Mientras tenés la sesión abierta, este navegador guarda la llave de tu sesión, que lleva tu correo y, si entraste con Google, tu nombre y tu foto. Se borra cuando cerrás sesión desde Perfil con internet. Si cerrás sesión sin conexión, puede quedarse guardada en este dispositivo hasta que limpiés los datos del navegador o desinstalés la app.',
+      // PENDIENTE: estos dos párrafos (el registro de uso de la tesis y la
+      // encuesta de entrada, incluidos los de personas sin cuenta) se
+      // actualizan cuando se exporten anonimizados y se borren de producción.
+      // Hasta que ese borrado esté hecho, no decir que se borraron.
+      'Si empezaste a usar la app antes de noviembre de 2026, conservamos el registro de cómo la usaste hasta el 14 de diciembre de 2026 —qué lecciones completaste y qué respondiste en los ejercicios—, ligado a un identificador aleatorio. Si además tenés cuenta, ese identificador puede estar asociado a ella. Desde el 14 de diciembre de 2026 ya no registramos cómo usa la app nadie, ni quien llega ni quien ya estaba.',
+      'Si respondiste la encuesta de entrada —cuatro preguntas opcionales al terminar la primera lección: cuánto náhuat sabías, si alguien de tu familia lo habla o lo hablaba, por qué querés aprenderlo y cómo llegaste a la app—, también conservamos tus respuestas, ligadas a ese mismo identificador.',
       'Cuando algo falla, guardamos un aviso técnico: qué parte de la app falló, en qué versión, en qué página y desde qué navegador.',
       'Para saber cuánta gente usa la app contamos las visitas en conjunto: qué páginas se abren, desde qué sitio se llega, el país y el tipo de dispositivo. Para esto no usamos cookies ni un identificador que te siga de un día a otro.',
     ],

@@ -1,0 +1,51 @@
+/*
+ * fuentes.css
+ *
+ * Outfit servida desde el propio sitio, no desde Google Fonts. Así:
+ *   - Google no recibe la IP de cada visita (antes la recibía, y el aviso de
+ *     privacidad no lo decía);
+ *   - la fuente no bloquea la primera pintura esperando a otro dominio;
+ *   - entra en la precarga del service worker y funciona sin conexión.
+ *
+ * Solo el subconjunto latin (las letras que usan el español y el náhuat de la
+ * app) y solo cuatro pesos, los que más usa la app. Los que faltan los
+ * resuelve el navegador con el más cercano, según la regla de CSS:
+ *   - font-medium (500)    → se ve con 400;
+ *   - font-extrabold (800) → se ve con 900.
+ * Si alguno de esos dos llega a importar, agregar su archivo acá.
+ *
+ * Solo woff2: todos los navegadores que corren esta app lo leen, y así el
+ * build no copia los .woff, que nadie descargaría.
+ */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/outfit/files/outfit-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/outfit/files/outfit-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/outfit/files/outfit-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url('@fontsource/outfit/files/outfit-latin-900-normal.woff2') format('woff2');
+}

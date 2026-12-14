@@ -13,6 +13,7 @@
     "simulate:data": "playwright test tests/e2e/simulate_participants.spec.js"
   },
   "dependencies": {
+    "@fontsource/outfit": "^5.3.1",
     "@supabase/supabase-js": "^2.101.1",
     "@tailwindcss/vite": "^4.2.4",
     "@vercel/analytics": "^2.0.1",
