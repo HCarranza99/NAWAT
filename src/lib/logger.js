@@ -65,10 +65,15 @@ function describir(err) {
   }
 }
 
+/**
+ * Deja el texto en `max` caracteres como mucho, con el `…` incluido. La base
+ * rechaza más de 500 (CHECK de 20261214_cierra_escrituras_anonimas.sql): si
+ * el `…` sumara uno de más, justo los errores largos se perderían en silencio.
+ */
 function recortar(valor, max) {
   if (valor == null) return null
   const s = String(valor)
-  return s.length > max ? `${s.slice(0, max)}…` : s
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s
 }
 
 /**

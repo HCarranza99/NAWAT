@@ -1,4 +1,17 @@
 -- =============================================================================
+-- ⛔ NO EJECUTAR. ARCHIVO HISTÓRICO.
+--
+-- Se sacó de supabase/migrations/ el 14-dic-2026 para que ninguna herramienta
+-- ni persona lo corra como migración. Crea políticas INSERT/UPDATE con
+-- `USING (true)` / `WITH CHECK (true)` para cualquiera, que reabrirían las
+-- escrituras anónimas cerradas por
+-- supabase/migrations/20261214_cierra_escrituras_anonimas.sql
+-- (y la escritura que cerró 20260817_cierra_lectura_anonima.sql).
+-- Se guarda solo como registro de la auditoría que lo propuso
+-- (ver CHANGELOG_AUDITORIA.md).
+-- =============================================================================
+
+-- =============================================================================
 -- AUDIT_RLS_PENDIENTE.sql
 -- Políticas de seguridad (Row Level Security) para aplicar en Supabase
 -- =============================================================================

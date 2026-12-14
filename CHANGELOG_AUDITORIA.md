@@ -50,4 +50,4 @@ Notas: Ninguna
 Hallazgo: RLS faltante en Supabase.
 Cambio aplicado: Creado script SQL documentado con políticas de inserción abierta para recolección de datos y protección al perfil.
 Tests afectados: N/A
-Notas: Esto debe ejecutarse manualmente en la base de datos de Supabase.
+Notas: ~~Esto debe ejecutarse manualmente en la base de datos de Supabase.~~ NO ejecutar: abre escrituras anónimas con `true`. Movido a docs/archivo/AUDIT_RLS_PENDIENTE.sql el 14-dic-2026; lo vigente es supabase/migrations/20261214_cierra_escrituras_anonimas.sql.
