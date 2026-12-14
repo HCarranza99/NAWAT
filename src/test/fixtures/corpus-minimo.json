@@ -1,0 +1,2199 @@
+{
+ "_nota": "Subconjunto mínimo para las pruebas: solo las formas de cita (con guion) y las entradas que la app ya enseña. El diccionario completo no se versiona.",
+ "items": [
+  {
+   "kind": "word",
+   "text_nawat": "Se"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pal"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ka"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nemi"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yek"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ken"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Witz"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nusan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tayua"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Niawa"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Padiush"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Anmejemet"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "E"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Naja"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ne"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Taja"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Te"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tejemet"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tik"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yaja"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tel"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shiawa"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajpalulis"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kal"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kun",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.114"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Telpuch",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.210"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tea"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kak",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.104"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pilawan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.165"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ikaw",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.88"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwajkwach",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.121"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Knew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.111"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Eltiw",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ikawan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.88"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kumit"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwach",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.120"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzutzuna",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.237"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Taijtik"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tatanoy",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.204"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Eltiwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pipi",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinkutuna",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.230"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.179"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtatanoy",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.192"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwenyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.122"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwey",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.123"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mun",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.141"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Siwakunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.178"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tejtekuwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.208"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tujtunwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.222"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Majmanujwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.128"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pijpipil",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.165"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pilu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pipiwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sijsiwapíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.177"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtatanoywan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.192"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ikniwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.89"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nojnoywan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.154"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Píltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.165"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sijsiwakunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.177"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Siwapíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.178"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ujukichpíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.239"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Elpetz",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ichtakasiwaw",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.86"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ijishwiyuwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.87"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishwiyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.99"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Miekawan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.135"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajajsi",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.52"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ijipantekuwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.87"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kumpa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.114"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Panyal",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.162"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pejpech",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.163"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Peyunia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pijpiluwan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Siwamun",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.178"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalkunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalpijpipil",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalpilawan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalpíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalsijsiwakunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalsiwakunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalsiwapíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalujukichkunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalukichkunew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishwitia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.99"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nakaswia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.148"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takuliltia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.194"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalsijsiwapíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiskalujukichpíltzin",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.220"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.120"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chiwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.72"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Neki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.152"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajsi"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ita",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.100"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Weli"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Isa"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ketza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.110"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kisa"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mati",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.132"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Machtia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.128"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wika",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.248"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tekiti"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kaki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.105"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nawat"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kuchi"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Temua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.210"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.112"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nutza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.155"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwi",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.123"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kalaki"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takwa"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajkawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Namaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.149"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Talia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.195"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tamal"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwepa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.122"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.130"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tema",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.210"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtani",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.192"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kutuna",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.118"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pata",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.162"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mumachtia"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishmati",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.94"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Et"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishtia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.98"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Siwapil"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Paki"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Palewia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.161"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tasujta",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.203"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajpia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.190"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takwal"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Namiktia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.150"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tuka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.222"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tuktia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.222"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ilpia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.90"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzakwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.228"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tapana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.200"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtanilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.192"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Elkawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Miktia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.135"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Suma",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.180"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajkwilua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.190"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mayana"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Teka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.209"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Paka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.25"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kukua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.113"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tapua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.201"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Teki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.209"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Elnamiki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Lala"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nejnemi"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wilewa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.248"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tashtawia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.202"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pachua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishtemua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.98"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Itzkia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.100"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Altia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.25"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sajsaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.172"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Puni",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.168"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwalantia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.121"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Neshtia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.154"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishtilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.98"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nakayu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.149"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ilwitia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.90"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Elewia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mutia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.144"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pajtia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pishka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tatia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.204"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takulia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.194"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Atiluni"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kalaktia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.106"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Puyawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.169"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tawilua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.206"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Napalua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.150"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tamima",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.198"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wiwita",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.251"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ekchiwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Keluna",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.110"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pitza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtaketza"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Najnawatia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.148"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pejpena",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pelua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takwaltia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.194"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tasa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.202"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Temiki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.210"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Temultia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.210"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tilana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.218"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishtuka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.98"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pitzinia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Salua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.172"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Selia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.176"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tentzakwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.214"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chalua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.66"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ichteki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.86"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ijtakua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.88"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpejpena",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kuilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.112"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Takamati",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.193"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tamachiwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.196"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzaput"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzupina",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.236"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wawasua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.246"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yulmati",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.256"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishatia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.93"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishijia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.94"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Makishtia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.130"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Melawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.133"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nawatia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.150"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pachana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.159"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pachiwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Piki",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.165"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pupua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.168"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shima",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.184"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shinia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.184"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Susulwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.180"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzuma",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.232"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajkukia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajwilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.55"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzayana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.228"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Uya",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.243"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wikilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.248"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tankwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.199"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tawantia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.206"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yulkwepa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.256"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajshitilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Istawia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.100"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pepeta",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tutunia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.224"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinewa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.230"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Watza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.246"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yankwilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.252"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Awiltia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.61"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chijcha",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.68"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chulultia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.72"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpelua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpitza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kumuntia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.114"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nankilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.150"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pakilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajkawilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chayawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.66"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.93"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Putzua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.169"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sutuma",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.180"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajkania",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.53"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpalua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpulua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishtzakwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.98"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kunaktia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.114"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kutilana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.118"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajtawelia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.192"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tejtenewa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.208"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Uchpana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.238"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Yulkwitia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.256"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajnekua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpilua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kukumutzin"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwepilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.122"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Panultia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.162"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pipina",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.166"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishajsika",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.93"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "At"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ten",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.211"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pelu"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwawit"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mistun"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tijlan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tepet"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Apaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.58"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sewia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.177"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Esyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.79"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Iskalia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.99"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Piltzín"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajkewa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.54"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Atutun"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Petztilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Timaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.219"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tejtemima",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.208"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ejtapal",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mish",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.136"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shuchiyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.186"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tunalwatza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.224"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinweyaka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.232"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinwiwita",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.232"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ustutamima",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.242"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ajapeyawa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.53"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Apachua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.58"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Atilana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.60"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chichiwal",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.68"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwetashyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.122"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Witzyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.249"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Apaktza",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.58"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chakaltia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.66"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ejekayu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.78"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ikshitan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.90"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ikshitashkal",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.90"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kalchanej"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Matekwaya",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.132"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Melajkan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.133"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nakayakatzul",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.149"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pelukwaltia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.164"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shulunyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.186"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tankwich",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.199"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tenhayu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.212"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tuskashuchiyu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.224"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzapuyulu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.228"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinkutu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.230"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzunpayana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.234"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Untuwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.242"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Utztilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.242"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Apsulwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.58"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Puknajchiwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.167"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Susulpuknajchiwa",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.180"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzinyuyulijtuk",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.232"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Jpak",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.104"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Né"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.199"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ish",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.92"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishpan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ilwia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.90"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.67"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ipan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.91"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tesu"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "An"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kshi",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.112"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.167"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzalan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.228"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nawak",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.150"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shiwit"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wejka"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kanka"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Musta"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Peyna"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Shulut"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Neman"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Witzapan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mujmusta"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kalijtik"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nakastan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.148"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wawana",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.246"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Anhan"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Chayuk",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.67"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tatemulia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.204"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzilinia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.230"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Gustuj",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.85"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Iswayu",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.100"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kwatan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.122"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nepanta",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.153"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tiutak"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishajketzua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.93"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Ishnakastan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.96"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Kumima",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.114"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mashuchiw",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.132"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Nejnepanua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.152"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Sejsika"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tajkukutuna",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.190"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tuskatan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.224"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzajtzalan",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.227"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzintew",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.231"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzuntapua",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.236"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Tzutzunka",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.238"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Wejkatika",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.246"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Mutkitia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.144"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Pajpakilia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.160"
+  },
+  {
+   "kind": "word",
+   "text_nawat": "Panawia",
+   "notes": "Forma de cita",
+   "source": "Diccionario YULTAJTAKETZALIS, p.161"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Yek tayua"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Ken tinemi?"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Ninemi yek"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Tinemi yek?"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Niawa tel"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Yek, padiush"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Wan taja?"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Naja ninemi yek"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Taja tinemi yek"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Anmejemet annemit yek"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Tejemet tinemit yek"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Kan nemi ne titika?"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Ne tajpalulis"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Naja nikwepa ne tamal"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Nikteka ne tamal"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Nemi pal nimumachtia"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Niktutunia ne takwal"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Naja nikmati nawat"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Naja niweli nawat"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Ne mistun nemi ka nuikshitan"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Ne mistun nemi kalijtik"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Niu-nikisa ka peyna"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Shikwi se lala sejsika"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Naja nimumachtia nawat mujmusta"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "Niwitz neman"
+  },
+  {
+   "kind": "phrase",
+   "text_nawat": "¿Kanka tiwitz?"
+  }
+ ]
+}

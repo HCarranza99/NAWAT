@@ -20,7 +20,7 @@
  *  PROCEDENCIA
  *
  *  Diez de las doce frases están ATESTIGUADAS en el diccionario, con su línea.
- *  Se verificaron una por una contra `docs/YULTAJTAKETZALIS.md` antes de
+ *  Se verificaron una por una contra el diccionario YULTAJTAKETZALIS (PDF, fuera del repo) antes de
  *  escribir el módulo, no después.
  *
  *  UN ERROR QUE SE ATAJÓ ACÁ. El paquete de validación traía

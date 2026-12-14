@@ -23,7 +23,7 @@
  *  PROCEDENCIA
  *
  *  Nueve de las trece frases son ATESTIGUADAS, verificadas una por una contra
- *  `docs/YULTAJTAKETZALIS.md`. Las compuestas siguen el molde "Naja ni-VERBO"
+ *  el diccionario YULTAJTAKETZALIS (PDF, fuera del repo). Las compuestas siguen el molde "Naja ni-VERBO"
  *  (l.31123) o "¿Ti-VERBO?" (l.24722), los dos atestiguados.
  */
 
