@@ -26,7 +26,7 @@ import seccionesEnPantalla from '../data/curriculum/asSections'
  */
 
 const corpus = JSON.parse(
-  fs.readFileSync(path.resolve(process.cwd(), 'docs/catalogo_extraido.json'), 'utf8'),
+  fs.readFileSync(path.resolve(process.cwd(), 'src/test/fixtures/corpus-minimo.json'), 'utf8'),
 )
 
 const clave = (s = '') =>
