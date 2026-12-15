@@ -2,8 +2,9 @@
  * medicion.js
  *
  * Medición del uso en agregado, sin datos personales: Vercel Web Analytics
- * (montado en main.jsx). Reemplaza a la telemetría por persona que se apagó el
- * 4-dic-2026 (ver TELEMETRIA_ACTIVA en data/funciones.js).
+ * (montado en main.jsx). Reemplaza a la telemetría por persona, que se apagó en
+ * el código el 4-dic-2026 y en producción el 14-dic-2026 (ver TELEMETRIA_ACTIVA
+ * en data/funciones.js).
  *
  * Vercel no usa cookies ni guarda un identificador que siga a la persona de un
  * día a otro: cuenta visitas por página, de dónde llegan, país y tipo de

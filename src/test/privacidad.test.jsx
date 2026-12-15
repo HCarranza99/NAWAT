@@ -98,8 +98,43 @@ describe('el texto del aviso', () => {
 
   it('no dice que el identificador del uso es anónimo cuando puede estar ligado a una cuenta', () => {
     expect(TODO).not.toMatch(/no dice quién sos/i)
-    expect(seccion('que')).toMatch(/puede estar asociado a ella/)
+    expect(seccion('que')).toMatch(/puede estar asociado a tu cuenta/)
     expect(seccion('que')).toMatch(/ya no registramos cómo usa la app nadie/)
+  })
+
+  it('fecha el fin del registro de uso cuando de verdad terminó: 14 de diciembre', () => {
+    // El cambio se escribió el 4-dic-2026, pero producción siguió con el build
+    // del 1-nov hasta el 14-dic-2026 y hubo registros hasta el 11-dic. El aviso
+    // anterior decía "desde diciembre" y hablaba solo del uso "antes de noviembre".
+    expect(seccion('que')).toMatch(/antes del 14 de diciembre de 2026, conservamos el registro de cómo la usaste hasta esa fecha/)
+    expect(seccion('que')).toMatch(/Desde el 14 de diciembre de 2026 ya no registramos/)
+    expect(TODO).not.toMatch(/Desde diciembre de 2026/)
+    expect(TODO).not.toMatch(/Si usaste la app antes de noviembre/)
+  })
+
+  it('cuenta lo que guarda Supabase Auth y lo que queda en el navegador', () => {
+    const que = seccion('que')
+    expect(que).toMatch(/dirección IP y el navegador desde los que iniciaste cada sesión/)
+    expect(que).toMatch(/este navegador guarda la llave de tu sesión/)
+    expect(que).toMatch(/tu nombre y tu foto/)
+    // supabase.auth.signOut() no borra el token si no llega al servidor: el
+    // aviso no puede prometer que se borra siempre al cerrar sesión.
+    expect(que).toMatch(/sin conexión, puede quedarse guardada/)
+  })
+
+  it('cuenta el borrado del 14 de diciembre y la copia anonimizada', () => {
+    // El 14-dic-2026 se borraron de producción la cohorte de la tesis y la
+    // cohorte libre sin cuenta, tras exportarlas anonimizadas.
+    const que = seccion('que')
+    expect(que).toMatch(/El 14 de diciembre de 2026 borramos el registro de uso/)
+    expect(que).toMatch(/copia anonimizada/)
+    expect(que).toMatch(/Las de quienes no tenían cuenta se borraron el 14 de diciembre de 2026/)
+    expect(TODO).not.toMatch(/PENDIENTE/)
+  })
+
+  it('menciona la encuesta de entrada', () => {
+    expect(seccion('que')).toMatch(/encuesta de entrada/)
+    expect(seccion('que')).toMatch(/alguien de tu familia/)
   })
 
   it('con el tutor apagado no dice que hoy se manda nada a Anthropic', () => {
