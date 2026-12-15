@@ -42,6 +42,7 @@ vi.mock('../services/auth', () => ({
     return () => {}
   },
   loadProgressFromCloud: vi.fn().mockResolvedValue(null),
+  leerProgresoDeLaNube: vi.fn().mockResolvedValue({ ok: true, progreso: null }),
   saveProgressToCloud: vi.fn().mockResolvedValue(undefined),
   signInWithEmail: vi.fn(),
   signInWithGoogle: vi.fn(),

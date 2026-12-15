@@ -207,7 +207,7 @@ function profileToGameState(row) {
 export async function saveProgressToCloud(gameState) {
   try {
     const { data: { user }, error: userErr } = await supabase.auth.getUser()
-    if (userErr || !user) return
+    if (userErr || !user) return false
     const profile = gameStateToProfile(user.id, gameState)
     let result = await supabase
       .from('user_profiles')
@@ -223,9 +223,39 @@ export async function saveProgressToCloud(gameState) {
     }
 
     if (result.error) throw result.error
+    return true
   } catch (e) {
     logError('saveProgressToCloud', e)
     // silencioso — el usuario sigue jugando offline
+    return false
+  }
+}
+
+/**
+ * Lee el progreso de la cuenta y distingue "no hay perfil" de "no se pudo leer".
+ *
+ * Antes cualquier error (sin red, timeout) se trataba como "no hay perfil" y el
+ * dispositivo subía su avance local encima del de la cuenta. Ahora, si la
+ * lectura falla, quien llama no debe subir nada.
+ *
+ * @returns {{ ok: boolean, progreso: object|null }}
+ */
+export async function leerProgresoDeLaNube(userId) {
+  if (!userId) return { ok: false, progreso: null }
+  try {
+    const { data, error } = await supabase
+      .from('user_profiles')
+      .select('*')
+      .eq('id', userId)
+      .maybeSingle()
+    if (error) {
+      logError('leerProgresoDeLaNube', error)
+      return { ok: false, progreso: null }
+    }
+    return { ok: true, progreso: profileToGameState(data) }
+  } catch (e) {
+    logError('leerProgresoDeLaNube', e)
+    return { ok: false, progreso: null }
   }
 }
 
