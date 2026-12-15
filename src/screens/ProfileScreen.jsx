@@ -31,6 +31,7 @@ import { saveParticipantRegistration } from '../services/analytics'
 import { signOut } from '../services/auth'
 import { sincronizarConLaNube } from '../services/sincronizacion'
 import { usePwaInstall } from '../hooks/usePwaInstall'
+import { textoDeUltimaSesion } from '../lib/ultimaSesion'
 
 function StatCard({ icon: Icon, value, label, tone = 'text-[#1f7a57]' }) {
   return (
@@ -55,6 +56,7 @@ export default function ProfileScreen() {
     participantDistrict, participantCountry,
     isGuestMode,
   } = useGameStore()
+  const ultimaSesion = textoDeUltimaSesion(lastPlayedDate)
 
   // ── Datos del registro ───────────────────────────────────────
   // El aviso del inicio entra por aquí (/profile?completar=1) y abre el
@@ -256,9 +258,9 @@ export default function ProfileScreen() {
           </button>
         )}
 
-        {lastPlayedDate && (
+        {ultimaSesion && (
           <p className="rounded-md border border-[#e3ded2] bg-white px-4 py-3 text-center text-sm font-medium text-[#6d756e] shadow-sm">
-            Última sesión: {new Date(lastPlayedDate).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })}
+            Última sesión: {ultimaSesion}
           </p>
         )}
 
