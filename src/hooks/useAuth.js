@@ -3,8 +3,8 @@
  *
  * Hook que:
  * 1. Observa cambios de sesión de Supabase Auth en tiempo real.
- * 2. Al detectar login: carga el progreso de la nube y hace merge
- *    (gana quien tenga más XP).
+ * 2. Al detectar login: lee el progreso de la nube, lo mezcla con el local
+ *    campo por campo y sube el resultado (services/sincronizacion.js).
  * 3. Si el postest ya estaba completado → salta directo a modo 'free'.
  * 4. Al detectar logout: limpia el authUserId del store.
  * 5. Expone { user, isLoggedIn, isLoading } para usar en componentes.
@@ -12,19 +12,14 @@
 
 import { useEffect, useState } from 'react'
 import useGameStore, { PHASES, DEMO_MODE } from '../store/useGameStore'
-import {
-  onAuthStateChange,
-  loadProgressFromCloud,
-  saveProgressToCloud,
-} from '../services/auth'
+import { onAuthStateChange } from '../services/auth'
+import { sincronizarConLaNube } from '../services/sincronizacion'
 
 export function useAuth() {
   const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(!DEMO_MODE)
 
   const setAuthUser = useGameStore((s) => s.setAuthUser)
-  const mergeCloudProgress = useGameStore((s) => s.mergeCloudProgress)
-  const adoptCloudIdentity = useGameStore((s) => s.adoptCloudIdentity)
   const goFree = useGameStore((s) => s.goFree)
 
   useEffect(() => {
@@ -37,36 +32,19 @@ export function useAuth() {
       if (authUser) {
         // ── Usuario inició sesión ──────────────────────────────
         setAuthUser(authUser.id)
+        // La app se muestra con el avance de este dispositivo sin esperar a la
+        // red; la mezcla con la nube llega después.
+        setIsLoading(false)
 
-        // Cargar progreso de la nube
-        const cloudProgress = await loadProgressFromCloud(authUser.id)
+        // Leer, mezclar y recién después subir (services/sincronizacion.js).
+        // Antes se subía lo local en paralelo con la lectura y un teléfono
+        // nuevo, en cero, podía pisar el avance de la cuenta.
+        await sincronizarConLaNube(authUser.id)
         if (cancelled) return
 
-        if (cloudProgress) {
-          const snapshotBeforeMerge = useGameStore.getState()
-          const localXP = snapshotBeforeMerge.xp ?? 0
-
-          // Primero la identidad (nombre, edad, residencia y participante), que
-          // no depende del XP: quien ya tiene cuenta entra directo, sin pasar
-          // otra vez por el registro. Ver adoptCloudIdentity en el store.
-          adoptCloudIdentity(cloudProgress)
-
-          // Hacer merge: la lógica de "gana más XP" vive en el store
-          mergeCloudProgress(cloudProgress)
-          
-          const snapshotAfterMerge = useGameStore.getState()
-
-          if (snapshotAfterMerge.posttestCompletedAt || snapshotAfterMerge.studyPhase === PHASES.FREE) {
-            goFree()
-          }
-
-          // Si la nube tenía menos XP que local, subir el progreso local a la nube
-          if (localXP >= (cloudProgress.xp ?? 0)) {
-            await saveProgressToCloud(useGameStore.getState())
-          }
-        } else {
-          // No hay perfil en la nube todavía → subir el progreso local
-          await saveProgressToCloud(useGameStore.getState())
+        const despues = useGameStore.getState()
+        if (despues.posttestCompletedAt || despues.studyPhase === PHASES.FREE) {
+          goFree()
         }
       } else {
         // ── Usuario cerró sesión ───────────────────────────────

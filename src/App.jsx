@@ -28,7 +28,7 @@ import DesktopSidebar from './components/ui/DesktopSidebar'
 import { useIsDesktop } from './hooks/useMediaQuery'
 import { esModoEnfocado } from './lib/modoEnfocado'
 import { startSession, endSession, createParticipant } from './services/analytics'
-import { saveProgressToCloud } from './services/auth'
+import { sincronizarConLaNube } from './services/sincronizacion'
 import { useAuth } from './hooks/useAuth'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import { esIOS, puedeInvitarAInstalar } from './lib/instalacion'
@@ -167,28 +167,31 @@ export default function App() {
     return () => clearInterval(id)
   }, [studyPhase, pretestCompletedAt, triggerPosttest])
 
-  // Auto-sincronizar progreso a la nube cuando el usuario tiene cuenta
-  // Se ejecuta cada vez que el studyPhase cambia (hitos clave del protocolo)
-  // y también cada 60 segundos mientras está jugando
+  // Sincronizar el avance con la cuenta. Cada sincronización lee la nube,
+  // mezcla y recién después sube (services/sincronizacion.js), así que puede
+  // dispararse tantas veces como haga falta sin que un dispositivo pise a otro:
+  //   - al cambiar de fase o de participante (hitos del protocolo);
+  //   - cada 60 s mientras la app está abierta;
+  //   - al volver a la app (trae lo hecho en otro dispositivo) y al salir de
+  //     ella (sube lo hecho aquí antes de que el sistema la cierre);
+  //   - al volver la conexión.
   // No aplica en demo mode.
-  //
-  // Depende también de participantId: al crear cuenta recién registrado, el
-  // participante suele nacer unos ms DESPUÉS del login, y sin esta dependencia
-  // el enlace cuenta↔participante esperaba hasta el siguiente tick de 60 s
-  // (o se perdía si la persona cerraba la app antes).
   useEffect(() => {
     if (!authUserId || DEMO_MODE) return
-    const state = useGameStore.getState()
-    saveProgressToCloud(state)
+    sincronizarConLaNube(authUserId)
   }, [authUserId, studyPhase, participantId])
 
   useEffect(() => {
     if (!authUserId || DEMO_MODE) return
-    const id = setInterval(() => {
-      const state = useGameStore.getState()
-      saveProgressToCloud(state)
-    }, 60_000)
-    return () => clearInterval(id)
+    const sincronizar = () => sincronizarConLaNube(authUserId)
+    const id = setInterval(sincronizar, 60_000)
+    document.addEventListener('visibilitychange', sincronizar)
+    window.addEventListener('online', sincronizar)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', sincronizar)
+      window.removeEventListener('online', sincronizar)
+    }
   }, [authUserId])
 
   // Rutas compartidas entre demo y modo de estudio

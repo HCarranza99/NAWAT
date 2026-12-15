@@ -33,6 +33,7 @@ vi.mock('../services/analytics', () => ({
 vi.mock('../services/auth', () => ({
   onAuthStateChange: (cb) => { queueMicrotask(() => cb(null)); return () => {} },
   loadProgressFromCloud: vi.fn().mockResolvedValue(null),
+  leerProgresoDeLaNube: vi.fn().mockResolvedValue({ ok: true, progreso: null }),
   saveProgressToCloud: vi.fn().mockResolvedValue(undefined),
   signOut: vi.fn().mockResolvedValue({ error: null }),
   signInWithEmail: vi.fn(),

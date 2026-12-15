@@ -38,6 +38,7 @@ vi.mock('../services/analytics', () => ({
 vi.mock('../services/auth', () => ({
   onAuthStateChange: (cb) => { queueMicrotask(() => cb(sesionSupabase.usuario)); return () => {} },
   loadProgressFromCloud: vi.fn().mockResolvedValue(null),
+  leerProgresoDeLaNube: vi.fn().mockResolvedValue({ ok: true, progreso: null }),
   saveProgressToCloud: (...a) => saveProgressToCloud(...a),
   signOut: (...a) => signOut(...a),
   signInWithEmail: (...a) => signInWithEmail(...a),

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { mezclarProgreso } from '../lib/mezclaDeProgreso'
 import { persist } from 'zustand/middleware'
 import { z } from 'zod'
 import { gradeCard } from '../lib/srs'
@@ -363,25 +364,25 @@ const useGameStore = create(
         return patch
       }),
 
+      /**
+       * Mezcla el avance de la cuenta con el de este dispositivo, campo por
+       * campo (ver lib/mezclaDeProgreso.js): ninguno de los dos puede borrar lo
+       * que el otro ganó. Las fases y fechas del estudio siguen la regla
+       * anterior: se adoptan de la nube solo si la nube tenía más XP.
+       */
       mergeCloudProgress: (cloudState) => set((state) => {
         if (!cloudState) return {}
-        if (cloudState.xp > state.xp) {
+        const mezcla = mezclarProgreso(state, cloudState)
+        if ((cloudState.xp ?? 0) > (state.xp ?? 0)) {
           return {
-            xp: cloudState.xp,
-            lives: cloudState.lives ?? state.lives,
-            livesLastLostAt: cloudState.livesLastLostAt ?? state.livesLastLostAt,
-            streak: cloudState.streak ?? state.streak,
-            lastPlayedDate: cloudState.lastPlayedDate ?? state.lastPlayedDate,
-            sectionProgress: cloudState.sectionProgress ?? state.sectionProgress,
-            lessonProgress: cloudState.lessonProgress ?? state.lessonProgress,
-            srs: cloudState.srs ?? state.srs,
+            ...mezcla,
             studyPhase: cloudState.studyPhase ?? state.studyPhase,
             pretestCompletedAt: cloudState.pretestCompletedAt ?? state.pretestCompletedAt,
             posttestCompletedAt: cloudState.posttestCompletedAt ?? state.posttestCompletedAt,
             onboardingSeen: cloudState.onboardingSeen ?? state.onboardingSeen,
           }
         }
-        return {}
+        return mezcla
       }),
 
       acceptConsent: () => set({ studyPhase: PHASES.ABOUT, consentAcceptedAt: new Date().toISOString() }),

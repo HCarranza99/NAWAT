@@ -28,7 +28,8 @@ import RegistrationFields from '../components/RegistrationFields'
 import LoginScreen from './LoginScreen'
 import TorogozBadge from '../components/ui/TorogozBadge'
 import { saveParticipantRegistration } from '../services/analytics'
-import { saveProgressToCloud, signOut } from '../services/auth'
+import { signOut } from '../services/auth'
+import { sincronizarConLaNube } from '../services/sincronizacion'
 import { usePwaInstall } from '../hooks/usePwaInstall'
 
 function StatCard({ icon: Icon, value, label, tone = 'text-[#1f7a57]' }) {
@@ -98,7 +99,7 @@ export default function ProfileScreen() {
     const guardado = participantId
       ? await saveParticipantRegistration(participantId, datos)
       : true
-    if (authUserId) await saveProgressToCloud(useGameStore.getState())
+    if (authUserId) await sincronizarConLaNube(authUserId)
 
     setGuardandoDatos(false)
     if (!guardado) {
@@ -121,8 +122,10 @@ export default function ProfileScreen() {
   const handleLogout = async () => {
     setLoggingOut(true)
     // Primero sincronizar: si algo no había subido, este es el último momento
-    // en que existe localmente.
-    await saveProgressToCloud(useGameStore.getState())
+    // en que existe localmente. Se lee y mezcla antes de subir, para no pisar
+    // lo que se hizo en otro dispositivo con una copia vieja de este.
+    const cuenta = useGameStore.getState().authUserId
+    if (cuenta) await sincronizarConLaNube(cuenta)
     await signOut()
     // El estado local de esta pantalla se cierra ANTES de limpiar el store:
     // `signOutLocal` deja el dispositivo en blanco y la app salta al registro,
