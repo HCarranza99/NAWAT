@@ -1,0 +1,49 @@
+# Integración continua de AprendeNawat.
+#
+# Corre el lint, las pruebas (vitest) y el build en cada pull request y en cada
+# push a main. Vercel despliega desde main por su cuenta; este flujo no despliega
+# nada, solo avisa si algo se rompió.
+#
+# No necesita secretos: sin VITE_SUPABASE_URL ni VITE_SUPABASE_ANON_KEY,
+# src/lib/supabase.js usa valores de relleno y el build y las pruebas pasan igual.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Lint, pruebas y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # package.json no declara "engines" y no hay .nvmrc.
+          node-version: 22
+          cache: npm
+
+      # .npmrc trae legacy-peer-deps=true: vite-plugin-pwa 1.2.0 declara
+      # compatibilidad solo hasta Vite 7.
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build

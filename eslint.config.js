@@ -55,7 +55,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['playwright.config.js', 'vite.config.js', 'tests/**/*.{js,jsx}'],
+    files: ['vite.config.js'],
     languageOptions: {
       globals: {
         ...globals.browser,
