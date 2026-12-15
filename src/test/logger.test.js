@@ -74,8 +74,10 @@ describe('qué se manda', () => {
   it('recorta los textos largos para no llenar la tabla', () => {
     logError('x', { message: 'a'.repeat(2000), details: 'b'.repeat(2000) })
     const fila = filaDe()
-    expect(fila.message.length).toBeLessThanOrEqual(501)
-    expect(fila.details.length).toBeLessThanOrEqual(501)
+    // La base rechaza más de 500 (20261214_cierra_escrituras_anonimas.sql).
+    expect(fila.message.length).toBeLessThanOrEqual(500)
+    expect(fila.details.length).toBeLessThanOrEqual(500)
+    expect(fila.message.endsWith('…')).toBe(true)
   })
 })
 
