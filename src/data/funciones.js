@@ -25,10 +25,14 @@ export const CLASIFICACION_VISIBLE = false
  * Telemetría por persona: sesiones, intentos de lección, respuestas a
  * ejercicios, cuestionarios, consentimiento e hitos del estudio.
  *
- * Apagada el 4-dic-2026. Con el registro apagado ya no nacían participantes
- * nuevos, pero quien tenía uno de antes (cohorte 'free', que admitía desde 10
- * años) seguía generando sesiones: 70 en noviembre. Esa cohorte no tiene hoy
- * cómo saber quién es menor, así que se deja de recoger para todos.
+ * Apagada en el código el 4-dic-2026, pero producción siguió con el build del
+ * 1-nov hasta el 14-dic-2026: hubo registros de uso hasta el 11-dic-2026. Dejó
+ * de registrar de verdad el 14-dic-2026, y lo registrado va hasta esa fecha.
+ *
+ * Con el registro apagado ya no nacían participantes nuevos, pero quien tenía
+ * uno de antes (cohorte 'free', que admitía desde 10 años) seguía generando
+ * sesiones: 70 en noviembre. Esa cohorte no tiene hoy cómo saber quién es
+ * menor, así que se deja de recoger para todos.
  *
  * Con esto apagado:
  *   - services/analytics.js no escribe nada en Supabase;

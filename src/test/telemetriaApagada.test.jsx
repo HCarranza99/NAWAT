@@ -1,7 +1,8 @@
 /**
  * telemetriaApagada.test.jsx — TELEMETRIA_ACTIVA en false (ver data/funciones.js).
  *
- * Hasta el 4-dic-2026 quien tenía participante de antes de noviembre seguía
+ * Hasta el 14-dic-2026 (el cambio se escribió el 4-dic, pero producción siguió
+ * con el build del 1-nov) quien tenía participante de antes de noviembre seguía
  * mandando sesiones, intentos y respuestas. Esa cohorte admitía desde 10 años y
  * ya no hay forma de saber quién es menor, así que se dejó de recoger para
  * todos. Estas pruebas usan el interruptor REAL y cuidan que, aun con un

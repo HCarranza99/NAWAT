@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Analytics } from '@vercel/analytics/react'
+import './styles/fuentes.css'
 import './styles/tailwind.css'
 import App from './App.jsx'
 import { vigilarActualizaciones } from './lib/actualizacion'
