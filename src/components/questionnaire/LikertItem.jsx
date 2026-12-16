@@ -40,11 +40,11 @@ export default function LikertItem({ answer, onChange, layout = 'grid' }) {
           >
             {isVertical ? (
               <>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-white/70 text-[1rem] font-extrabold leading-none tabular-nums">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-white/70 text-base font-extrabold leading-none tabular-nums">
                   {n}
                 </span>
                 <span
-                  className={`text-[0.9rem] font-bold leading-snug ${
+                  className={`text-sm font-bold leading-snug ${
                     isSelected ? 'text-primary' : 'text-foreground'
                   }`}
                 >
@@ -53,9 +53,9 @@ export default function LikertItem({ answer, onChange, layout = 'grid' }) {
               </>
             ) : (
               <>
-                <span className="text-[1.2rem] font-extrabold leading-none tabular-nums">{n}</span>
+                <span className="text-xl font-extrabold leading-none tabular-nums">{n}</span>
                 <span
-                  className={`whitespace-pre-line text-center text-[0.64rem] font-semibold leading-[1.2] tracking-[0.1px] ${
+                  className={`whitespace-pre-line text-center text-2xs font-semibold leading-[1.2] tracking-[0.1px] ${
                     isSelected ? 'text-primary' : 'text-muted-foreground'
                   }`}
                 >

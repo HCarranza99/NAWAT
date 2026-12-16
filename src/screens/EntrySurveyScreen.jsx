@@ -64,7 +64,7 @@ export default function EntrySurveyScreen() {
           Responder (1 minuto)
         </button>
         <button
-          className="py-2 text-[0.88rem] font-semibold text-muted-foreground underline"
+          className="py-2 text-sm font-semibold text-muted-foreground underline"
           onClick={() => salir({ dismissed: true })}
         >
           Ahora no

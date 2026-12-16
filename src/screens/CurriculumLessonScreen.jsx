@@ -45,11 +45,11 @@ export default function CurriculumLessonScreen() {
 
   if (!lesson) {
     return (
-      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-[#f7f5ef] px-6 text-center">
-        <p className="text-sm font-bold text-[#46524a]">No encontramos esa lección.</p>
+      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-surface-cream px-6 text-center">
+        <p className="text-sm font-bold text-ink-soft">No encontramos esa lección.</p>
         <button
           onClick={() => navigate('/')}
-          className="rounded-lg bg-[#1f7a57] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white"
+          className="rounded-lg bg-brand-pine px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white"
         >
           Volver al inicio
         </button>

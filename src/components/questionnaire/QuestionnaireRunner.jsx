@@ -23,14 +23,14 @@ const POSTTEST_SECTION_LABELS = {
 function SusInstructionCard() {
   return (
     <div className="flex flex-col gap-4" data-testid="sus-instruction">
-      <div className="rounded-xl border border-[#e3ded2] bg-white p-4 shadow-sm">
-        <p className="text-[0.7rem] font-bold uppercase tracking-[0.8px] text-primary">
+      <div className="rounded-xl border border-hairline bg-white p-4 shadow-sm">
+        <p className="text-label font-bold uppercase tracking-[0.8px] text-primary">
           Sección C. Evaluación de usabilidad
         </p>
-        <h2 className="mt-2 text-[1.25rem] font-black leading-tight text-foreground">
+        <h2 className="mt-2 text-xl font-black leading-tight text-foreground">
           Instrucción para responder esta sección
         </h2>
-        <div className="mt-3 space-y-3 text-[0.9rem] font-medium leading-relaxed text-muted-foreground">
+        <div className="mt-3 space-y-3 text-sm font-medium leading-relaxed text-muted-foreground">
           <p>
             A continuación encontrarás afirmaciones sobre tu experiencia usando la aplicación. Algunas están escritas en sentido positivo y otras en sentido negativo.
           </p>
@@ -40,11 +40,11 @@ function SusInstructionCard() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#d8ddd5] bg-[#fbfaf7] p-4 shadow-sm">
-        <p className="text-[0.78rem] font-black uppercase tracking-[0.12em] text-[#6d756e]">
+      <div className="rounded-xl border border-edge bg-surface-raise p-4 shadow-sm">
+        <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
           Escala de respuesta
         </p>
-        <div className="mt-3 grid gap-2 text-sm font-bold text-[#17211d]">
+        <div className="mt-3 grid gap-2 text-sm font-bold text-ink">
           <p><span className="text-primary">1</span> = Totalmente en desacuerdo</p>
           <p><span className="text-primary">2</span> = En desacuerdo</p>
           <p><span className="text-primary">3</span> = Ni de acuerdo ni en desacuerdo</p>
@@ -53,7 +53,7 @@ function SusInstructionCard() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#f4d7ad] bg-[#fff8ec] p-4 text-[#8a4b12] shadow-sm">
+      <div className="rounded-xl border border-gold-line bg-gold-wash p-4 text-gold-ink shadow-sm">
         <p className="text-sm font-bold leading-relaxed">
           Por ejemplo, si una afirmación dice que la aplicación fue difícil o confusa, estar de acuerdo significa que sí encontraste esa dificultad.
         </p>
@@ -167,7 +167,7 @@ export default function QuestionnaireRunner({ items, phase, onComplete }) {
     <div className="screen justify-between bg-background" data-testid="questionnaire-screen">
       <div className="flex items-center gap-3 px-4 pt-3.5 pb-2">
         <button
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-border bg-card text-[1.3rem] font-bold text-muted-foreground transition-all not-disabled:active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-35"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-border bg-card text-xl font-bold text-muted-foreground transition-all not-disabled:active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-35"
           onClick={handleBack}
           disabled={index === 0 || submitting}
           aria-label="Pregunta anterior"
@@ -175,7 +175,7 @@ export default function QuestionnaireRunner({ items, phase, onComplete }) {
           ←
         </button>
         <ProgressBar value={progress} />
-        <span className="min-w-12 text-right text-[0.82rem] font-bold tabular-nums text-muted-foreground">
+        <span className="min-w-12 text-right text-sm font-bold tabular-nums text-muted-foreground">
           {index + 1}/{items.length}
         </span>
       </div>
@@ -213,7 +213,7 @@ export default function QuestionnaireRunner({ items, phase, onComplete }) {
           {showSusIntro ? 'Entendido, continuar' : submitting ? 'Guardando...' : isLast ? 'Finalizar' : 'Siguiente →'}
         </button>
         {!showSusIntro && !item.is_required && (
-          <p className="text-center text-[0.78rem] italic text-muted-foreground">
+          <p className="text-center text-xs italic text-muted-foreground">
             Esta pregunta es opcional - puedes dejarla en blanco.
           </p>
         )}

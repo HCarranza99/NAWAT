@@ -66,17 +66,17 @@ export default function InstallPromptScreen() {
 
           {/* iOS: no hay API que pedir, hay que enseñar el gesto. */}
           {ios && !canInstall && (
-            <div className="mt-4 w-full rounded-2xl border border-hairline bg-[#f7f5ef] p-4 text-left">
-              <p className="text-[0.8rem] font-black uppercase tracking-[0.1em] text-[#1f7a57]">
+            <div className="mt-4 w-full rounded-2xl border border-hairline bg-surface-cream p-4 text-left">
+              <p className="text-xs font-black uppercase tracking-[0.1em] text-brand-pine">
                 En iPhone
               </p>
-              <ol className="mt-2 flex flex-col gap-1.5 text-[0.85rem] font-medium leading-snug text-[#3d4a44]">
+              <ol className="mt-2 flex flex-col gap-1.5 text-sm font-medium leading-snug text-ink-soft">
                 <li className="flex items-start gap-2">
-                  <Share className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" aria-hidden="true" />
+                  <Share className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" aria-hidden="true" />
                   <span>Tocá el botón de compartir, abajo en Safari.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Plus className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" aria-hidden="true" />
+                  <Plus className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" aria-hidden="true" />
                   <span>Elegí «Agregar a inicio» y confirmá.</span>
                 </li>
               </ol>
@@ -98,7 +98,7 @@ export default function InstallPromptScreen() {
 
         {canInstall && (
           <button
-            className="py-2 text-[0.88rem] font-semibold text-muted-foreground underline"
+            className="py-2 text-sm font-semibold text-muted-foreground underline"
             onClick={finishInstallPrompt}
           >
             Ahora no
@@ -111,9 +111,9 @@ export default function InstallPromptScreen() {
 
 function Ventaja({ icon: Icon, children }) {
   return (
-    <li className="flex items-start gap-2.5 rounded-xl bg-[#f0fbf4] px-3.5 py-3">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" aria-hidden="true" />
-      <span className="text-[0.85rem] font-medium leading-snug text-[#25443a]">{children}</span>
+    <li className="flex items-start gap-2.5 rounded-xl bg-correct-wash px-3.5 py-3">
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" aria-hidden="true" />
+      <span className="text-sm font-medium leading-snug text-[#25443a]">{children}</span>
     </li>
   )
 }

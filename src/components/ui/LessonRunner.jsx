@@ -1,12 +1,12 @@
-import { useState, useRef, useMemo } from 'react'
-import { ArrowRight, BookOpen, Crown, Heart, RotateCcw, Sparkles, X } from 'lucide-react'
+import { useState, useRef, useMemo, useEffect } from 'react'
+import { ArrowRight, BookOpen, Crown, Flame, Heart, RotateCcw, Sparkles, X } from 'lucide-react'
 
 import { GAME_CONFIG } from '../../data/gameConfig'
 import useGameStore from '../../store/useGameStore'
 import { srsKeyForItem } from '../../lib/srs'
 import { buildExercises, correctAnswerFor } from '../../lib/exerciseEngine'
 import { isLessonUnverified } from '../../lib/verification'
-import { playCorrect, playWrong, playComplete } from '../../lib/sounds'
+import { playCorrect, playWrong, playComplete, buzz } from '../../lib/sounds'
 import { logExerciseResponse } from '../../services/analytics'
 
 import ProgressBar from './ProgressBar'
@@ -15,6 +15,7 @@ import FeedbackModal from './FeedbackModal'
 import TutorChat from './TutorChat'
 import { TUTOR_ACTIVO } from '../../data/funciones'
 import Torogoz from './Torogoz'
+import { torogozSrc } from './torogozPoses'
 import ReviewBadge from './ReviewBadge'
 import MultipleChoiceText from '../exercises/MultipleChoiceText'
 import Flashcard from '../exercises/Flashcard'
@@ -36,6 +37,13 @@ import MultipleChoiceImage from '../exercises/MultipleChoiceImage'
  */
 const TIPOS_INFORMATIVOS = new Set(['dialogue', 'note', 'task', 'flashcard'])
 const esEvaluable = (item) => !TIPOS_INFORMATIVOS.has(item?.type)
+
+/** Elogios que rotan al acertar, para que no se lea siempre la misma frase. */
+const ELOGIOS = ['¡Correcto!', '¡Muy bien!', '¡Eso es!', '¡Excelente!', '¡Bien hecho!', '¡Tal cual!']
+const elogioAlAzar = (anterior) => {
+  const opciones = ELOGIOS.filter((e) => e !== anterior)
+  return opciones[Math.floor(Math.random() * opciones.length)]
+}
 
 export default function LessonRunner({
   lesson,
@@ -60,6 +68,22 @@ export default function LessonRunner({
   const [failedItems, setFailedItems] = useState([])
   const [retryMode, setRetryMode] = useState(false)
   const [tutorOpen, setTutorOpen] = useState(false)
+
+  // Sensación de juego: racha de aciertos seguidos, elogio del momento y el
+  // "+XP" que sube por la pantalla al acertar.
+  const [combo, setCombo] = useState(0)
+  const [praise, setPraise] = useState(ELOGIOS[0])
+  const [lastXp, setLastXp] = useState(0)
+  const [xpFly, setXpFly] = useState(null)
+
+  // Las poses de acierto, error y festejo se precargan para que el Torogoz
+  // aparezca junto con el panel y no un instante después.
+  useEffect(() => {
+    ;['happy', 'surprised', 'celebrate', 'tired'].forEach((pose) => {
+      const img = new Image()
+      img.src = torogozSrc(pose)
+    })
+  }, [])
 
   const attemptIdRef = useRef(null)
   const lessonStartRef = useRef(null)
@@ -116,10 +140,10 @@ export default function LessonRunner({
 
   if (phase === 'intro') {
     return (
-      <div className="screen bg-[#f7f5ef] px-5 py-5 lg:mx-auto lg:w-full lg:max-w-[660px] lg:px-0">
+      <div className="screen bg-surface-cream px-5 py-5 lg:mx-auto lg:w-full lg:max-w-[660px] lg:px-0">
         <div className="flex justify-end">
           <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#d8ddd5] bg-white text-[#46524a] shadow-sm transition active:scale-95"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-edge bg-white text-ink-soft shadow-sm transition active:scale-95"
             onClick={onExit}
             aria-label="Salir"
           >
@@ -138,11 +162,11 @@ export default function LessonRunner({
                 <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
                 <div className="relative flex h-full flex-col justify-between p-5 text-white">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 rounded-md border border-white/12 bg-white/10 px-3 py-2 text-[0.68rem] font-black uppercase tracking-[0.14em] text-white/72">
-                      {isBoss ? <Crown className="h-4 w-4 text-[#f4a261]" /> : <BookOpen className="h-4 w-4 text-[#9ddfc6]" />}
+                    <span className="inline-flex items-center gap-2 rounded-md border border-white/12 bg-white/10 px-3 py-2 text-label font-black uppercase tracking-[0.14em] text-white/72">
+                      {isBoss ? <Crown className="h-4 w-4 text-brand-gold" /> : <BookOpen className="h-4 w-4 text-brand-mint" />}
                       {isBoss ? 'Repaso final' : 'Lección'}
                     </span>
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#f4a261] text-[#102f29]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-brand-gold text-brand-forest">
                       {isBoss ? <Crown className="h-7 w-7" /> : <BookOpen className="h-7 w-7" />}
                     </div>
                   </div>
@@ -155,39 +179,39 @@ export default function LessonRunner({
               </div>
 
               <div className="space-y-4 p-4">
-                <div className="grid grid-cols-[1fr_112px] items-center gap-3 rounded-lg border border-[#9ddfc6]/35 bg-[#eef8f2] p-3">
+                <div className="grid grid-cols-[1fr_112px] items-center gap-3 rounded-lg border border-brand-mint/35 bg-pine-wash p-3">
                   <div>
-                    <p className="text-[0.64rem] font-black uppercase tracking-[0.14em] text-[#1f7a57]">
+                    <p className="text-2xs font-black uppercase tracking-[0.14em] text-brand-pine">
                       Tu guía
                     </p>
-                    <p className="mt-1 text-sm font-bold leading-snug text-[#102f29]">
+                    <p className="mt-1 text-sm font-bold leading-snug text-brand-forest">
                       {isBoss
                         ? 'Respira, revisa con calma y demuestra todo lo que aprendiste.'
                         : 'Te acompaño en esta lección. Lee, escucha y responde a tu ritmo.'}
                     </p>
                   </div>
                   <div className="relative flex h-24 items-end justify-center">
-                    <div className="absolute bottom-1 h-9 w-20 rounded-full bg-[#102f29]/10 blur-md" />
+                    <div className="absolute bottom-1 h-9 w-20 rounded-full bg-brand-forest/10 blur-md" />
                     <Torogoz emotion={isBoss ? 'proud' : 'greeting'} size={108} />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-md border border-[#e3ded2] bg-[#fbfaf7] p-3">
-                    <p className="text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">Ejercicios</p>
-                    <p className="mt-2 text-2xl font-black leading-none text-[#17211d]">{exercises.length}</p>
+                  <div className="rounded-md border border-hairline bg-surface-raise p-3">
+                    <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">Ejercicios</p>
+                    <p className="mt-2 text-2xl font-black leading-none text-ink">{exercises.length}</p>
                   </div>
-                  <div className="rounded-md border border-[#e3ded2] bg-[#fbfaf7] p-3">
-                    <p className="text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">Vidas</p>
-                    <p className="mt-2 flex items-center gap-1.5 text-2xl font-black leading-none text-[#17211d]">
-                      <Heart className="h-5 w-5 text-[#d94848]" />
+                  <div className="rounded-md border border-hairline bg-surface-raise p-3">
+                    <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">Vidas</p>
+                    <p className="mt-2 flex items-center gap-1.5 text-2xl font-black leading-none text-ink">
+                      <Heart className="h-5 w-5 text-heart" />
                       {lives}
                     </p>
                   </div>
                 </div>
 
                 {isBoss && (
-                  <div className="rounded-md border border-[#f4d7ad] bg-[#fff8ec] p-3 text-sm font-semibold leading-snug text-[#8a4b12]">
+                  <div className="rounded-md border border-gold-line bg-gold-wash p-3 text-sm font-semibold leading-snug text-gold-ink">
                     Repasa todo lo aprendido en esta sección y confirma que ya dominas las palabras clave.
                   </div>
                 )}
@@ -195,16 +219,16 @@ export default function LessonRunner({
                 {unverified && <ReviewBadge variant="note" />}
 
                 {!isBoss && previewWords.length > 0 && (
-                  <div className="rounded-lg border border-[#e3ded2] bg-[#fbfaf7] p-4">
-                    <p className="mb-3 text-[0.68rem] font-black uppercase tracking-[0.16em] text-[#6d756e]">
+                  <div className="rounded-lg border border-hairline bg-surface-raise p-4">
+                    <p className="mb-3 text-label font-black uppercase tracking-[0.16em] text-ink-muted">
                       Vas a practicar
                     </p>
                     <div className="space-y-2">
                       {previewWords.map((word) => (
                         <div key={`${word.nahuat_word}-${word.spanish_translation}`} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-md bg-white px-3 py-2 text-sm shadow-sm">
-                          <span className="truncate font-black text-[#17211d]">{word.nahuat_word}</span>
-                          <ArrowRight className="h-4 w-4 text-[#8b938c]" />
-                          <span className="truncate text-right font-semibold text-[#6d756e]">{word.spanish_translation}</span>
+                          <span className="truncate font-black text-ink">{word.nahuat_word}</span>
+                          <ArrowRight className="h-4 w-4 text-ink-faint" />
+                          <span className="truncate text-right font-semibold text-ink-muted">{word.spanish_translation}</span>
                         </div>
                       ))}
                     </div>
@@ -255,9 +279,20 @@ export default function LessonRunner({
     }
   }
 
+  /** Lo que se ve y se oye al acertar: sonido que sube con la racha, +XP, elogio. */
+  const celebrateCorrect = (xp) => {
+    const nextCombo = combo + 1
+    setCombo(nextCombo)
+    playCorrect(nextCombo)
+    buzz(15)
+    setLastXp(xp)
+    setPraise((prev) => elogioAlAzar(prev))
+    setXpFly({ key: Date.now(), xp })
+  }
+
   const handleCorrect = () => {
-    playCorrect()
     const xp = xpForType(current.type)
+    celebrateCorrect(xp)
     const updated = { correct: score.correct + 1, xp: score.xp + xp }
     setScore(updated)
     recordExerciseResponse(current, true)
@@ -267,6 +302,8 @@ export default function LessonRunner({
 
   const handleWrong = () => {
     playWrong()
+    buzz([30, 50, 30])
+    setCombo(0)
     setLives((n) => Math.max(0, n - 1))
     recordExerciseResponse(current, false)
     recordReview(srsKeyForItem(current), false)
@@ -289,8 +326,13 @@ export default function LessonRunner({
   }
 
   const handleLightningComplete = (passed, results) => {
-    if (passed) playComplete()
-    else playWrong()
+    if (passed) {
+      playComplete()
+      setCombo((n) => n + 1)
+    } else {
+      playWrong()
+      setCombo(0)
+    }
     const xp = passed ? xpForType('lightning') : 0
     const updated = passed ? { correct: score.correct + 1, xp: score.xp + xp } : score
     // Registra cada pregunta de la ronda en el SRS. No cuesta vidas (es un reto de ritmo).
@@ -313,13 +355,15 @@ export default function LessonRunner({
     goNext(score)
   }
 
+  // Antes el emparejamiento terminaba y pasaba al siguiente sin decir nada.
+  // Ahora festeja igual que cualquier acierto y muestra el panel de "Continuar".
   const handleMatchingComplete = () => {
-    playCorrect()
     const xp = xpForType('matching')
+    celebrateCorrect(xp)
     const updated = { correct: score.correct + 1, xp: score.xp + xp }
     recordExerciseResponse(current, true)
     setScore(updated)
-    goNext(updated)
+    setFeedback('correct')
   }
 
   const renderExercise = () => {
@@ -355,7 +399,7 @@ export default function LessonRunner({
         return <TaskCard item={current} onContinue={() => handlePresented()} />
       default:
         return (
-          <div className="rounded-lg border border-[#e3ded2] bg-white p-5 text-center text-sm font-semibold text-[#6d756e]">
+          <div className="rounded-lg border border-hairline bg-white p-5 text-center text-sm font-semibold text-ink-muted">
             Tipo de ejercicio no soportado: {current.type}
           </div>
         )
@@ -365,39 +409,49 @@ export default function LessonRunner({
   const progress = currentIndex / items.length
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f7f5ef] lg:mx-auto lg:h-svh lg:w-full lg:max-w-[660px]">
-      <header className="sticky top-0 z-20 border-b border-[#e3ded2] bg-[#f7f5ef]/95 px-4 py-3 backdrop-blur">
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-surface-cream lg:mx-auto lg:h-svh lg:w-full lg:max-w-[660px]">
+      <header className="sticky top-0 z-20 border-b border-hairline bg-surface-cream/95 px-4 py-3 backdrop-blur">
         <div className="flex items-center gap-3">
           <button
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#d8ddd5] bg-white text-[#46524a] shadow-sm transition active:scale-95"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-edge bg-white text-ink-soft shadow-sm transition active:scale-95"
             onClick={onExit}
             aria-label="Salir de la lección"
           >
             <X className="h-5 w-5" />
           </button>
           <div className="flex-1">
-            <ProgressBar value={progress} />
-            <p className="mt-1.5 text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">
+            <ProgressBar value={progress} hot={combo >= 3} />
+            <p className="mt-1.5 text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">
               {currentIndex + 1}/{items.length} ejercicios
             </p>
           </div>
           {/* Tutor apagado por ahora (ver TUTOR_ACTIVO en data/funciones.js) */}
           {TUTOR_ACTIVO && (
             <button
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-[#1f7a57]/25 bg-[#eef8f2] px-2.5 text-[#1f7a57] shadow-sm transition active:scale-95"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-brand-pine/25 bg-pine-wash px-2.5 text-brand-pine shadow-sm transition active:scale-95"
               onClick={() => setTutorOpen(true)}
               aria-label="Abrir el tutor"
             >
               <Sparkles className="h-4 w-4" />
-              <span className="text-[0.68rem] font-black uppercase tracking-[0.08em]">Tutor</span>
+              <span className="text-label font-black uppercase tracking-[0.08em]">Tutor</span>
             </button>
+          )}
+          {combo >= 2 && (
+            <span
+              key={combo}
+              className="animate-combo-pop inline-flex h-10 shrink-0 items-center gap-1 rounded-md bg-ember px-2.5 text-sm font-black text-white shadow-[0_3px_0_var(--gold-ink)]"
+              aria-label={`${combo} aciertos seguidos`}
+            >
+              <Flame className="h-4 w-4" />
+              {combo}
+            </span>
           )}
           <LivesBar lives={lives} max={GAME_CONFIG.lives.max} />
         </div>
       </header>
 
       {retryMode && (
-        <div className="mx-5 mt-4 flex items-center gap-2 rounded-md border border-[#f4d7ad] bg-[#fff8ec] px-3 py-2 text-sm font-bold text-[#8a4b12]">
+        <div className="mx-5 mt-4 flex items-center gap-2 rounded-md border border-gold-line bg-gold-wash px-3 py-2 text-sm font-bold text-gold-ink">
           <RotateCcw className="h-4 w-4" />
           Repasando los ejercicios que fallaste
         </div>
@@ -415,7 +469,21 @@ export default function LessonRunner({
           noLives={lives === 0}
           exampleSentence={current?.example_sentence}
           exampleTranslation={current?.example_translation}
+          praise={praise}
+          xpGained={lastXp}
+          combo={combo}
         />
+      )}
+
+      {xpFly && (
+        <span
+          key={xpFly.key}
+          className="animate-xp-fly pointer-events-none absolute bottom-56 left-1/2 z-[60] inline-flex items-center gap-1 rounded-full bg-brand-gold px-3 py-1.5 text-base font-black text-brand-forest shadow-[0_3px_0_var(--brand-gold-deep),0_10px_24px_rgba(244,162,97,0.4)]"
+          onAnimationEnd={() => setXpFly(null)}
+          aria-hidden="true"
+        >
+          <Sparkles className="h-4 w-4" /> +{xpFly.xp} XP
+        </span>
       )}
 
       {TUTOR_ACTIVO && (

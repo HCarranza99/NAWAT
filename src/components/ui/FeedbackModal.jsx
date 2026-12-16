@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, HeartCrack, XCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Flame, HeartCrack, Sparkles, XCircle } from 'lucide-react'
 import Torogoz from './Torogoz'
 
 /**
@@ -12,13 +12,13 @@ function ExampleUsage({ sentence, translation }) {
   const isPhrase = /\s/.test(sentence.trim())
 
   return (
-    <div className="mt-3 rounded-2xl border border-[#d8ddd5] bg-white/70 px-3.5 py-2.5">
-      <p className="text-[0.58rem] font-black uppercase tracking-[0.14em] text-[#8b938c]">
+    <div className="mt-3 rounded-2xl border border-edge bg-white/70 px-3.5 py-2.5">
+      <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-faint">
         {isPhrase ? 'Así se usa' : 'Ejemplo'}
       </p>
-      <p className="mt-1 text-[0.92rem] font-black leading-snug text-[#17211d]">{sentence}</p>
+      <p className="mt-1 text-sm font-black leading-snug text-ink">{sentence}</p>
       {translation && (
-        <p className="mt-0.5 text-[0.78rem] font-semibold leading-snug text-[#6d756e]">
+        <p className="mt-0.5 text-xs font-semibold leading-snug text-ink-muted">
           {translation}
         </p>
       )}
@@ -33,6 +33,9 @@ export default function FeedbackModal({
   noLives = false,
   exampleSentence = null,
   exampleTranslation = null,
+  praise = '¡Correcto!',
+  xpGained = 0,
+  combo = 0,
 }) {
   const isCorrect = type === 'correct'
   const showNoLives = noLives && !isCorrect
@@ -40,12 +43,12 @@ export default function FeedbackModal({
   const tone = isCorrect
     ? {
         icon: CheckCircle2,
-        title: '¡Correcto!',
-        text: 'Muy bien. Sigamos con la siguiente.',
-        mascot: 'happy',
-        panel: 'border-[#52b788]/35 bg-[#f0fbf4]',
-        iconWrap: 'bg-[#d8f3dc] text-[#1f7a57]',
-        button: 'bg-[#1f7a57] text-white shadow-[0_10px_22px_rgba(31,122,87,0.2)]',
+        title: praise,
+        text: combo >= 3 ? `${combo} seguidas. ¡Vas con todo!` : 'Muy bien. Sigamos con la siguiente.',
+        mascot: combo >= 3 ? 'celebrate' : 'happy',
+        panel: 'border-correct/35 bg-correct-wash',
+        iconWrap: 'bg-correct-pale text-brand-pine',
+        button: 'btn-3d-primary',
       }
     : showNoLives
       ? {
@@ -53,35 +56,54 @@ export default function FeedbackModal({
           title: 'Sin vidas',
           text: 'No pasa nada: puedes reintentar la lección al instante.',
           mascot: 'tired',
-          panel: 'border-[#e63946]/30 bg-[#fff0f1]',
-          iconWrap: 'bg-[#ffe0e3] text-[#b91c1c]',
-          button: 'bg-[#b91c1c] text-white shadow-[0_10px_22px_rgba(185,28,28,0.18)]',
+          panel: 'border-wrong/30 bg-wrong-wash',
+          iconWrap: 'bg-wrong-pale text-wrong-ink',
+          button: 'btn-3d-danger',
         }
       : {
           icon: XCircle,
-          title: 'Respuesta correcta',
+          // Antes el título decía "Respuesta correcta" en el panel de ERROR, y se
+          // leía como si hubiera acertado. Ahora el título dice que falló, con
+          // calma, y la respuesta va debajo con su etiqueta.
+          title: 'Casi…',
+          label: 'La respuesta era',
           text: correctAnswer,
-          mascot: 'sad',
-          panel: 'border-[#e63946]/30 bg-[#fff0f1]',
-          iconWrap: 'bg-[#ffe0e3] text-[#b91c1c]',
-          button: 'bg-[#b91c1c] text-white shadow-[0_10px_22px_rgba(185,28,28,0.18)]',
+          mascot: 'surprised',
+          panel: 'border-wrong/30 bg-wrong-wash',
+          iconWrap: 'bg-wrong-pale text-wrong-ink',
+          button: 'btn-3d-danger',
         }
 
   const Icon = tone.icon
 
   return (
     <div className="fixed bottom-0 left-1/2 z-50 w-full max-w-[480px] -translate-x-1/2 px-4 pb-4">
-      <div className={`animate-feedback-slide-up rounded-[1.6rem] border p-4 shadow-[0_-2px_0_rgba(255,255,255,0.6)_inset,0_24px_60px_rgba(37,48,42,0.28)] ${tone.panel}`}>
+      <div className={`animate-feedback-slide-up rounded-2xl border p-4 shadow-[0_-2px_0_rgba(255,255,255,0.6)_inset,0_24px_60px_rgba(37,48,42,0.28)] ${tone.panel}`}>
         <div className="flex items-start gap-3">
           <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tone.iconWrap}`}>
             <Icon className="h-6 w-6" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-black leading-tight text-[#17211d]">{tone.title}</p>
-            <p className="mt-1 text-sm font-semibold leading-snug text-[#46524a]">{tone.text}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-lg font-black leading-tight text-ink">{tone.title}</p>
+              {isCorrect && xpGained > 0 && (
+                <span className="animate-pop-in inline-flex items-center gap-1 rounded-full bg-brand-gold px-2 py-0.5 text-xs font-black text-brand-forest shadow-[0_2px_0_var(--brand-gold-deep)]">
+                  <Sparkles className="h-3 w-3" /> +{xpGained} XP
+                </span>
+              )}
+              {isCorrect && combo >= 3 && (
+                <span className="animate-pop-in inline-flex items-center gap-1 rounded-full bg-ember px-2 py-0.5 text-xs font-black text-white">
+                  <Flame className="h-3 w-3" /> ×{combo}
+                </span>
+              )}
+            </div>
+            {tone.label && (
+              <p className="mt-1 text-2xs font-black uppercase tracking-[0.14em] text-wrong-ink/80">{tone.label}</p>
+            )}
+            <p className={`mt-1 leading-snug ${tone.label ? 'text-base font-black text-ink' : 'text-sm font-semibold text-ink-soft'}`}>{tone.text}</p>
           </div>
-          <div className="-mt-7 -mr-1 shrink-0 drop-shadow-[0_8px_16px_rgba(37,48,42,0.18)]">
-            <Torogoz emotion={tone.mascot} size={82} />
+          <div className={`-mt-7 -mr-1 shrink-0 drop-shadow-[0_8px_16px_rgba(37,48,42,0.18)] ${isCorrect ? 'animate-mascot-hop' : ''}`}>
+            <Torogoz emotion={tone.mascot} size={82} eager />
           </div>
         </div>
 
@@ -91,7 +113,7 @@ export default function FeedbackModal({
         )}
 
         <button
-          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-base font-black transition-transform duration-100 active:translate-y-0.5 ${tone.button}`}
+          className={`btn-3d mt-4 py-3.5 ${tone.button}`}
           onClick={onContinue}
         >
           {showNoLives ? 'Ver mi resultado' : 'Continuar'}

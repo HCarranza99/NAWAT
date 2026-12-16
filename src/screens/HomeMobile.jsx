@@ -47,29 +47,29 @@ export default function HomeMobile({ greeting }) {
         <div className="flex items-center gap-2.5">
           <TorogozBadge size={44} />
           <div>
-            <p className="flex items-center gap-1 text-[0.6rem] font-black uppercase tracking-[0.18em] text-[#1f7a57]">
+            <p className="flex items-center gap-1 text-2xs font-black uppercase tracking-[0.18em] text-brand-pine">
               <Leaf className="h-3 w-3" /> Aprende
             </p>
-            <h1 className="mt-0.5 text-2xl font-black leading-none text-[#17211d]">Nawat</h1>
+            <h1 className="mt-0.5 text-2xl font-black leading-none text-ink">Nawat</h1>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-2xl border border-hairline bg-white px-3 py-2 shadow-[var(--elev-1)]">
-          <TopStat icon={Mountain} value={level} iconClass="text-[#1f7a57]" />
+          <TopStat icon={Mountain} value={level} iconClass="text-brand-pine" />
           <span className="h-4 w-px bg-hairline" />
-          <TopStat icon={Heart} value={GAME_CONFIG.lives.max} iconClass="fill-[#e63946] text-[#e63946]" />
+          <TopStat icon={Heart} value={GAME_CONFIG.lives.max} iconClass="fill-wrong text-wrong" />
           <span className="h-4 w-px bg-hairline" />
-          <TopStat icon={Flame} value={streak} iconClass="text-[#f4a261]" />
+          <TopStat icon={Flame} value={streak} iconClass="text-brand-gold" />
         </div>
       </header>
 
       {/* ── Saludo ── */}
       <div>
-        <p className="flex items-center gap-1.5 text-base font-bold text-[#1f7a57]">
+        <p className="flex items-center gap-1.5 text-base font-bold text-brand-pine">
           Hola, {firstName} <Sprout className="h-4 w-4" />
         </p>
-        <h2 className="mt-0.5 flex items-start gap-1.5 text-[1.8rem] font-black leading-[1.02] tracking-tight text-[#17211d]">
-          <span>Tu aventura <span className="text-[#1f7a57]">continúa</span></span>
-          <Sparkles className="mt-1 h-5 w-5 shrink-0 text-[#f4a261]" />
+        <h2 className="mt-0.5 flex items-start gap-1.5 text-3xl font-black leading-[1.02] tracking-tight text-ink">
+          <span>Tu aventura <span className="text-brand-pine">continúa</span></span>
+          <Sparkles className="mt-1 h-5 w-5 shrink-0 text-brand-gold" />
         </h2>
       </div>
 
@@ -79,33 +79,33 @@ export default function HomeMobile({ greeting }) {
           whileTap={{ scale: 0.99 }}
           onClick={goNext}
           style={{ background: `radial-gradient(circle at 84% 16%, ${pathSection.color || '#f4a261'}26 0, transparent 48%), linear-gradient(160deg, #16463a 0%, #102f29 72%)` }}
-          className="group relative block w-full overflow-hidden rounded-[1.8rem] border border-white/10 p-4 text-left shadow-[0_18px_40px_rgba(16,47,41,0.26)] transition"
+          className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 p-4 text-left shadow-[0_18px_40px_rgba(16,47,41,0.26)] transition"
         >
           <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           <div className="relative z-10 max-w-[64%]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f4a261]/30 bg-[#f4a261]/12 px-3 py-1.5 text-[0.58rem] font-black uppercase tracking-[0.14em] text-[#f4a261]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/30 bg-brand-gold/12 px-3 py-1.5 text-2xs font-black uppercase tracking-[0.14em] text-brand-gold">
               {next.isBoss ? <Crown className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
               {next.isBoss ? 'Reto final' : 'Siguiente lección'}
             </span>
-            <h3 className="mt-2.5 text-[1.35rem] font-black leading-tight tracking-tight text-white">{next.lesson.title}</h3>
-            <p className="mt-1 line-clamp-1 text-[0.82rem] font-semibold leading-snug text-white/60">{next.lesson.description}</p>
+            <h3 className="mt-2.5 text-xl font-black leading-tight tracking-tight text-white">{next.lesson.title}</h3>
+            <p className="mt-1 line-clamp-1 text-sm font-semibold leading-snug text-white/60">{next.lesson.description}</p>
 
             <div className="mt-3 flex flex-wrap gap-2">
               <HeroChip icon={Star} text={`+${heroXp} XP`} />
               <HeroChip icon={Clock3} text={`${heroMinutes} min`} />
             </div>
 
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#f7b076] to-[#f4a261] px-6 py-2.5 text-sm font-black text-[#102f29] shadow-[0_4px_0_#c47330,0_10px_20px_rgba(244,162,97,0.3)] transition-transform duration-150 group-active:translate-y-[3px] group-active:shadow-[0_1px_0_#c47330]">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-gold-light to-brand-gold px-6 py-2.5 text-sm font-black text-brand-forest shadow-[0_4px_0_#c47330,0_10px_20px_rgba(244,162,97,0.3)] transition-transform duration-150 group-active:translate-y-[3px] group-active:shadow-[0_1px_0_#c47330]">
               {next.isBoss ? 'Empezar reto' : 'Aprender ahora'}
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#102f29]/15">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-forest/15">
                 <ArrowRight className="h-3 w-3" />
               </span>
             </div>
           </div>
 
           <div className="pointer-events-none absolute right-3 top-4 z-20 max-w-[150px] rounded-2xl border border-black/5 bg-white px-3 py-2 shadow-[0_8px_20px_rgba(0,0,0,0.2)]">
-            <p className="text-[0.64rem] font-black text-[#102f29]">{greeting?.nahuat || '¡Nawat tiwelli!'}</p>
-            <p className="mt-0.5 text-[0.66rem] font-semibold leading-tight text-[#2d4d44]">{greeting?.spanish || '¿Vamos a practicar?'}</p>
+            <p className="text-2xs font-black text-brand-forest">{greeting?.nahuat || '¡Nawat tiwelli!'}</p>
+            <p className="mt-0.5 text-label font-semibold leading-tight text-[#2d4d44]">{greeting?.spanish || '¿Vamos a practicar?'}</p>
             <span className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-black/5 bg-white" />
           </div>
           <div className="pointer-events-none absolute -bottom-1 -right-1 z-10 drop-shadow-[0_12px_22px_rgba(0,0,0,0.34)]">
@@ -113,25 +113,25 @@ export default function HomeMobile({ greeting }) {
           </div>
         </motion.button>
       ) : (
-        <div className="rounded-[1.8rem] border border-hairline bg-white p-7 text-center shadow-[var(--elev-2)]">
-          <Trophy className="mx-auto h-9 w-9 text-[#c77918]" />
-          <h3 className="mt-3 text-xl font-black text-[#17211d]">¡Todo completado!</h3>
-          <p className="mt-1 text-sm text-[#6d756e]">Has terminado las lecciones disponibles.</p>
+        <div className="rounded-2xl border border-hairline bg-white p-7 text-center shadow-[var(--elev-2)]">
+          <Trophy className="mx-auto h-9 w-9 text-ember" />
+          <h3 className="mt-3 text-xl font-black text-ink">¡Todo completado!</h3>
+          <p className="mt-1 text-sm text-ink-muted">Has terminado las lecciones disponibles.</p>
         </div>
       )}
 
       {/* ── Tarjeta XP (delgada, debajo de la lección) ── */}
       <div
-        className="relative overflow-hidden rounded-[1.6rem] border border-white/10 p-4 text-white shadow-[0_16px_34px_rgba(16,47,41,0.24)]"
+        className="relative overflow-hidden rounded-2xl border border-white/10 p-4 text-white shadow-[0_16px_34px_rgba(16,47,41,0.24)]"
         style={{ background: 'radial-gradient(circle at 90% 0%, rgba(157,223,198,0.16) 0, transparent 45%), linear-gradient(160deg,#16463a 0%, #102f29 72%)' }}
       >
         <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-baseline gap-1.5">
-            <p className="text-[2rem] font-black leading-none">{xpInLevel}</p>
-            <p className="text-base font-black tracking-wide text-[#9ddfc6]">/ {xpPerLevel} XP</p>
+            <p className="text-3xl font-black leading-none">{xpInLevel}</p>
+            <p className="text-base font-black tracking-wide text-brand-mint">/ {xpPerLevel} XP</p>
           </div>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#f4a261]/45 bg-[#0c2620] text-[#f4a261] shadow-[0_0_22px_rgba(244,162,97,0.45)]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold/45 bg-[#0c2620] text-brand-gold shadow-[0_0_22px_rgba(244,162,97,0.45)]">
             <Trophy className="h-5 w-5" />
           </span>
         </div>
@@ -140,7 +140,7 @@ export default function HomeMobile({ greeting }) {
             initial={{ width: 0 }}
             animate={{ width: `${levelPct}%` }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="relative h-full rounded-full bg-gradient-to-r from-[#52b788] to-[#9ddfc6] shadow-[0_0_10px_rgba(157,223,198,0.7)]"
+            className="relative h-full rounded-full bg-gradient-to-r from-correct to-brand-mint shadow-[0_0_10px_rgba(157,223,198,0.7)]"
           >
             <Sparkles className="absolute -right-1 -top-[7px] h-3.5 w-3.5 text-[#fff4cf]" />
           </motion.div>
@@ -151,13 +151,13 @@ export default function HomeMobile({ greeting }) {
       <section className="surface-card-lg p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Leaf className="h-4 w-4 text-[#1f7a57]" />
-            <h3 className="text-base font-black tracking-tight text-[#17211d]">Ruta de hoy</h3>
+            <Leaf className="h-4 w-4 text-brand-pine" />
+            <h3 className="text-base font-black tracking-tight text-ink">Ruta de hoy</h3>
           </div>
           {reviewSeen > 0 && (
             <button
               onClick={() => navigate('/review')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#1f7a57]/25 bg-[#eef8f2] px-3 py-1.5 text-[0.66rem] font-black uppercase tracking-[0.08em] text-[#1f7a57] transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full border border-brand-pine/25 bg-pine-wash px-3 py-1.5 text-label font-black uppercase tracking-[0.08em] text-brand-pine transition active:scale-95"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Repasar{reviewDue > 0 ? ` · ${reviewDue}` : ''}
@@ -174,11 +174,11 @@ export default function HomeMobile({ greeting }) {
                 aria-label={step.lesson.title}
               >
                 <StepNode step={step} index={i + 1} />
-                <span className={`text-xs font-black ${step.isCurrent ? 'text-[#c77918]' : step.completed ? 'text-[#17211d]' : 'text-[#9aa39c]'}`}>{i + 1}</span>
+                <span className={`text-xs font-black ${step.isCurrent ? 'text-ember' : step.completed ? 'text-ink' : 'text-ink-faint'}`}>{i + 1}</span>
                 <StarRow count={step.stars} active={step.completed || step.isCurrent} />
               </button>
               {i < steps.length - 1 && (
-                <span className={`mt-[22px] h-0 flex-1 border-t-2 ${step.completed ? 'border-solid border-[#52b788]' : 'border-dotted border-[#cdd3cb]'}`} />
+                <span className={`mt-[22px] h-0 flex-1 border-t-2 ${step.completed ? 'border-solid border-correct' : 'border-dotted border-[#cdd3cb]'}`} />
               )}
             </div>
           ))}
@@ -193,15 +193,15 @@ function TopStat({ icon: Icon, value, iconClass }) {
   return (
     <span className="flex items-center gap-1">
       <Icon className={`h-[18px] w-[18px] ${iconClass}`} />
-      <span className="text-sm font-black tabular-nums text-[#17211d]">{value}</span>
+      <span className="text-sm font-black tabular-nums text-ink">{value}</span>
     </span>
   )
 }
 
 function HeroChip({ icon: Icon, text }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-[0.72rem] font-black text-white/85">
-      <Icon className="h-3.5 w-3.5 text-[#9ddfc6]" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-label font-black text-white/85">
+      <Icon className="h-3.5 w-3.5 text-brand-mint" />
       {text}
     </span>
   )
@@ -210,20 +210,20 @@ function HeroChip({ icon: Icon, text }) {
 function StepNode({ step, index }) {
   if (step.completed) {
     return (
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#1f7a57] bg-[#1f7a57] text-white shadow-[0_5px_12px_rgba(31,122,87,0.3)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-pine bg-brand-pine text-white shadow-[0_5px_12px_rgba(31,122,87,0.3)]">
         <Check className="h-5 w-5" strokeWidth={3} />
       </span>
     )
   }
   if (step.isCurrent) {
     return (
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#f4a261] bg-gradient-to-b from-[#f7b076] to-[#f4a261] text-base font-black text-[#102f29] shadow-[0_0_0_4px_rgba(244,162,97,0.18),0_6px_14px_rgba(244,162,97,0.35)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-gold bg-gradient-to-b from-brand-gold-light to-brand-gold text-base font-black text-brand-forest shadow-[0_0_0_4px_rgba(244,162,97,0.18),0_6px_14px_rgba(244,162,97,0.35)]">
         {index}
       </span>
     )
   }
   return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#dfe3dc] bg-[#0c2620] text-[#9ddfc6]/80">
+    <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#dfe3dc] bg-[#0c2620] text-brand-mint/80">
       <Lock className="h-4 w-4" />
     </span>
   )
@@ -235,7 +235,7 @@ function StarRow({ count, active }) {
       {[0, 1, 2].map((i) => (
         <Star
           key={i}
-          className={`h-3 w-3 ${i < count ? 'fill-[#f4a261] text-[#f4a261]' : active ? 'fill-[#e6e3da] text-[#e6e3da]' : 'fill-[#ebe8e0] text-[#ebe8e0]'}`}
+          className={`h-3 w-3 ${i < count ? 'fill-brand-gold text-brand-gold' : active ? 'fill-hairline text-hairline' : 'fill-hairline text-hairline'}`}
         />
       ))}
     </div>

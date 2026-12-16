@@ -16,7 +16,7 @@ export default function MascotTutorial({ onClose }) {
       highlightClass: '', // no highlight, just intro
       emotion: 'greeting',
       icon: Sparkles,
-      iconColor: 'text-[#f4a261]',
+      iconColor: 'text-brand-gold',
     },
     {
       title: 'Tus Vidas y Práctica',
@@ -24,7 +24,7 @@ export default function MascotTutorial({ onClose }) {
       highlightClass: 'highlight-lives',
       emotion: 'explaining',
       icon: Heart,
-      iconColor: 'text-[#d94848]',
+      iconColor: 'text-heart',
     },
     {
       title: 'Nivel y Progreso',
@@ -32,7 +32,7 @@ export default function MascotTutorial({ onClose }) {
       highlightClass: 'highlight-xp',
       emotion: 'achievement',
       icon: Award,
-      iconColor: 'text-[#f4a261]',
+      iconColor: 'text-brand-gold',
     },
     {
       title: 'Tu Próxima Lección',
@@ -40,7 +40,7 @@ export default function MascotTutorial({ onClose }) {
       highlightClass: 'highlight-next-lesson',
       emotion: 'happy',
       icon: BookOpen,
-      iconColor: 'text-[#1f7a57]',
+      iconColor: 'text-brand-pine',
     },
   ]
 
@@ -72,7 +72,7 @@ export default function MascotTutorial({ onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute top-[16px] right-5 w-[76px] h-[52px] rounded-lg border-2 border-[#f4a261] bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
+            className="absolute top-[16px] right-5 w-[76px] h-[52px] rounded-lg border-2 border-brand-gold bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
           />
         )}
         {currentStep.highlightClass === 'highlight-next-lesson' && (
@@ -80,7 +80,7 @@ export default function MascotTutorial({ onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute top-[324px] left-5 w-[calc(100%-40px)] h-[110px] rounded-lg border-2 border-[#1f7a57] bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
+            className="absolute top-[324px] left-5 w-[calc(100%-40px)] h-[110px] rounded-lg border-2 border-brand-pine bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
           />
         )}
       </AnimatePresence>
@@ -91,11 +91,11 @@ export default function MascotTutorial({ onClose }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-        className="relative z-20 w-full max-w-[440px] rounded-[2rem] border border-white/20 bg-white/95 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.3)] backdrop-blur-md"
+        className="relative z-20 w-full max-w-[440px] rounded-2xl border border-white/20 bg-white/95 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.3)] backdrop-blur-md"
       >
         {/* Botón de cerrar */}
         <button
-          className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e3ded2] bg-white text-[#6d756e] shadow-sm transition active:scale-90"
+          className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-white text-ink-muted shadow-sm transition active:scale-90"
           onClick={onClose}
           aria-label="Cerrar tutorial"
         >
@@ -105,13 +105,13 @@ export default function MascotTutorial({ onClose }) {
         {/* Contenedor del Avatar y Título */}
         <div className="flex flex-col items-center">
           <div className="relative -mt-20 mb-3 flex justify-center">
-            <div className="absolute inset-0 -z-10 h-36 w-36 scale-110 rounded-full bg-gradient-to-tr from-[#102f29]/10 to-[#9ddfc6]/40 blur-lg animate-pulse" />
+            <div className="absolute inset-0 -z-10 h-36 w-36 scale-110 rounded-full bg-gradient-to-tr from-brand-forest/10 to-brand-mint/40 blur-lg animate-pulse" />
             <Torogoz emotion={currentStep.emotion} size={150} />
           </div>
 
           <div className="flex items-center gap-2">
             <Icon className={`h-5 w-5 ${currentStep.iconColor}`} />
-            <h2 className="text-xl font-black text-[#102f29]">{currentStep.title}</h2>
+            <h2 className="text-xl font-black text-brand-forest">{currentStep.title}</h2>
           </div>
 
           <p className="mt-3.5 text-center text-sm font-semibold leading-relaxed text-[#5f6b63] min-h-[72px]">
@@ -126,14 +126,14 @@ export default function MascotTutorial({ onClose }) {
               <div
                 key={idx}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
-                  idx === step ? 'w-6 bg-[#1f7a57]' : 'w-2.5 bg-[#e3ded2]'
+                  idx === step ? 'w-6 bg-brand-pine' : 'w-2.5 bg-hairline'
                 }`}
               />
             ))}
           </div>
 
           <button
-            className="flex items-center justify-center rounded-full bg-[#1f7a57] px-6 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(31,122,87,0.22)] transition active:scale-95 hover:bg-[#1a6649]"
+            className="flex items-center justify-center rounded-full bg-brand-pine px-6 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(31,122,87,0.22)] transition active:scale-95 hover:bg-[#1a6649]"
             onClick={handleNext}
           >
             {step === steps.length - 1 ? '¡Comenzar!' : 'Siguiente'}

@@ -293,12 +293,12 @@ export default function App() {
 function StudyThanksNotice({ onClose }) {
   return (
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm">
-      <div className="w-full max-w-[360px] rounded-[1.6rem] border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#52b788] to-[#1f7a57] text-white shadow-[0_10px_22px_rgba(31,122,87,0.3)]">
+      <div className="w-full max-w-[360px] rounded-2xl border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-correct to-brand-pine text-white shadow-[0_10px_22px_rgba(31,122,87,0.3)]">
           <span className="text-3xl">🌿</span>
         </div>
-        <h2 className="mt-4 text-xl font-black text-[#17211d]">¡Ya completaste el estudio!</h2>
-        <p className="mt-2 text-sm font-medium leading-snug text-[#6d756e]">
+        <h2 className="mt-4 text-xl font-black text-ink">¡Ya completaste el estudio!</h2>
+        <p className="mt-2 text-sm font-medium leading-snug text-ink-muted">
           Gracias por tu participación. Tus respuestas ya fueron registradas; no necesitas
           volver a contestar. Puedes seguir aprendiendo náhuat con total libertad.
         </p>
@@ -343,7 +343,7 @@ function DemoBanner() {
 
   return (
     <div className="fixed bottom-[76px] left-1/2 -translate-x-1/2 z-[200] pointer-events-none">
-      <div className="px-4 py-1 bg-[#F4A261] text-white text-[0.7rem] font-extrabold uppercase tracking-[1.5px] rounded-full shadow-lg pointer-events-auto">
+      <div className="px-4 py-1 bg-brand-gold text-white text-label font-extrabold uppercase tracking-[1.5px] rounded-full shadow-lg pointer-events-auto">
         MODO DEMO
       </div>
     </div>

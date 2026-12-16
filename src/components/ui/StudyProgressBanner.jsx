@@ -11,12 +11,12 @@ export default function StudyProgressBanner({ completed = 0, current = 'pretest'
 
   return (
     <div
-      className={`rounded-md border border-[#d8ddd5] bg-white/88 px-3 py-2 text-[#17211d] shadow-sm ${className}`.trim()}
+      className={`rounded-md border border-edge bg-white/88 px-3 py-2 text-ink shadow-sm ${className}`.trim()}
       data-testid="study-progress-banner"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[0.62rem] font-black uppercase leading-none tracking-[0.14em] text-[#6d756e]">
+          <p className="text-2xs font-black uppercase leading-none tracking-[0.14em] text-ink-muted">
             Progreso del estudio
           </p>
           <p className="mt-1 truncate text-xs font-extrabold leading-none">
@@ -28,13 +28,13 @@ export default function StudyProgressBanner({ completed = 0, current = 'pretest'
             <span
               key={step}
               className={`h-2 w-6 rounded-full ${
-                step <= safeCompleted ? 'bg-[#1f7a57]' : 'bg-[#d8ddd5]'
+                step <= safeCompleted ? 'bg-brand-pine' : 'bg-edge'
               }`}
             />
           ))}
         </div>
       </div>
-      <p className="mt-1 text-[0.68rem] font-semibold leading-snug text-[#6d756e]">
+      <p className="mt-1 text-label font-semibold leading-snug text-ink-muted">
         Ahora: {label}
       </p>
     </div>

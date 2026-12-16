@@ -18,8 +18,8 @@ export default function ReviewScreen() {
   // TODAS las palabras vistas (no solo las artesanales).
   if (!ready) {
     return (
-      <div className="screen items-center justify-center bg-[#f7f5ef]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#1f7a57]" />
+      <div className="screen items-center justify-center bg-surface-cream">
+        <Loader2 className="h-8 w-8 animate-spin text-brand-pine" />
       </div>
     )
   }
@@ -54,12 +54,12 @@ function ReviewSession({ sections, navigate }) {
 
   if (queue.length === 0) {
     return (
-      <div className="screen items-center justify-center gap-4 bg-[#f7f5ef] px-8 text-center lg:mx-auto lg:w-full lg:max-w-[560px]">
-        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eef8f2] text-[#1f7a57]">
+      <div className="screen items-center justify-center gap-4 bg-surface-cream px-8 text-center lg:mx-auto lg:w-full lg:max-w-[560px]">
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pine-wash text-brand-pine">
           <Sparkles className="h-8 w-8" />
         </span>
-        <h1 className="text-2xl font-black text-[#17211d]">Nada que repasar todavía</h1>
-        <p className="max-w-[320px] text-sm font-medium leading-snug text-[#6d756e]">
+        <h1 className="text-2xl font-black text-ink">Nada que repasar todavía</h1>
+        <p className="max-w-[320px] text-sm font-medium leading-snug text-ink-muted">
           Completa algunas lecciones y aquí aparecerán las palabras que conviene reforzar en el momento justo.
         </p>
         <button className="btn-3d btn-3d-primary mt-2" onClick={() => navigate('/')}>

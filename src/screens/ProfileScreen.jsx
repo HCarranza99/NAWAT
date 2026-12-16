@@ -33,12 +33,12 @@ import { sincronizarConLaNube } from '../services/sincronizacion'
 import { usePwaInstall } from '../hooks/usePwaInstall'
 import { textoDeUltimaSesion } from '../lib/ultimaSesion'
 
-function StatCard({ icon: Icon, value, label, tone = 'text-[#1f7a57]' }) {
+function StatCard({ icon: Icon, value, label, tone = 'text-brand-pine' }) {
   return (
     <div className="surface-card p-3.5">
       <Icon className={`h-5 w-5 ${tone}`} />
-      <p className="mt-3 text-2xl font-black leading-none text-[#17211d] tabular-nums">{value}</p>
-      <p className="mt-1 text-[0.64rem] font-bold uppercase tracking-[0.12em] text-[#6d756e]">{label}</p>
+      <p className="mt-3 text-2xl font-black leading-none text-ink tabular-nums">{value}</p>
+      <p className="mt-1 text-2xs font-bold uppercase tracking-[0.12em] text-ink-muted">{label}</p>
     </div>
   )
 }
@@ -154,13 +154,13 @@ export default function ProfileScreen() {
   }
 
   return (
-    <div className="screen bg-[#f7f5ef] pb-28 lg:pb-12">
+    <div className="screen bg-surface-cream pb-28 lg:pb-12">
       <header className="brand-header px-5 pb-6 pt-5 lg:hidden">
         <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <TorogozBadge size={54} />
             <div className="min-w-0">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#9ddfc6]">Perfil</p>
+              <p className="text-label font-bold uppercase tracking-[0.18em] text-brand-mint">Perfil</p>
               <h1 className="mt-1 truncate text-2xl font-black leading-none tracking-normal">
                 {participantName || 'Estudiante'}
               </h1>
@@ -168,7 +168,7 @@ export default function ProfileScreen() {
             </div>
           </div>
 
-          <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f7b076] to-[#f4a261] text-[#102f29] shadow-[0_8px_18px_rgba(244,162,97,0.35)]">
+          <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-forest shadow-[0_8px_18px_rgba(244,162,97,0.35)]">
             <Medal className="h-7 w-7" />
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function ProfileScreen() {
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/55">{xpInLevel}/{xpPerLevel} XP</p>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-white/14">
-            <div className="h-full rounded-full bg-[#9ddfc6] transition-[width] duration-500 ease-out" style={{ width: `${levelPct}%` }} />
+            <div className="h-full rounded-full bg-brand-mint transition-[width] duration-500 ease-out" style={{ width: `${levelPct}%` }} />
           </div>
         </div>
 
@@ -187,7 +187,7 @@ export default function ProfileScreen() {
           <div className={`inline-flex min-w-0 items-center gap-2 rounded-md border px-3 py-2 text-xs font-extrabold ${
             isGuestMode
               ? 'border-white/15 bg-white/8 text-white/72'
-              : 'border-[#9ddfc6]/25 bg-[#9ddfc6]/12 text-[#9ddfc6]'
+              : 'border-brand-mint/25 bg-brand-mint/12 text-brand-mint'
           }`}>
             {isGuestMode ? <ShieldCheck className="h-4 w-4 shrink-0" /> : <Cloud className="h-4 w-4 shrink-0" />}
             <span className="truncate">{isGuestMode ? 'Sin cuenta vinculada' : 'Cuenta vinculada'}</span>
@@ -198,20 +198,20 @@ export default function ProfileScreen() {
       <main className="space-y-5 px-5 pt-5 lg:mx-auto lg:max-w-[900px] lg:px-8 lg:pt-9">
         <div className="hidden lg:mb-1 lg:flex lg:items-center lg:justify-between">
           <div>
-            <p className="text-[0.66rem] font-black uppercase tracking-[0.2em] text-[#6d756e]">Perfil</p>
-            <h1 className="mt-1 text-3xl font-black tracking-tight text-[#17211d]">{participantName || 'Estudiante'}</h1>
-            <p className="mt-1.5 text-sm font-medium text-[#6d756e]">Nivel {level}</p>
+            <p className="text-label font-black uppercase tracking-[0.2em] text-ink-muted">Perfil</p>
+            <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">{participantName || 'Estudiante'}</h1>
+            <p className="mt-1.5 text-sm font-medium text-ink-muted">Nivel {level}</p>
           </div>
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f7b076] to-[#f4a261] text-[#102f29] shadow-[0_10px_22px_rgba(244,162,97,0.32)]">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-forest shadow-[0_10px_22px_rgba(244,162,97,0.32)]">
             <Medal className="h-8 w-8" />
           </div>
         </div>
         {/* Solo lo que no vive en Logros: estrellas, lecciones, secciones e
             insignias son de esa pantalla y aquí solo duplicaban. */}
         <section className="grid grid-cols-3 gap-3">
-          <StatCard icon={Zap} value={xp} label="XP total" tone="text-[#1f7a57]" />
-          <StatCard icon={Flame} value={streak} label="Racha" tone="text-[#c77918]" />
-          <StatCard icon={Heart} value={GAME_CONFIG.lives.max} label="Vidas por lección" tone="text-[#d94848]" />
+          <StatCard icon={Zap} value={xp} label="XP total" tone="text-brand-pine" />
+          <StatCard icon={Flame} value={streak} label="Racha" tone="text-ember" />
+          <StatCard icon={Heart} value={GAME_CONFIG.lives.max} label="Vidas por lección" tone="text-heart" />
         </section>
 
         {/* Datos del registro. Dos caras del mismo botón: invitación cuando
@@ -220,22 +220,22 @@ export default function ProfileScreen() {
         {!REGISTRO_ACTIVO ? null : faltanDatos ? (
           <button
             onClick={() => setEditandoDatos(true)}
-            className="flex w-full items-center gap-3 rounded-2xl border border-[#1f7a57]/30 bg-[#eef8f2] p-4 text-left transition active:scale-[0.99]"
+            className="flex w-full items-center gap-3 rounded-2xl border border-brand-pine/30 bg-pine-wash p-4 text-left transition active:scale-[0.99]"
             data-testid="completar-registro"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#52b788] to-[#1f7a57] text-white shadow-[0_6px_16px_rgba(31,122,87,0.28)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-correct to-brand-pine text-white shadow-[0_6px_16px_rgba(31,122,87,0.28)]">
               <UserRoundPen className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[0.92rem] font-black leading-tight text-[#17211d]">
+              <span className="block text-sm font-black leading-tight text-ink">
                 Cuéntanos quién eres
               </span>
-              <span className="mt-1 block text-[0.76rem] font-semibold leading-snug text-[#6d756e]">
+              <span className="mt-1 block text-xs font-semibold leading-snug text-ink-muted">
                 Nombre, edad y de dónde eres. Toma menos de un minuto y nos ayuda a
                 mejorar la app.
               </span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#1f7a57]" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-brand-pine" />
           </button>
         ) : (
           <button
@@ -243,23 +243,23 @@ export default function ProfileScreen() {
             className="flex w-full items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 text-left transition hover:bg-[#faf9f5] active:scale-[0.99]"
             data-testid="editar-registro"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eef8f2] text-[#1f7a57]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine-wash text-brand-pine">
               <Pencil className="h-[18px] w-[18px]" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[0.86rem] font-black leading-tight text-[#17211d]">
+              <span className="block text-sm font-black leading-tight text-ink">
                 Tus datos
               </span>
-              <span className="mt-0.5 block truncate text-[0.74rem] font-semibold leading-snug text-[#6d756e]">
+              <span className="mt-0.5 block truncate text-label font-semibold leading-snug text-ink-muted">
                 {participantName} · {participantAge} años · {lugar}
               </span>
             </span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[#a8b0a8]" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-ink-faint" />
           </button>
         )}
 
         {ultimaSesion && (
-          <p className="rounded-md border border-[#e3ded2] bg-white px-4 py-3 text-center text-sm font-medium text-[#6d756e] shadow-sm">
+          <p className="rounded-md border border-hairline bg-white px-4 py-3 text-center text-sm font-medium text-ink-muted shadow-sm">
             Última sesión: {ultimaSesion}
           </p>
         )}
@@ -267,18 +267,18 @@ export default function ProfileScreen() {
         {DONATION_ENABLED && (
           <button
             onClick={() => navigate('/donar')}
-            className="flex w-full items-center gap-3 rounded-2xl border border-[#f4a261]/35 bg-[#fff6ec] p-4 text-left transition active:scale-[0.99]"
+            className="flex w-full items-center gap-3 rounded-2xl border border-brand-gold/35 bg-[#fff6ec] p-4 text-left transition active:scale-[0.99]"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f7b076] to-[#f4a261] text-[#102f29] shadow-[0_6px_16px_rgba(244,162,97,0.3)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-forest shadow-[0_6px_16px_rgba(244,162,97,0.3)]">
               <Heart className="h-5 w-5 fill-current" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[0.92rem] font-black leading-tight text-[#17211d]">Apoya el proyecto</span>
-              <span className="mt-1 block text-[0.76rem] font-semibold leading-snug text-[#6d756e]">
+              <span className="block text-sm font-black leading-tight text-ink">Apoya el proyecto</span>
+              <span className="mt-1 block text-xs font-semibold leading-snug text-ink-muted">
                 Una donación mantiene la app gratis y sin anuncios.
               </span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#c77918]" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-ember" />
           </button>
         )}
 
@@ -288,18 +288,18 @@ export default function ProfileScreen() {
           onClick={() => navigate('/creditos')}
           className="flex w-full items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 text-left transition hover:bg-[#faf9f5] active:scale-[0.99]"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eef8f2] text-[#1f7a57]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine-wash text-brand-pine">
             <BookOpen className="h-[18px] w-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[0.86rem] font-black leading-tight text-[#17211d]">
+            <span className="block text-sm font-black leading-tight text-ink">
               Fuentes y créditos
             </span>
-            <span className="mt-0.5 block text-[0.74rem] font-semibold leading-snug text-[#6d756e]">
+            <span className="mt-0.5 block text-label font-semibold leading-snug text-ink-muted">
               De dónde viene el náhuat que enseña la app
             </span>
           </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#a8b0a8]" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-ink-faint" />
         </button>
 
         {/* Privacidad: la cláusula ya se mostró en el registro, pero ahí se lee
@@ -309,18 +309,18 @@ export default function ProfileScreen() {
           onClick={() => navigate('/privacidad')}
           className="flex w-full items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 text-left transition hover:bg-[#faf9f5] active:scale-[0.99]"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eef8f2] text-[#1f7a57]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine-wash text-brand-pine">
             <ShieldCheck className="h-[18px] w-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[0.86rem] font-black leading-tight text-[#17211d]">
+            <span className="block text-sm font-black leading-tight text-ink">
               Privacidad
             </span>
-            <span className="mt-0.5 block text-[0.74rem] font-semibold leading-snug text-[#6d756e]">
+            <span className="mt-0.5 block text-label font-semibold leading-snug text-ink-muted">
               Qué guardamos, y cómo pedir que lo borremos
             </span>
           </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#a8b0a8]" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-ink-faint" />
         </button>
 
         {/* Salir de la tabla de clasificación.
@@ -332,16 +332,16 @@ export default function ProfileScreen() {
         {/* Cuenta. Sin sesión, lo importante es que quede claro que el avance
             vive solo aquí; con sesión, cómo salir. */}
         {isGuestMode ? (
-          <section className="rounded-2xl border border-[#f4d7ad] bg-[#fff8ec] p-4" data-testid="sesion-local">
+          <section className="rounded-2xl border border-gold-line bg-gold-wash p-4" data-testid="sesion-local">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f4a261]/20 text-[#c77918]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/20 text-ember">
                 <ShieldAlert className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-[0.95rem] font-black leading-tight text-[#17211d]">
+                <h2 className="text-base font-black leading-tight text-ink">
                   Tu avance está solo en este dispositivo
                 </h2>
-                <p className="mt-1.5 text-[0.8rem] font-medium leading-snug text-[#8a4b12]">
+                <p className="mt-1.5 text-xs font-medium leading-snug text-gold-ink">
                   Si cambias de teléfono, borras los datos del navegador o desinstalas la
                   app, se pierde. Con una cuenta lo llevas contigo y puedes seguir desde
                   donde quedaste en cualquier dispositivo.
@@ -368,16 +368,16 @@ export default function ProfileScreen() {
             </div>
           </section>
         ) : (
-          <section className="rounded-2xl border border-[#1f7a57]/25 bg-[#eef8f2] p-4" data-testid="sesion-en-nube">
+          <section className="rounded-2xl border border-brand-pine/25 bg-pine-wash p-4" data-testid="sesion-en-nube">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1f7a57]/15 text-[#1f7a57]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-pine/15 text-brand-pine">
                 <Cloud className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-[0.95rem] font-black leading-tight text-[#17211d]">
+                <h2 className="text-base font-black leading-tight text-ink">
                   Tu avance se guarda en tu cuenta
                 </h2>
-                <p className="mt-1.5 text-[0.8rem] font-medium leading-snug text-[#4a6b5c]">
+                <p className="mt-1.5 text-xs font-medium leading-snug text-[#4a6b5c]">
                   Puedes cerrar sesión sin perder nada: al volver a entrar, tu progreso
                   regresa contigo.
                 </p>
@@ -444,12 +444,12 @@ function ConfirmarSalida({ loading, onCancel, onConfirm }) {
       aria-modal="true"
       aria-label="Cerrar sesión"
     >
-      <div className="w-full max-w-[360px] rounded-[1.6rem] border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef8f2] text-[#1f7a57]">
+      <div className="w-full max-w-[360px] rounded-2xl border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pine-wash text-brand-pine">
           <LogOut className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-xl font-black text-[#17211d]">¿Cerrar sesión?</h2>
-        <p className="mt-2 text-sm font-medium leading-snug text-[#6d756e]">
+        <h2 className="mt-4 text-xl font-black text-ink">¿Cerrar sesión?</h2>
+        <p className="mt-2 text-sm font-medium leading-snug text-ink-muted">
           Tu progreso queda guardado en tu cuenta. Este dispositivo quedará en blanco
           hasta que vuelvas a iniciar sesión.
         </p>
@@ -488,15 +488,15 @@ function EditorDeDatos({ initial, loading, error, onSubmit, onClose }) {
         <header className="flex flex-col gap-2">
           <button
             type="button"
-            className="self-start py-1 text-[0.9rem] font-bold text-muted-foreground"
+            className="self-start py-1 text-sm font-bold text-muted-foreground"
             onClick={onClose}
             disabled={loading}
             aria-label="Cerrar"
           >
             ← Volver
           </button>
-          <h2 className="text-[1.5rem] font-black tracking-tight text-[#17211d]">Tus datos</h2>
-          <p className="text-[0.85rem] font-medium leading-snug text-muted-foreground">
+          <h2 className="text-2xl font-black tracking-tight text-ink">Tus datos</h2>
+          <p className="text-sm font-medium leading-snug text-muted-foreground">
             Nos ayudan a saber quién está aprendiendo náhuat. Puedes cambiarlos cuando
             quieras.
           </p>
@@ -510,11 +510,11 @@ function EditorDeDatos({ initial, loading, error, onSubmit, onClose }) {
             onSubmit={onSubmit}
           >
             {error && (
-              <p role="alert" className="text-[0.8rem] font-semibold text-destructive">
+              <p role="alert" className="text-xs font-semibold text-destructive">
                 {error}
               </p>
             )}
-            <p className="text-[0.78rem] leading-snug text-muted-foreground">
+            <p className="text-xs leading-snug text-muted-foreground">
               Usamos estos datos solo para entender quién usa la app y mejorarla. No los
               compartimos ni los vendemos.
             </p>
@@ -550,14 +550,14 @@ function InterruptorClasificacion() {
 
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff6dd] text-[#d89a1d]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff6dd] text-ember">
         <Trophy className="h-[18px] w-[18px]" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[0.86rem] font-black leading-tight text-[#17211d]">
+        <span className="block text-sm font-black leading-tight text-ink">
           Aparecer en la tabla de clasificación
         </span>
-        <span className="mt-0.5 block text-[0.74rem] font-semibold leading-snug text-[#6d756e]">
+        <span className="mt-0.5 block text-label font-semibold leading-snug text-ink-muted">
           {aparece
             ? 'Tu nombre de pila y tu XP pueden verse en Logros'
             : 'No aparecés en la tabla'}
@@ -571,7 +571,7 @@ function InterruptorClasificacion() {
         onClick={alternar}
         disabled={guardando}
         className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60 ${
-          aparece ? 'bg-[#1f7a57]' : 'bg-[#cfd6cf]'
+          aparece ? 'bg-brand-pine' : 'bg-[#cfd6cf]'
         }`}
       >
         <span
