@@ -88,7 +88,7 @@ export default function CurriculumLessonScreen() {
 
         navigate('/result', { state: buildResultState(lesson, items, ratio, xpEarned) })
       }}
-      onExit={() => navigate('/sections')}
+      onExit={() => navigate('/')}
     />
   )
 }

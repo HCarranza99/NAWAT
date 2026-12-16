@@ -1,16 +1,14 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Home, Route, Trophy, UserRound } from 'lucide-react'
+import { Map as MapIcon, Trophy, UserRound } from 'lucide-react'
 
 import { useIsDesktop } from '../../hooks/useMediaQuery'
 import { esModoEnfocado } from '../../lib/modoEnfocado'
 
-// `shortLabel` existía para que en móvil dijera "Ruta" en vez de "Secciones",
-// que no cabía. "Módulos" sí cabe, así que la pestaña dice lo mismo en las dos
-// pantallas — tener dos nombres para lo mismo ya confundió una vez.
+// El inicio ES el camino de módulos (dic 2026): ya no hay pestaña de Módulos
+// aparte, porque competía con el inicio por el mismo lugar.
 const tabs = [
-  { id: 'home', label: 'Inicio', icon: Home, path: '/' },
-  { id: 'sections', label: 'Módulos', icon: Route, path: '/sections' },
+  { id: 'home', label: 'Inicio', icon: MapIcon, path: '/' },
   { id: 'logros', label: 'Logros', icon: Trophy, path: '/logros' },
   { id: 'profile', label: 'Perfil', icon: UserRound, path: '/profile' },
 ]
@@ -27,12 +25,12 @@ export default function BottomNav() {
   // correcto por si alguna pantalla de lección deja de esconderla.)
   const activeTab =
     tabs.find((tab) => tab.path === location.pathname)?.id ||
-    (location.pathname.startsWith('/curriculo/') ? 'sections' : 'home')
+    'home'
 
   return (
     <div className="fixed bottom-3 left-1/2 z-50 w-[calc(480px-28px)] max-w-[calc(100vw-28px)] -translate-x-1/2 lg:hidden">
       <nav
-        className="relative grid grid-cols-4 gap-1 rounded-xl border border-white/10 bg-brand-forest/92 p-1.5 shadow-[0_18px_40px_rgba(16,47,41,0.35)] backdrop-blur-xl"
+        className="relative grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-brand-forest/92 p-1.5 shadow-[0_18px_40px_rgba(16,47,41,0.35)] backdrop-blur-xl"
         aria-label="Navegación principal"
       >
         <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />

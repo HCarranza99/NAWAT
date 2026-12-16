@@ -12,7 +12,6 @@ import AccountPromptScreen from './screens/AccountPromptScreen'
 import HomeScreen from './screens/HomeScreen'
 import ResultScreen from './screens/ResultScreen'
 import EntrySurveyScreen from './screens/EntrySurveyScreen'
-import SectionsScreen from './screens/SectionsScreen'
 import CurriculumLessonScreen from './screens/CurriculumLessonScreen'
 import ReviewScreen from './screens/ReviewScreen'
 import ProfileScreen from './screens/ProfileScreen'
@@ -203,14 +202,14 @@ export default function App() {
           lección aprobada (ver ResultScreen). */}
       <Route path="/encuesta" element={<EntrySurveyScreen />} />
       {/* La ruta de aprendizaje: los módulos del currículo v2 */}
-      <Route path="/sections" element={<SectionsScreen />} />
+      <Route path="/sections" element={<Navigate to="/" replace />} />
       <Route path="/curriculo/:lessonId" element={<CurriculumLessonScreen />} />
       {/* Las secciones 1–5 se jubilaron el 14-ago-2026, cuando el currículo v2
           quedó completo y validado por un hablante. Sus URLs se redirigen en vez
           de morir en un 404: pueden estar guardadas en marcadores o en la
           pantalla de inicio de un teléfono. */}
-      <Route path="/section/:sectionId/lesson/:lessonId" element={<Navigate to="/sections" replace />} />
-      <Route path="/section/:sectionId/boss" element={<Navigate to="/sections" replace />} />
+      <Route path="/section/:sectionId/lesson/:lessonId" element={<Navigate to="/" replace />} />
+      <Route path="/section/:sectionId/boss" element={<Navigate to="/" replace />} />
       <Route path="/review" element={<ReviewScreen />} />
       <Route path="/profile" element={<ProfileScreen />} />
       <Route path="/logros" element={<LogrosScreen />} />

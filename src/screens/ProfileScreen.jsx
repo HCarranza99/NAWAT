@@ -122,6 +122,7 @@ export default function ProfileScreen() {
 
   // Vitrina: los mismos trofeos de Logros, primero los ganados.
   const avance = resumenDeAvance(sections, sectionProgress, xp)
+  const leccionesDelCurso = sections.reduce((n, sec) => n + sec.lessons.length, 0)
   const trofeos = buildAchievements({ xp, streak, ...avance })
   const ganados = trofeos.filter((t) => t.unlocked).length
   const vitrina = [...trofeos].sort((a, b) => Number(b.unlocked) - Number(a.unlocked)).slice(0, 4)
@@ -216,10 +217,11 @@ export default function ProfileScreen() {
             <Medal className="h-8 w-8" />
           </div>
         </div>
-        {/* Solo lo que no vive en Logros: estrellas, lecciones, secciones e
-            insignias son de esa pantalla y aquí solo duplicaban. */}
-        <section className="grid grid-cols-3 gap-3">
+        {/* Las cifras que antes estaban en el panel de inicio viven aquí desde
+            que el inicio es el camino (dic 2026). */}
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <StatCard icon={Zap} value={xp} label="XP total" tone="text-brand-pine" />
+          <StatCard icon={BookOpen} value={`${avance.totalLessons}/${leccionesDelCurso}`} label="Lecciones" tone="text-brand-pine" />
           <StatCard icon={Flame} value={streak} label={streak === 1 ? 'Día de racha' : 'Días de racha'} tone={streak > 0 ? 'fill-ember text-ember' : 'text-ink-faint'} />
           <StatCard icon={Trophy} value={`${ganados}/${trofeos.length}`} label="Trofeos" tone="text-brand-gold-deep" />
         </section>

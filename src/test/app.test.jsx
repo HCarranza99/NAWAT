@@ -78,6 +78,8 @@ function setStoreToPlaying() {
 
 beforeEach(() => {
   setStoreToPlaying()
+  // Cada prueba arranca en el inicio (el camino), sin heredar la ruta de la anterior.
+  window.history.pushState({}, '', '/')
 })
 
 // Helper: click a BottomNav tab by aria-label
@@ -106,28 +108,37 @@ describe('Navigation — Home Screen', () => {
       expect(screen.queryByLabelText('Navegación principal')).toBeInTheDocument()
     })
     const nav = screen.queryByLabelText('Navegación principal')
-    expect(within(nav).getByLabelText('Módulos')).toBeInTheDocument()
     expect(within(nav).getByLabelText('Inicio')).toBeInTheDocument()
+    expect(within(nav).getByLabelText('Logros')).toBeInTheDocument()
+    // El inicio es el camino: ya no hay una pestaña de Módulos que compita.
+    expect(within(nav).queryByLabelText('Módulos')).not.toBeInTheDocument()
     expect(within(nav).getByLabelText('Perfil')).toBeInTheDocument()
   })
 })
 
-describe('Navigation — Sections Screen', () => {
+describe('Inicio — el camino de módulos', () => {
 
-  it('navigates to sections screen via BottomNav', async () => {
+  it('el inicio muestra la meta de hoy encima del camino', async () => {
     render(<App />)
-    await clickNavTab('Módulos')
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Módulos' })).toBeInTheDocument()
-      expect(screen.getByText('Tu camino para aprender náhuat')).toBeInTheDocument()
+      expect(screen.getByTestId('meta-del-dia')).toHaveAttribute('data-hecha', 'false')
+      expect(screen.getByText('Meta de hoy: 1 lección')).toBeInTheDocument()
+    })
+  })
+
+  it('la ruta vieja de Módulos lleva al inicio', async () => {
+    window.history.pushState({}, '', '/sections')
+    render(<App />)
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe('/')
+      expect(screen.getByTestId('meta-del-dia')).toBeInTheDocument()
     })
   })
 
   it('muestra una tarjeta por cada módulo del currículo', async () => {
     render(<App />)
-    await clickNavTab('Módulos')
-
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       expect(cards.length).toBe(sections.length)
@@ -137,8 +148,6 @@ describe('Navigation — Sections Screen', () => {
 
   it('first section is unlocked', async () => {
     render(<App />)
-    await clickNavTab('Módulos')
-
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       expect(cards[0]).toHaveAttribute('data-locked', 'false')
@@ -193,8 +202,6 @@ describe('Section unlocking logic', () => {
     useGameStore.setState({ sectionProgress: modulaTerminado(sections[0]) })
 
     render(<App />)
-    await clickNavTab('Módulos')
-
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       expect(cards[1]).toHaveAttribute('data-locked', 'false')
@@ -205,8 +212,6 @@ describe('Section unlocking logic', () => {
     useGameStore.setState({ sectionProgress: modulaTerminado(sections[0]) })
 
     render(<App />)
-    await clickNavTab('Módulos')
-
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       for (let i = 2; i < sections.length; i++) {
@@ -227,8 +232,6 @@ describe('Section unlocking logic', () => {
     })
 
     render(<App />)
-    await clickNavTab('Módulos')
-
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       expect(cards[1]).toHaveAttribute('data-locked', 'true')

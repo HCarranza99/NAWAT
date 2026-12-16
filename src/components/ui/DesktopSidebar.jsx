@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { BookOpen, Heart, Home, Layers3, Trophy, UserRound, Sparkles, Star } from 'lucide-react'
+import { BookOpen, Heart, Home, Trophy, UserRound, Sparkles, Star } from 'lucide-react'
 
 import useGameStore from '../../store/useGameStore'
 import TorogozBadge from './TorogozBadge'
@@ -8,7 +8,6 @@ import { DONATION_ENABLED } from '../../data/donation'
 
 const navItems = [
   { id: 'home', label: 'Inicio', icon: Home, path: '/' },
-  { id: 'sections', label: 'Módulos', icon: Layers3, path: '/sections' },
   { id: 'logros', label: 'Logros', icon: Trophy, path: '/logros' },
   { id: 'profile', label: 'Perfil', icon: UserRound, path: '/profile' },
 ]

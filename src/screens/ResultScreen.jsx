@@ -75,7 +75,7 @@ export default function ResultScreen() {
     return <Navigate to="/" replace />
   }
 
-  const { lessonTitle, score, xpEarned, returnTo, review, retryTo } = state
+  const { lessonTitle, score, xpEarned, review, retryTo } = state
   const pct = Math.round(score * 100)
   const stars = computeStars(score)
   const passed = score >= MIN_SCORE_TO_PASS
@@ -251,7 +251,7 @@ export default function ResultScreen() {
         {!passed && (
           <button
             className="btn-3d btn-3d-soft"
-            onClick={() => navigate(review ? '/review' : retryTo || '/sections')}
+            onClick={() => navigate(review ? '/review' : retryTo || '/')}
           >
             <RotateCcw className="h-5 w-5" />
             Intentar de nuevo
@@ -278,15 +278,6 @@ export default function ResultScreen() {
           </>
         ) : (
           <>
-            {returnTo === '/sections' && (
-              <button
-                className="btn-3d btn-3d-soft"
-                onClick={() => salir('/sections')}
-              >
-                Ver módulos
-                <ArrowRight className="h-5 w-5" />
-              </button>
-            )}
             <button
               className="btn-3d btn-3d-primary"
               onClick={() => salir('/')}

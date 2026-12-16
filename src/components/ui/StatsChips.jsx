@@ -4,7 +4,7 @@ import useGameStore from '../../store/useGameStore'
 import { GAME_CONFIG } from '../../data/gameConfig'
 
 /**
- * Barra de cifras del juego (racha, XP y nivel), igual en Inicio y Módulos.
+ * Barra de cifras del juego (racha, XP y nivel), arriba del camino (el inicio).
  * Antes mostraba vidas siempre llenas, pero las vidas son por lección y fuera de
  * una lección ese número no significaba nada.
  */

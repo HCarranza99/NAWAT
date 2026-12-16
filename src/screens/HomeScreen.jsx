@@ -8,9 +8,10 @@ import { INTERVENTION_MS } from '../data/questionnaires'
 import { faltanDatosDeRegistro } from '../data/registro'
 import { REGISTRO_ACTIVO } from '../data/funciones'
 import MascotTutorial from '../components/ui/MascotTutorial'
-import { useIsDesktop } from '../hooks/useMediaQuery'
-import HomeDesktop from './HomeDesktop'
-import HomeMobile from './HomeMobile'
+import TorogozBadge from '../components/ui/TorogozBadge'
+import StatsChips from '../components/ui/StatsChips'
+import Camino from '../components/mapa/Camino'
+import MetaDelDia from '../components/mapa/MetaDelDia'
 import { TOROGOZ_GREETINGS } from '../data/saludos'
 
 function formatClock(ms) {
@@ -101,8 +102,13 @@ function CompletarPerfilBanner({ onDismiss }) {
   )
 }
 
+/**
+ * El inicio es el camino: barra con racha, XP y nivel arriba, la meta de hoy y
+ * debajo los módulos como tramos de un mismo camino. Antes había un panel de
+ * inicio y una pantalla de Módulos aparte que competían entre sí; las cifras
+ * que vivían en el panel ahora están en la barra y en Perfil.
+ */
 export default function HomeScreen() {
-  const isDesktop = useIsDesktop()
   const onboardingSeen = useGameStore((s) => s.onboardingSeen)
   const setOnboardingSeen = useGameStore((s) => s.setOnboardingSeen)
   const studyPhase = useGameStore((s) => s.studyPhase)
@@ -149,7 +155,26 @@ export default function HomeScreen() {
     >
       {showCompletarPerfil && <CompletarPerfilBanner onDismiss={dismissRegistrationPrompt} />}
 
-      {isDesktop ? <HomeDesktop greeting={greeting} /> : <HomeMobile greeting={greeting} />}
+      <header className="sticky top-0 z-30 border-b border-hairline bg-surface-cream/92 px-4 pb-3 pt-4 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:pt-9">
+        <div className="mx-auto flex max-w-[480px] items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
+            <TorogozBadge size={40} />
+            <div className="min-w-0">
+              <p className="text-2xs font-black uppercase tracking-[0.18em] text-brand-pine">Aprende</p>
+              <h1 className="text-2xl font-black leading-none tracking-tight text-ink">Nawat</h1>
+            </div>
+          </div>
+          <h1 className="hidden text-2xl font-black tracking-tight text-ink lg:block">Tu camino</h1>
+          <StatsChips />
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-[480px] space-y-4 pb-28 pt-4 lg:pb-12">
+        <div className="px-4">
+          <MetaDelDia greeting={greeting} />
+        </div>
+        <Camino />
+      </main>
 
       {msLeft != null && <StudyTimerBubble msLeft={msLeft} />}
 
