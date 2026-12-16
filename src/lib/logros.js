@@ -44,7 +44,8 @@ export function buildAchievements({ xp, streak, totalLessons, totalStars, totalS
     t('streak3', Flame, 'Constancia', 'Racha de 3 días', streak, 3, 'ember'),
     t('streak7', Flame, 'Imparable', 'Racha de 7 días', streak, 7, 'ember'),
     t('xp100', Zap, 'Centenario', 'Acumula 100 XP', xp, 100, 'pine'),
-    t('level2', Trophy, 'Ascenso', 'Alcanza el nivel 2', level, 2, 'gold'),
+    // Se mide en XP (0 de 500) y no en niveles: "1/2" se leía como medio camino.
+    t('level2', Trophy, 'Ascenso', 'Alcanza el nivel 2', level >= 2 ? GAME_CONFIG.xp.perLevel : xp, GAME_CONFIG.xp.perLevel, 'gold'),
     t('stars10', Star, 'Coleccionista', 'Reúne 10 estrellas', totalStars, 10, 'gold'),
     t('section1', Crown, 'Conquistador', 'Completa un módulo', totalSections, 1, 'violet'),
   ]

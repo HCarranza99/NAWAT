@@ -939,7 +939,7 @@ button {
     content: '';
     position: absolute;
     left: 50%;
-    top: -6px;
+    bottom: -6px;
     width: 12px;
     height: 12px;
     margin-left: -6px;

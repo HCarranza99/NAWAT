@@ -23,6 +23,7 @@
 import { useState } from 'react'
 import { signUpWithEmail, signInWithGoogle } from '../services/auth'
 import { saveProgressToCloud } from '../services/auth'
+import Torogoz from '../components/ui/Torogoz'
 import useGameStore from '../store/useGameStore'
 
 export default function AccountPromptScreen({ onDone }) {
@@ -112,13 +113,13 @@ export default function AccountPromptScreen({ onDone }) {
   if (view === 'register') {
     return (
       <div className="screen bg-background min-h-svh flex flex-col">
-        <div className="relative bg-gradient-to-br from-[#1f4f3b] via-primary to-[#3a8461] px-6 pt-12 pb-10 rounded-b-[32px]">
+        <div className="brand-header px-6 pb-8 pt-10">
           <button
-            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
+            className="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
             onClick={() => { setView('prompt'); setError('') }}
           >←</button>
-          <div className="flex flex-col items-center gap-2 text-center text-white">
-            <span className="text-5xl drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]">🔐</span>
+          <div className="relative z-10 flex flex-col items-center gap-2 text-center text-white">
+            <Torogoz emotion="happy" size={96} eager />
             <h1 className="text-2xl font-extrabold tracking-[-0.5px] mt-1">Crea tu cuenta</h1>
             <p className="text-sm opacity-85">Tu progreso quedará guardado en la nube</p>
           </div>
@@ -167,7 +168,7 @@ export default function AccountPromptScreen({ onDone }) {
     <div className="screen px-7 pt-12 pb-10 justify-between bg-background">
       <div className="onboarding-body-wrap">
         <div className="onboarding-slide">
-          <span className="onboarding-icon">{vieneDelEstudio ? '🎉' : '🌿'}</span>
+          <span className="onboarding-icon"><Torogoz emotion={vieneDelEstudio ? 'celebrate' : 'happy'} size={120} eager /></span>
           <h1 className="onboarding-title">
             {vieneDelEstudio ? '¡Gracias por participar!' : '¡Listo!'}
           </h1>
@@ -196,7 +197,7 @@ export default function AccountPromptScreen({ onDone }) {
 
           <div className="w-full flex flex-col gap-2.5 mt-1">
             <button
-              className="flex items-center justify-center gap-2.5 w-full px-5 py-3.5 rounded-sm text-base font-semibold text-foreground bg-white border-[1.5px] border-border shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-all hover:enabled:bg-[#f8f8f8] hover:enabled:shadow-[0_4px_24px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn btn-secondary text-ink disabled:opacity-60 disabled:cursor-not-allowed"
               onClick={handleGoogle}
               disabled={loadingGoogle}
             >

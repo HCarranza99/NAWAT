@@ -13,7 +13,7 @@ import { rutaDeLaLeccion } from '../../lib/lessonPath'
  */
 
 const PASO = 104 // separación vertical entre paradas, en px
-const ARRIBA = 62 // espacio sobre la primera parada
+const ARRIBA = 128 // espacio sobre la primera parada (cabe la burbuja)
 const ZIGZAG = [50, 28, 50, 72] // posición horizontal de cada parada, en %
 // Cada módulo muestra otra franja del paisaje y alterna su orientación, para
 // que el camino no se vea igual de un módulo a otro.
@@ -165,12 +165,12 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                       alt=""
                       aria-hidden="true"
                       className="mapa-torogoz pointer-events-none absolute"
-                      style={x > 50 ? { right: 34, top: -70 } : { left: 34, top: -70 }}
+                      style={x > 50 ? { right: 26, top: -44 } : { left: 26, top: -44 }}
                     />
                     <button
                       type="button"
                       onClick={p.onClick || undefined}
-                      className="mapa-burbuja absolute left-1/2 top-[44px] -translate-x-1/2"
+                      className="mapa-burbuja absolute bottom-[50px] left-1/2 -translate-x-1/2"
                     >
                       <span className="block max-w-[170px] truncate text-xs font-bold text-ink-soft">{p.lesson.title}</span>
                       <span className="mt-0.5 block text-sm font-black uppercase tracking-[0.08em] text-brand-pine">Empezar</span>
