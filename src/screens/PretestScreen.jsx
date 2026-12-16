@@ -45,7 +45,7 @@ export default function PretestScreen() {
           </section>
 
           <button
-            className="flex w-full items-center justify-center rounded-lg bg-brand-pine px-5 py-4 text-base font-black text-white shadow-[0_10px_24px_rgba(31,122,87,0.22)] transition active:scale-[0.99]"
+            className="btn-3d btn-3d-primary"
             onClick={handleStartPractice}
           >
             Empezar practica

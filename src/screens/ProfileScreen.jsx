@@ -27,6 +27,9 @@ import { distritoLabel, faltanDatosDeRegistro, paisLabel, residenciaLabel } from
 import RegistrationFields from '../components/RegistrationFields'
 import LoginScreen from './LoginScreen'
 import TorogozBadge from '../components/ui/TorogozBadge'
+import Medalla from '../components/ui/Medalla'
+import { useSections } from '../hooks/useSections'
+import { buildAchievements, resumenDeAvance } from '../lib/logros'
 import { saveParticipantRegistration } from '../services/analytics'
 import { signOut } from '../services/auth'
 import { sincronizarConLaNube } from '../services/sincronizacion'
@@ -54,8 +57,9 @@ export default function ProfileScreen() {
     xp, streak, lastPlayedDate,
     participantName, participantAge, participantResidence,
     participantDistrict, participantCountry,
-    isGuestMode,
+    isGuestMode, sectionProgress,
   } = useGameStore()
+  const sections = useSections()
   const ultimaSesion = textoDeUltimaSesion(lastPlayedDate)
 
   // ── Datos del registro ───────────────────────────────────────
@@ -115,6 +119,12 @@ export default function ProfileScreen() {
   const level = Math.floor(xp / xpPerLevel) + 1
   const xpInLevel = xp % xpPerLevel
   const levelPct = Math.round((xpInLevel / xpPerLevel) * 100)
+
+  // Vitrina: los mismos trofeos de Logros, primero los ganados.
+  const avance = resumenDeAvance(sections, sectionProgress, xp)
+  const trofeos = buildAchievements({ xp, streak, ...avance })
+  const ganados = trofeos.filter((t) => t.unlocked).length
+  const vitrina = [...trofeos].sort((a, b) => Number(b.unlocked) - Number(a.unlocked)).slice(0, 4)
 
   /**
    * Cierra sesión de verdad: sube lo que falte, cierra en Supabase y deja el
@@ -210,8 +220,51 @@ export default function ProfileScreen() {
             insignias son de esa pantalla y aquí solo duplicaban. */}
         <section className="grid grid-cols-3 gap-3">
           <StatCard icon={Zap} value={xp} label="XP total" tone="text-brand-pine" />
-          <StatCard icon={Flame} value={streak} label="Racha" tone="text-ember" />
-          <StatCard icon={Heart} value={GAME_CONFIG.lives.max} label="Vidas por lección" tone="text-heart" />
+          <StatCard icon={Flame} value={streak} label={streak === 1 ? 'Día de racha' : 'Días de racha'} tone={streak > 0 ? 'fill-ember text-ember' : 'text-ink-faint'} />
+          <StatCard icon={Trophy} value={`${ganados}/${trofeos.length}`} label="Trofeos" tone="text-brand-gold-deep" />
+        </section>
+
+        {/* Racha: el fuego crece con los días seguidos. */}
+        <section className={`flex items-center gap-4 rounded-2xl border-2 p-4 ${
+          streak > 0 ? 'border-gold-line bg-gold-wash shadow-[0_4px_0_var(--gold-line)]' : 'border-hairline bg-white shadow-[0_4px_0_var(--hairline)]'
+        }`}>
+          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-[3px] border-white ${
+            streak > 0 ? 'bg-gradient-to-b from-[#ffb36b] to-ember text-white shadow-[0_4px_0_#8a3b0a]' : 'bg-[#e6e3da] text-ink-faint shadow-[0_4px_0_#c9c5b9]'
+          }`}>
+            <Flame className={`h-8 w-8 ${streak > 0 ? 'torogoz-celebrate fill-white/40' : ''}`} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-base font-black leading-tight text-ink">
+              {streak > 0 ? `${streak} ${streak === 1 ? 'día' : 'días'} de racha` : 'Empieza tu racha hoy'}
+            </p>
+            <p className="mt-0.5 text-sm font-semibold leading-snug text-ink-muted">
+              {streak > 0 ? 'Haz una lección cada día para que no se apague.' : 'Una lección al día enciende el fuego.'}
+            </p>
+          </div>
+        </section>
+
+        {/* Vitrina de trofeos */}
+        <section className="surface-card p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.12em] text-ink">
+              <Trophy className="h-4 w-4 text-ember" /> Vitrina
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigate('/logros')}
+              className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-[0.08em] text-brand-pine"
+            >
+              Ver logros <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {vitrina.map((t) => (
+              <div key={t.id} className="flex flex-col items-center text-center">
+                <Medalla icon={t.icon} metal={t.metal} unlocked={t.unlocked} size={52} />
+                <p className={`mt-1 text-2xs font-black leading-tight ${t.unlocked ? 'text-ink' : 'text-ink-faint'}`}>{t.title}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Datos del registro. Dos caras del mismo botón: invitación cuando

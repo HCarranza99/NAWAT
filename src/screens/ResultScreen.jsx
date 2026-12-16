@@ -1,10 +1,13 @@
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight, Flame, Medal, RotateCcw, Star, Target, Zap } from 'lucide-react'
+import { ArrowRight, Flame, Medal, Mountain, RotateCcw, Star, Target, Trophy, Zap } from 'lucide-react'
 
 import useGameStore, { DEMO_MODE } from '../store/useGameStore'
 import Torogoz from '../components/ui/Torogoz'
-import { computeStars, MIN_SCORE_TO_PASS } from '../data/gameConfig'
+import Confetti from '../components/ui/Confetti'
+import { computeStars, GAME_CONFIG, MIN_SCORE_TO_PASS } from '../data/gameConfig'
+import { playLevelUp, playStar } from '../lib/sounds'
 import { useSections } from '../hooks/useSections'
 import { findNextLesson, rutaDeLaLeccion } from '../lib/lessonPath'
 import { debeOfrecerCuenta } from '../lib/ofertaDeCuenta'
@@ -30,6 +33,43 @@ export default function ResultScreen() {
   const entrySurveyDismissed = useGameStore((store) => store.entrySurveyDismissed)
   const authUserId = useGameStore((store) => store.authUserId)
   const accountPromptDismissed = useGameStore((store) => store.accountPromptDismissed)
+  const xpTotal = useGameStore((store) => store.xp)
+
+  /**
+   * Festejo en tiempo (como en el Figma): rayos y Torogoz al entrar, estrellas
+   * a 0,6 / 0,8 / 1,0 s con su nota, el XP que cuenta hacia arriba a 1,2 s, la
+   * barra de nivel a 1,9 s, el trofeo si subió de nivel a 2,4 s y los botones a
+   * 2,7 s. Tocar la pantalla salta al final.
+   */
+  const [saltar, setSaltar] = useState(false)
+  const [xpVisible, setXpVisible] = useState(0)
+  const [barraLista, setBarraLista] = useState(false)
+  const scoreDelEstado = state?.score ?? 0
+  const xpDelEstado = state?.xpEarned ?? 0
+  const aprobado = scoreDelEstado >= MIN_SCORE_TO_PASS
+  const estrellas = computeStars(scoreDelEstado)
+  const perLevel = GAME_CONFIG.xp.perLevel
+  const xpAntes = Math.max(0, xpTotal - xpDelEstado)
+  const subioDeNivel = aprobado && Math.floor(xpAntes / perLevel) < Math.floor(xpTotal / perLevel)
+
+  useEffect(() => {
+    if (!state) return undefined
+    const timers = []
+    const at = (ms, fn) => timers.push(setTimeout(fn, saltar ? 0 : ms))
+    if (!saltar) {
+      for (let i = 0; i < estrellas; i += 1) at(600 + i * 200, () => playStar(i))
+      if (subioDeNivel) at(2400, playLevelUp)
+    }
+    // Cuenta del XP: 12 pasos en 0,7 s.
+    const pasos = 12
+    for (let k = 1; k <= pasos; k += 1) {
+      at(1200 + k * 58, () => setXpVisible(Math.round((xpDelEstado * k) / pasos)))
+    }
+    at(1900, () => setBarraLista(true))
+    return () => timers.forEach(clearTimeout)
+  }, [state, saltar, estrellas, subioDeNivel, xpDelEstado])
+
+  const d = (s) => (saltar ? 0 : s) // retraso de cada pieza, en segundos
 
   if (!state) {
     return <Navigate to="/" replace />
@@ -84,7 +124,8 @@ export default function ResultScreen() {
 
   return (
     <div className="screen justify-between bg-surface-cream px-5 py-5 lg:mx-auto lg:w-full lg:max-w-[560px] lg:py-10">
-      <main className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
+      {passed && <Confetti />}
+      <main className="flex flex-1 flex-col items-center justify-center gap-5 text-center" onClick={() => setSaltar(true)}>
         <div className="relative flex items-center justify-center">
           {passed && (
             <>
@@ -124,14 +165,14 @@ export default function ResultScreen() {
                 key={index}
                 initial={{ scale: 0, rotate: -30 }}
                 animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.25 + index * 0.16, type: 'spring', stiffness: 320, damping: 14 }}
-                className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
+                transition={{ delay: d(0.6 + index * 0.2), type: 'spring', stiffness: 320, damping: 14 }}
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl border-[3px] border-white ${
                   earned
-                    ? 'border-brand-gold/45 bg-gradient-to-b from-gold-wash to-[#ffeccf] text-ember shadow-[0_8px_18px_rgba(244,162,97,0.28)]'
-                    : 'border-hairline bg-white text-[#cfd6d1]'
-                }`}
+                    ? 'bg-gradient-to-b from-brand-gold-light to-brand-gold text-white shadow-[0_5px_0_var(--brand-gold-deep),0_10px_22px_rgba(244,162,97,0.4)]'
+                    : 'bg-[#e6e3da] text-white shadow-[0_5px_0_#c9c5b9]'
+                } ${index === 1 ? '-translate-y-2' : ''}`}
               >
-                <Star className={`h-6 w-6 ${earned ? 'fill-current' : ''}`} />
+                <Star className="h-7 w-7 fill-current" />
               </motion.span>
             )
           })}
@@ -155,9 +196,43 @@ export default function ResultScreen() {
 
         <section className="grid w-full grid-cols-3 gap-3">
           <ResultStat icon={Target} value={`${pct}%`} label="Precisión" tone="text-[#2f6fb2]" />
-          <ResultStat icon={Zap} value={`+${xpEarned}`} label="XP ganado" tone="text-brand-pine" />
+          <ResultStat icon={Zap} value={`+${saltar ? xpEarned : xpVisible}`} label="XP ganado" tone="text-brand-pine" />
           <ResultStat icon={Star} value={`${stars}/3`} label="Estrellas" tone="text-ember" />
         </section>
+
+        {passed && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: d(1.8), duration: 0.35 }}
+            className="w-full rounded-2xl border border-hairline bg-white p-3.5 text-left shadow-[0_4px_0_var(--hairline)]"
+          >
+            <div className="flex items-center justify-between text-xs font-black text-ink-muted">
+              <span className="flex items-center gap-1.5 uppercase tracking-[0.12em]">
+                <Mountain className="h-4 w-4 text-brand-pine" /> Nivel {Math.floor((barraLista || saltar ? xpTotal : xpAntes) / perLevel) + 1}
+              </span>
+              <span className="tabular-nums">{(barraLista || saltar ? xpTotal : xpAntes) % perLevel}/{perLevel} XP</span>
+            </div>
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-track">
+              <div
+                className="h-full rounded-full bg-brand-pine transition-[width] duration-700 ease-out"
+                style={{ width: `${Math.round((((barraLista || saltar ? xpTotal : xpAntes) % perLevel) / perLevel) * 100)}%` }}
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {subioDeNivel && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: d(2.4), type: 'spring', stiffness: 300, damping: 14 }}
+            className="flex items-center gap-2 rounded-2xl bg-gradient-to-b from-brand-gold-light to-brand-gold px-4 py-3 text-sm font-black text-brand-forest shadow-[0_4px_0_var(--brand-gold-deep)]"
+          >
+            <Trophy className="h-5 w-5" />
+            ¡Subiste al nivel {Math.floor(xpTotal / perLevel) + 1}!
+          </motion.div>
+        )}
 
         {streak > 0 && (
           <div className="flex items-center gap-2 rounded-md border border-gold-line bg-gold-wash px-4 py-3 text-sm font-black text-gold-ink">
@@ -167,7 +242,12 @@ export default function ResultScreen() {
         )}
       </main>
 
-      <footer className="space-y-3">
+      <motion.footer
+        className="space-y-3"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: d(2.7), duration: 0.35 }}
+      >
         {!passed && (
           <button
             className="btn-3d btn-3d-soft"
@@ -216,7 +296,7 @@ export default function ResultScreen() {
             </button>
           </>
         )}
-      </footer>
+      </motion.footer>
     </div>
   )
 }

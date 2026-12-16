@@ -1,29 +1,13 @@
 import { motion } from 'motion/react'
-import {
-  Award, BookOpen, Crown, Flame, Lock, Medal, Sparkles, Star, Trophy, Zap,
-} from 'lucide-react'
+import { Award, BookOpen, Crown, Medal, Star, Trophy, Zap } from 'lucide-react'
 
 import useGameStore from '../store/useGameStore'
-import { GAME_CONFIG } from '../data/gameConfig'
-import TorogozBadge from '../components/ui/TorogozBadge'
 import Leaderboard from '../components/ui/Leaderboard'
 import { CLASIFICACION_VISIBLE } from '../data/funciones'
-import { useIsDesktop } from '../hooks/useMediaQuery'
 import { useSections } from '../hooks/useSections'
-import { seccionCompleta } from '../lib/lessonPath'
-
-function buildAchievements({ xp, streak, totalLessons, totalStars, totalSections, level }) {
-  return [
-    { id: 'first', icon: BookOpen, title: 'Primer paso', desc: 'Completa tu primera lección', unlocked: totalLessons >= 1, tone: 'text-brand-pine', bg: 'bg-correct-pale' },
-    { id: 'five', icon: Sparkles, title: 'En marcha', desc: 'Completa 5 lecciones', unlocked: totalLessons >= 5, tone: 'text-[#2f6fb2]', bg: 'bg-[#e1eefb]' },
-    { id: 'streak3', icon: Flame, title: 'Constancia', desc: 'Racha de 3 días', unlocked: streak >= 3, tone: 'text-ember', bg: 'bg-[#ffe8d6]' },
-    { id: 'streak7', icon: Flame, title: 'Imparable', desc: 'Racha de 7 días', unlocked: streak >= 7, tone: 'text-[#e65100]', bg: 'bg-[#ffe0cc]' },
-    { id: 'xp100', icon: Zap, title: 'Centenario', desc: 'Acumula 100 XP', unlocked: xp >= 100, tone: 'text-brand-pine', bg: 'bg-correct-pale' },
-    { id: 'level2', icon: Trophy, title: 'Ascenso', desc: 'Alcanza el nivel 2', unlocked: level >= 2, tone: 'text-ember', bg: 'bg-[#fff1da]' },
-    { id: 'stars10', icon: Star, title: 'Coleccionista', desc: 'Reúne 10 estrellas', unlocked: totalStars >= 10, tone: 'text-ember', bg: 'bg-[#fff6dd]' },
-    { id: 'section1', icon: Crown, title: 'Conquistador', desc: 'Completa una sección', unlocked: totalSections >= 1, tone: 'text-[#8d4ac3]', bg: 'bg-[#f1e6fb]' },
-  ]
-}
+import { buildAchievements, resumenDeAvance } from '../lib/logros'
+import Medalla from '../components/ui/Medalla'
+import { torogozSrc } from '../components/ui/torogozPoses'
 
 function SummaryStat({ icon: Icon, value, label, tone }) {
   return (
@@ -38,62 +22,34 @@ function SummaryStat({ icon: Icon, value, label, tone }) {
 }
 
 export default function LogrosScreen() {
-  const isDesktop = useIsDesktop()
   const sections = useSections()
   const { xp, streak, sectionProgress } = useGameStore()
 
-  const level = Math.floor(xp / GAME_CONFIG.xp.perLevel) + 1
-  const totalLessons = sections.reduce((acc, s) => {
-    const prog = sectionProgress[s.id]
-    if (!prog?.lessonsCompleted) return acc
-    return acc + Object.values(prog.lessonsCompleted).filter((l) => l.completed).length
-  }, 0)
-  const totalStars = sections.reduce((acc, s) => {
-    const prog = sectionProgress[s.id]
-    if (!prog?.lessonsCompleted) return acc
-    const ls = Object.values(prog.lessonsCompleted).reduce((sum, l) => sum + (l.stars || 0), 0)
-    return acc + ls + (prog.bossStars || 0)
-  }, 0)
-  // Un módulo está completo cuando se terminan sus lecciones: el currículo v2 no
-  // tiene examen final. Con la regla vieja (bossCompleted) este contador se
-  // quedaba clavado en cero y ningún logro de módulo se desbloqueaba nunca.
-  const completedSections = sections.filter((s) => seccionCompleta(s, sectionProgress))
-  const totalSections = completedSections.length
+  const { level, totalLessons, totalStars, completedSections, totalSections } = resumenDeAvance(sections, sectionProgress, xp)
 
   const achievements = buildAchievements({ xp, streak, totalLessons, totalStars, totalSections, level })
   const unlockedCount = achievements.filter((a) => a.unlocked).length
 
   return (
     <div className="screen bg-surface-cream pb-28 lg:pb-12">
-      {!isDesktop && (
-        <header className="brand-header px-5 pb-6 pt-5">
-          <div className="relative z-10 flex items-center gap-3">
-            <TorogozBadge size={48} />
-            <div>
-              <p className="text-label font-bold uppercase tracking-[0.18em] text-brand-mint">Tus trofeos</p>
-              <h1 className="mt-1 text-3xl font-black leading-none tracking-normal">Logros</h1>
-              <p className="mt-2 text-sm font-medium text-white/65">{unlockedCount} de {achievements.length} desbloqueados</p>
+      {/* Vitrina: cuántos trofeos hay y el Torogoz con la medalla. */}
+      <header className="relative overflow-hidden px-5 pb-6 pt-5 text-white lg:mx-auto lg:mt-9 lg:max-w-[1000px] lg:rounded-3xl"
+        style={{ background: 'radial-gradient(circle at 85% 20%, rgba(244,162,97,0.35) 0, transparent 50%), linear-gradient(160deg, var(--brand-forest-2) 0%, var(--brand-forest) 75%)' }}
+      >
+        <div className="relative z-10 flex items-center gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-label font-black uppercase tracking-[0.18em] text-brand-mint">Tus trofeos</p>
+            <h1 className="mt-1 text-3xl font-black leading-none tracking-tight">Logros</h1>
+            <p className="mt-2 text-sm font-semibold text-white/70">{unlockedCount} de {achievements.length} desbloqueados</p>
+            <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/15">
+              <div className="h-full rounded-full bg-gradient-to-r from-brand-gold-light to-brand-gold" style={{ width: `${Math.round((unlockedCount / achievements.length) * 100)}%` }} />
             </div>
           </div>
-        </header>
-      )}
+          <img src={torogozSrc('achievement')} alt="" aria-hidden="true" className="torogoz torogoz-achievement w-28 shrink-0 drop-shadow-[0_12px_20px_rgba(0,0,0,0.35)]" />
+        </div>
+      </header>
 
       <main className="space-y-6 px-5 pt-5 lg:mx-auto lg:max-w-[1000px] lg:px-10 lg:pt-9">
-        {isDesktop && (
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="flex items-center gap-2 text-label font-black uppercase tracking-[0.2em] text-ink-muted">
-                <Sparkles className="h-3.5 w-3.5 text-brand-gold" /> Tus trofeos
-              </p>
-              <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">Logros</h1>
-              <p className="mt-1.5 text-sm font-medium text-ink-muted">{unlockedCount} de {achievements.length} desbloqueados</p>
-            </div>
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-forest shadow-[0_10px_22px_rgba(244,162,97,0.32)]">
-              <Trophy className="h-8 w-8" />
-            </div>
-          </div>
-        )}
-
         {/* Resumen */}
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <SummaryStat icon={Zap} value={xp} label="XP total" tone="text-brand-pine" />
@@ -135,28 +91,34 @@ export default function LogrosScreen() {
             <Trophy className="h-5 w-5 text-ember" />
             <h2 className="text-sm font-black uppercase tracking-[0.12em] text-ink">Trofeos</h2>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {achievements.map((a, i) => {
-              const Icon = a.unlocked ? a.icon : Lock
-              return (
-                <motion.div
-                  key={a.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className={`surface-card flex items-center gap-3.5 p-4 ${a.unlocked ? '' : 'opacity-60 saturate-[0.4]'}`}
-                >
-                  <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${a.unlocked ? a.bg : 'bg-muted-wash'} ${a.unlocked ? a.tone : 'text-ink-faint'}`}>
-                    <Icon className="h-6 w-6" />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {achievements.map((a, i) => (
+              <motion.div
+                key={a.id}
+                initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: i * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className={`relative flex flex-col items-center rounded-2xl border-2 bg-white px-3 pb-3.5 pt-4 text-center ${
+                  a.unlocked ? 'border-gold-line shadow-[0_4px_0_var(--gold-line)]' : 'border-hairline shadow-[0_4px_0_var(--hairline)]'
+                }`}
+              >
+                <Medalla icon={a.icon} metal={a.metal} unlocked={a.unlocked} size={60} className={a.unlocked ? 'torogoz-happy' : ''} />
+                <p className={`mt-2 text-sm font-black leading-tight ${a.unlocked ? 'text-ink' : 'text-ink-soft'}`}>{a.title}</p>
+                <p className="mt-0.5 text-xs font-semibold leading-snug text-ink-muted">{a.desc}</p>
+                {a.unlocked ? (
+                  <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gold-wash px-2 py-0.5 text-2xs font-black uppercase tracking-[0.1em] text-gold-ink">
+                    <Star className="h-3 w-3 fill-brand-gold text-brand-gold" /> Ganado
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-black leading-tight text-ink">{a.title}</p>
-                    <p className="mt-0.5 text-xs font-semibold leading-snug text-ink-muted">{a.desc}</p>
+                ) : (
+                  <div className="mt-2 w-full">
+                    <div className="h-2 overflow-hidden rounded-full bg-track">
+                      <div className="h-full rounded-full bg-brand-pine" style={{ width: `${Math.round((a.value / a.goal) * 100)}%` }} />
+                    </div>
+                    <p className="mt-1 text-2xs font-black tabular-nums text-ink-muted">{a.value}/{a.goal}</p>
                   </div>
-                  {a.unlocked && <Star className="ml-auto h-4 w-4 shrink-0 fill-brand-gold text-brand-gold" />}
-                </motion.div>
-              )
-            })}
+                )}
+              </motion.div>
+            ))}
           </div>
         </section>
       </main>

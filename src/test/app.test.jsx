@@ -141,7 +141,7 @@ describe('Navigation — Sections Screen', () => {
 
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
-      expect(cards[0]).not.toHaveClass('opacity-35')
+      expect(cards[0]).toHaveAttribute('data-locked', 'false')
     })
   })
 })
@@ -197,7 +197,7 @@ describe('Section unlocking logic', () => {
 
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
-      expect(cards[1]).not.toHaveClass('opacity-35')
+      expect(cards[1]).toHaveAttribute('data-locked', 'false')
     })
   })
 
@@ -210,7 +210,7 @@ describe('Section unlocking logic', () => {
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
       for (let i = 2; i < sections.length; i++) {
-        expect(cards[i], `el módulo ${sections[i].id} no debería estar abierto`).toHaveClass('opacity-35')
+        expect(cards[i], `el módulo ${sections[i].id} no debería estar abierto`).toHaveAttribute('data-locked', 'true')
       }
     })
   })
@@ -231,7 +231,7 @@ describe('Section unlocking logic', () => {
 
     await waitFor(() => {
       const cards = document.querySelectorAll('[data-testid="section-card"]')
-      expect(cards[1]).toHaveClass('opacity-35')
+      expect(cards[1]).toHaveAttribute('data-locked', 'true')
     })
   })
 })

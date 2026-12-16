@@ -133,7 +133,7 @@ export default function MascotTutorial({ onClose }) {
           </div>
 
           <button
-            className="flex items-center justify-center rounded-full bg-brand-pine px-6 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(31,122,87,0.22)] transition active:scale-95 hover:bg-[#1a6649]"
+            className="btn-3d btn-3d-primary w-auto px-6 py-3 text-sm"
             onClick={handleNext}
           >
             {step === steps.length - 1 ? '¡Comenzar!' : 'Siguiente'}

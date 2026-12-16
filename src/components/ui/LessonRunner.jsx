@@ -204,7 +204,7 @@ export default function LessonRunner({
                   <div className="rounded-md border border-hairline bg-surface-raise p-3">
                     <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">Vidas</p>
                     <p className="mt-2 flex items-center gap-1.5 text-2xl font-black leading-none text-ink">
-                      <Heart className="h-5 w-5 text-heart" />
+                      <Heart className="h-5 w-5 fill-heart text-heart" />
                       {lives}
                     </p>
                   </div>

@@ -257,25 +257,29 @@
     @apply flex min-h-[100svh] flex-col;
   }
 
+  /* Botones de las pantallas de acceso, registro y cuestionarios. Mismo
+     aspecto que .btn-3d (canto que se hunde) para que toda la app use un solo
+     botón; se conservan los nombres para no tocar cada pantalla. */
   .btn {
-    @apply rounded-sm px-6 py-4 text-base font-bold text-center;
-    letter-spacing: 0.2px;
-    transition: all 0.2s ease;
+    @apply relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-extrabold text-center;
+    letter-spacing: 0.1px;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
   .btn-primary {
-    background-color: var(--brand-pine);
+    background: linear-gradient(180deg, var(--brand-pine-light) 0%, var(--brand-pine) 100%);
     color: #FFFFFF;
-    /* Sombra inferior fija (#1a4a35 = verde más oscuro que --primary) */
-    box-shadow: 0 3px 0 #1a4a35;
+    box-shadow: 0 5px 0 var(--brand-pine-deep), var(--glow-pine);
   }
-  .btn-primary:active { box-shadow: none; }
+  .btn-primary:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-pine-deep); }
 
   .btn-secondary {
-    @apply bg-card text-primary border-2 border-primary;
+    @apply bg-white text-brand-pine border-2 border-hairline;
+    box-shadow: 0 4px 0 var(--hairline);
   }
+  .btn-secondary:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hairline); }
 
   /* ── Botones táctiles 3D (rediseño 2026) ──────────────────────
      Borde inferior sólido que se “hunde” al presionar, como en las
@@ -782,13 +786,14 @@ button {
   }
 
   /* Superficie elevada estándar sobre crema */
+  /* Tarjetas con canto inferior, como fichas de juego (auditoría visual). */
   .surface-card {
-    @apply rounded-2xl border border-hairline bg-white;
-    box-shadow: var(--elev-1);
+    @apply rounded-2xl border-2 border-hairline bg-white;
+    box-shadow: 0 4px 0 var(--hairline);
   }
   .surface-card-lg {
-    @apply rounded-[1.6rem] border border-hairline bg-white;
-    box-shadow: var(--elev-2);
+    @apply rounded-3xl border-2 border-hairline bg-white;
+    box-shadow: 0 5px 0 var(--hairline), var(--elev-1);
   }
 
   /* Chip glassy sobre la cabecera verde */
@@ -869,6 +874,97 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .animate-pop-in, .animate-mascot-hop, .animate-heart-break, .animate-xp-fly, .animate-combo-pop,
   .progress-shine {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mapa de módulos (components/mapa/MapaModulo.jsx)
+   Paradas redondas con canto, como fichas: verde = hecha, dorada = la que
+   toca (con halo), gris = cerrada. El camino se dibuja al entrar y las
+   paradas aparecen una tras otra.
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+  .mapa-parada {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #fff;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    animation: parada-entra 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) both;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mapa-parada:not(:disabled):active { transform: translateY(4px); }
+  .mapa-parada:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 3px; }
+  .mapa-parada-hecha { background: var(--brand-pine); color: #fff; box-shadow: 0 6px 0 var(--brand-pine-deep), 0 10px 20px rgba(16,47,41,0.25); }
+  .mapa-parada-hecha:active { box-shadow: 0 2px 0 var(--brand-pine-deep); }
+  .mapa-parada-abierta { background: var(--brand-pine-light); color: #fff; box-shadow: 0 6px 0 var(--brand-pine-deep); }
+  .mapa-parada-actual { background: linear-gradient(180deg, var(--brand-gold-light), var(--brand-gold)); color: var(--brand-forest); box-shadow: 0 6px 0 var(--brand-gold-deep), 0 12px 26px rgba(244,162,97,0.45); }
+  .mapa-parada-actual:active { box-shadow: 0 2px 0 var(--brand-gold-deep); }
+  .mapa-parada-actual::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 999px;
+    border: 6px solid rgba(244, 162, 97, 0.45);
+    animation: parada-halo 1.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .mapa-parada-cerrada { background: #e6e3da; color: var(--ink-faint); box-shadow: 0 6px 0 #c9c5b9; cursor: not-allowed; }
+  .mapa-parada-jefe.mapa-parada-actual { background: linear-gradient(180deg, #e8743a, var(--ember)); color: #fff; box-shadow: 0 6px 0 #8a3b0a; }
+  .mapa-cofre { background: #fff8ec; box-shadow: 0 6px 0 var(--gold-line), 0 10px 20px rgba(16,47,41,0.18); border-color: #fff; }
+  .mapa-cofre-abierto { background: #fff1c9; animation: parada-entra 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) both, cofre-brilla 2.4s ease-in-out 1s infinite; }
+  .mapa-torogoz {
+    width: 78px;
+    animation: torogoz-posado 2.6s ease-in-out infinite;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 8px 10px rgba(16, 47, 41, 0.25));
+  }
+  .mapa-burbuja {
+    white-space: nowrap;
+    border-radius: 16px;
+    background: #fff;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 0 4px 0 var(--hairline), 0 10px 24px rgba(16, 47, 41, 0.18);
+    animation: pop-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+  }
+  .mapa-burbuja::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+  .mapa-burbuja:active { translate: -50% 2px; }
+  .mapa-tramo {
+    stroke-dasharray: 1;
+    animation: tramo-dibuja 0.5s ease-out both;
+  }
+}
+
+@keyframes parada-entra { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes parada-halo { 50% { transform: scale(1.15); opacity: 0.45; } }
+@keyframes torogoz-posado {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-4px) rotate(-3deg); }
+  70% { transform: translateY(-1px) rotate(2deg); }
+}
+@keyframes tramo-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cofre-brilla { 50% { box-shadow: 0 6px 0 var(--gold-line), 0 0 26px rgba(244, 194, 91, 0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-parada, .mapa-parada-actual::before, .mapa-torogoz, .mapa-burbuja, .mapa-tramo, .mapa-cofre-abierto {
     animation: none !important;
   }
 }

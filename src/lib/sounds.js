@@ -73,3 +73,27 @@ export const playComplete = () => {
     // Ignore error
   }
 }
+
+/** Nota de cada estrella del fin de lección: Do, Mi, Sol. */
+export const playStar = (index = 0) => {
+  try {
+    const ac = getCtx()
+    const t = ac.currentTime
+    const notas = [523.25, 659.25, 783.99]
+    tone(notas[index % 3], t, 0.22, 0.24)
+    tone(notas[index % 3] * 2, t + 0.02, 0.18, 0.08)
+  } catch {
+    // Ignore error
+  }
+}
+
+/** Fanfarria corta al subir de nivel. */
+export const playLevelUp = () => {
+  try {
+    const ac = getCtx()
+    const t = ac.currentTime
+    ;[523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, t + i * 0.08, 0.26, 0.22, 'triangle'))
+  } catch {
+    // Ignore error
+  }
+}

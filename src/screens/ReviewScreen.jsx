@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Loader2, Sparkles } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 
 import useGameStore from '../store/useGameStore'
 import { buildItemsByKey, buildReviewQueue } from '../lib/srs'
 import { computeStars } from '../data/gameConfig'
 import { useSectionsReady } from '../hooks/useSections'
+import Torogoz from '../components/ui/Torogoz'
 import LessonRunner from '../components/ui/LessonRunner'
 
 const REVIEW_SIZE = 12
@@ -55,9 +56,7 @@ function ReviewSession({ sections, navigate }) {
   if (queue.length === 0) {
     return (
       <div className="screen items-center justify-center gap-4 bg-surface-cream px-8 text-center lg:mx-auto lg:w-full lg:max-w-[560px]">
-        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pine-wash text-brand-pine">
-          <Sparkles className="h-8 w-8" />
-        </span>
+        <Torogoz emotion="thinking" size={120} eager />
         <h1 className="text-2xl font-black text-ink">Nada que repasar todavía</h1>
         <p className="max-w-[320px] text-sm font-medium leading-snug text-ink-muted">
           Completa algunas lecciones y aquí aparecerán las palabras que conviene reforzar en el momento justo.

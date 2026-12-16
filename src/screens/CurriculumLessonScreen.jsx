@@ -49,7 +49,7 @@ export default function CurriculumLessonScreen() {
         <p className="text-sm font-bold text-ink-soft">No encontramos esa lección.</p>
         <button
           onClick={() => navigate('/')}
-          className="rounded-lg bg-brand-pine px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white"
+          className="btn-3d btn-3d-primary w-auto px-6 py-3 text-sm"
         >
           Volver al inicio
         </button>

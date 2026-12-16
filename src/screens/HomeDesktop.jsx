@@ -157,7 +157,7 @@ export default function HomeDesktop({ greeting }) {
               {steps.map((step, i) => (
                 <div key={step.lesson.id} className="flex min-w-0 flex-1 items-start">
                   <button
-                    onClick={() => !step.locked && navigate(`/section/${pathSection.id}/lesson/${step.lesson.id}`)}
+                    onClick={() => !step.locked && navigate(rutaDeLaLeccion(pathSection, step.lesson))}
                     disabled={step.locked}
                     className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center disabled:cursor-not-allowed"
                   >

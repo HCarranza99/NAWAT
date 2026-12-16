@@ -2,13 +2,14 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
-  ArrowRight, BookOpen, Check, Clock3, Crown, Flame, Heart, Leaf,
-  Lock, Mountain, RotateCcw, Sparkles, Sprout, Star, Trophy,
+  ArrowRight, BookOpen, Check, Clock3, Crown, Leaf,
+  Lock, RotateCcw, Sparkles, Sprout, Star, Trophy,
 } from 'lucide-react'
 
 import useGameStore from '../store/useGameStore'
 import { GAME_CONFIG } from '../data/gameConfig'
 import TorogozBadge from '../components/ui/TorogozBadge'
+import StatsChips from '../components/ui/StatsChips'
 import Torogoz from '../components/ui/Torogoz'
 import { findNextLesson, buildSteps, rutaDeLaLeccion } from '../lib/lessonPath'
 import { buildItemsByKey, reviewStats } from '../lib/srs'
@@ -17,14 +18,13 @@ import { useSections } from '../hooks/useSections'
 export default function HomeMobile({ greeting }) {
   const navigate = useNavigate()
   const sections = useSections()
-  const { xp, streak, sectionProgress, srs, participantName } = useGameStore()
+  const { xp, sectionProgress, srs, participantName } = useGameStore()
   const firstName = participantName ? participantName.split(' ')[0] : 'Estudiante'
 
   const itemsByKey = useMemo(() => buildItemsByKey(sections), [sections])
   const { seen: reviewSeen, due: reviewDue } = reviewStats(itemsByKey, srs)
 
   const xpPerLevel = GAME_CONFIG.xp.perLevel
-  const level = Math.floor(xp / xpPerLevel) + 1
   const xpInLevel = xp % xpPerLevel
   const levelPct = Math.min(100, Math.round((xpInLevel / xpPerLevel) * 100))
 
@@ -53,13 +53,7 @@ export default function HomeMobile({ greeting }) {
             <h1 className="mt-0.5 text-2xl font-black leading-none text-ink">Nawat</h1>
           </div>
         </div>
-        <div className="flex items-center gap-2 rounded-2xl border border-hairline bg-white px-3 py-2 shadow-[var(--elev-1)]">
-          <TopStat icon={Mountain} value={level} iconClass="text-brand-pine" />
-          <span className="h-4 w-px bg-hairline" />
-          <TopStat icon={Heart} value={GAME_CONFIG.lives.max} iconClass="fill-wrong text-wrong" />
-          <span className="h-4 w-px bg-hairline" />
-          <TopStat icon={Flame} value={streak} iconClass="text-brand-gold" />
-        </div>
+        <StatsChips />
       </header>
 
       {/* ── Saludo ── */}
@@ -168,7 +162,7 @@ export default function HomeMobile({ greeting }) {
           {steps.map((step, i) => (
             <div key={step.lesson.id} className="flex min-w-0 flex-1 items-start">
               <button
-                onClick={() => !step.locked && navigate(`/section/${pathSection.id}/lesson/${step.lesson.id}`)}
+                onClick={() => !step.locked && navigate(rutaDeLaLeccion(pathSection, step.lesson))}
                 disabled={step.locked}
                 className="flex min-w-0 flex-1 flex-col items-center gap-1.5 disabled:cursor-not-allowed"
                 aria-label={step.lesson.title}
@@ -189,15 +183,6 @@ export default function HomeMobile({ greeting }) {
   )
 }
 
-function TopStat({ icon: Icon, value, iconClass }) {
-  return (
-    <span className="flex items-center gap-1">
-      <Icon className={`h-[18px] w-[18px] ${iconClass}`} />
-      <span className="text-sm font-black tabular-nums text-ink">{value}</span>
-    </span>
-  )
-}
-
 function HeroChip({ icon: Icon, text }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-label font-black text-white/85">
@@ -208,22 +193,23 @@ function HeroChip({ icon: Icon, text }) {
 }
 
 function StepNode({ step, index }) {
+  // Mismas fichas que el mapa de Módulos, en tamaño chico.
   if (step.completed) {
     return (
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-pine bg-brand-pine text-white shadow-[0_5px_12px_rgba(31,122,87,0.3)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-brand-pine text-white shadow-[0_4px_0_var(--brand-pine-deep)]">
         <Check className="h-5 w-5" strokeWidth={3} />
       </span>
     )
   }
   if (step.isCurrent) {
     return (
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-gold bg-gradient-to-b from-brand-gold-light to-brand-gold text-base font-black text-brand-forest shadow-[0_0_0_4px_rgba(244,162,97,0.18),0_6px_14px_rgba(244,162,97,0.35)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-gradient-to-b from-brand-gold-light to-brand-gold text-base font-black text-brand-forest shadow-[0_4px_0_var(--brand-gold-deep),0_0_0_5px_rgba(244,162,97,0.25)]">
         {index}
       </span>
     )
   }
   return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#dfe3dc] bg-[#0c2620] text-brand-mint/80">
+    <span className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#e6e3da] text-ink-faint shadow-[0_4px_0_#c9c5b9]">
       <Lock className="h-4 w-4" />
     </span>
   )
