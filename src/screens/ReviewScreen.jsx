@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 
 import useGameStore from '../store/useGameStore'
-import { buildItemsByKey, buildReviewQueue } from '../lib/srs'
+import { buildItemsByKey, buildReviewQueue, DUE_THRESHOLD, recallProbability, srsKeyForItem } from '../lib/srs'
+import { findNextLesson } from '../lib/lessonPath'
 import { computeStars } from '../data/gameConfig'
 import { useSectionsReady } from '../hooks/useSections'
 import Torogoz from '../components/ui/Torogoz'
@@ -29,11 +30,18 @@ export default function ReviewScreen() {
 }
 
 function ReviewSession({ sections, navigate }) {
-  const { srs, addXP, recordPlay } = useGameStore()
+  const { srs, terminarRepaso, recordPlay, sectionProgress } = useGameStore()
 
   const itemsByKey = useMemo(() => buildItemsByKey(sections), [sections])
   // La cola se fija al montar para que no cambie mientras el SRS se actualiza.
   const [queue] = useState(() => buildReviewQueue(itemsByKey, srs, { size: REVIEW_SIZE }))
+  // Qué palabras de la cola de verdad tocaba repasar, fijado al empezar: solo
+  // esas dan XP y cuentan para los retos. El resto es práctica de relleno.
+  const [vencidas] = useState(() => new Set(
+    queue
+      .map((it) => srsKeyForItem(it))
+      .filter((k) => k && srs[k] && recallProbability(srs[k]) < DUE_THRESHOLD),
+  ))
 
   // Pool global de distractores (solo flashcards): sin él, un repaso con pocas
   // palabras vistas generaría opciones múltiples de 1–2 opciones.
@@ -84,9 +92,18 @@ function ReviewSession({ sections, navigate }) {
       isBoss={false}
       sectionWords={reviewWords}
       onStart={async () => null}
-      onComplete={(ratio, xpEarned) => {
+      onComplete={(ratio, xpBruto, _attemptId, _start, stats = {}) => {
         recordPlay()
-        addXP(xpEarned)
+        const aciertos = stats.aciertos || []
+        const aciertosVencidos = aciertos.filter((k) => vencidas.has(k)).length
+        const { xp: xpEarned, motivo: motivoXp, cumplidos } = terminarRepaso({
+          xpBruto,
+          aciertosTotales: aciertos.length,
+          aciertosVencidos,
+          // Para los retos cuentan las palabras pendientes que se acertaron.
+          vencidosRespondidos: aciertosVencidos,
+          quedanLecciones: Boolean(findNextLesson(sections, sectionProgress)),
+        })
         navigate('/result', {
           state: {
             lessonId: 'review',
@@ -99,6 +116,8 @@ function ReviewSession({ sections, navigate }) {
             isBoss: false,
             returnTo: '/',
             review: true,
+            motivoXp,
+            retosCumplidos: cumplidos,
           },
         })
       }}

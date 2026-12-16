@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight, Flame, Medal, Mountain, RotateCcw, Star, Target, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, Bean, Flame, Medal, Mountain, RotateCcw, Star, Target, Trophy, Zap } from 'lucide-react'
 
 import useGameStore, { DEMO_MODE } from '../store/useGameStore'
 import Torogoz from '../components/ui/Torogoz'
@@ -21,6 +21,14 @@ function ResultStat({ icon: Icon, value, label, tone = 'text-brand-pine' }) {
       <p className="mt-1 text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">{label}</p>
     </div>
   )
+}
+
+/** Por qué esta vez entró menos XP (o nada): se dice para que no parezca un error. */
+const AVISOS_XP = {
+  'sin-mejora': 'Esta lección ya la tenías con estas estrellas: repetirla da XP solo si mejoras.',
+  'ya-hoy': 'Hoy ya ganaste XP con esta lección. Mañana vuelve a contar.',
+  tope: 'Llegaste al tope de XP de hoy por repasos y repeticiones. Las lecciones nuevas siguen sumando.',
+  'sin-vencidas': 'No tenías palabras pendientes: este repaso fue práctica, sin XP.',
 }
 
 export default function ResultScreen() {
@@ -75,7 +83,8 @@ export default function ResultScreen() {
     return <Navigate to="/" replace />
   }
 
-  const { lessonTitle, score, xpEarned, review, retryTo } = state
+  const { lessonTitle, score, xpEarned, review, retryTo, motivoXp, retosCumplidos = [] } = state
+  const avisoXp = AVISOS_XP[motivoXp]
   const pct = Math.round(score * 100)
   const stars = computeStars(score)
   const passed = score >= MIN_SCORE_TO_PASS
@@ -200,6 +209,12 @@ export default function ResultScreen() {
           <ResultStat icon={Star} value={`${stars}/3`} label="Estrellas" tone="text-ember" />
         </section>
 
+        {avisoXp && (
+          <p className="-mt-2 max-w-[320px] text-xs font-semibold leading-snug text-ink-muted" data-testid="aviso-xp">
+            {avisoXp}
+          </p>
+        )}
+
         {passed && (
           <motion.div
             initial={{ opacity: 0, y: 8 }}
@@ -232,6 +247,36 @@ export default function ResultScreen() {
             <Trophy className="h-5 w-5" />
             ¡Subiste al nivel {Math.floor(xpTotal / perLevel) + 1}!
           </motion.div>
+        )}
+
+        {retosCumplidos.length > 0 && (
+          <motion.ul
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: d(2.1), duration: 0.35 }}
+            className="w-full space-y-1.5"
+            data-testid="retos-cumplidos"
+          >
+            {retosCumplidos.map((r) => (
+              <li
+                key={r.id}
+                className="flex items-center gap-2.5 rounded-2xl border-2 border-correct/40 bg-correct-wash px-3 py-2 text-left"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-correct text-white">
+                  <Trophy className="h-4 w-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-2xs font-black uppercase tracking-[0.12em] text-brand-pine">
+                    {r.semanal ? 'Reto de la semana' : r.id === 'bono' ? 'Bono del día' : 'Reto de hoy'}
+                  </span>
+                  <span className="block truncate text-sm font-black text-ink">{r.texto}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-gold-wash px-2.5 py-1 text-sm font-black text-gold-ink">
+                  <Bean className="h-4 w-4 text-ember" /> +{r.premio}
+                </span>
+              </li>
+            ))}
+          </motion.ul>
         )}
 
         {streak > 0 && (

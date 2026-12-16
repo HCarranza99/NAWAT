@@ -85,6 +85,11 @@ export default function LessonRunner({
     })
   }, [])
 
+  // Para los retos: mejor seguidilla del intento y palabras acertadas (el repaso
+  // da XP solo por las que tocaba repasar).
+  const mejorSeguidillaRef = useRef(0)
+  const aciertosRef = useRef([])
+
   const attemptIdRef = useRef(null)
   const lessonStartRef = useRef(null)
   const exerciseStartRef = useRef(null)
@@ -261,7 +266,11 @@ export default function LessonRunner({
     const totalItems = evaluables || exercises.length
     const ratio = totalItems > 0 ? Math.min(1, finalScore.correct / totalItems) : 0
     playComplete()
-    onComplete(ratio, finalScore.xp, attemptIdRef.current, lessonStartRef.current)
+    onComplete(ratio, finalScore.xp, attemptIdRef.current, lessonStartRef.current, {
+      sinPerder: lives === GAME_CONFIG.lives.max,
+      mejorSeguidilla: mejorSeguidillaRef.current,
+      aciertos: aciertosRef.current,
+    })
   }
 
   const goNext = (finalScore) => {
@@ -283,6 +292,7 @@ export default function LessonRunner({
   const celebrateCorrect = (xp) => {
     const nextCombo = combo + 1
     setCombo(nextCombo)
+    mejorSeguidillaRef.current = Math.max(mejorSeguidillaRef.current, nextCombo)
     playCorrect(nextCombo)
     buzz(15)
     setLastXp(xp)
@@ -297,6 +307,7 @@ export default function LessonRunner({
     setScore(updated)
     recordExerciseResponse(current, true)
     recordReview(srsKeyForItem(current), true)
+    aciertosRef.current.push(srsKeyForItem(current))
     setFeedback('correct')
   }
 
@@ -329,6 +340,7 @@ export default function LessonRunner({
     if (passed) {
       playComplete()
       setCombo((n) => n + 1)
+      mejorSeguidillaRef.current = Math.max(mejorSeguidillaRef.current, combo + 1)
     } else {
       playWrong()
       setCombo(0)

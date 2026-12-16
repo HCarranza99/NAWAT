@@ -12,6 +12,7 @@ import TorogozBadge from '../components/ui/TorogozBadge'
 import StatsChips from '../components/ui/StatsChips'
 import Camino from '../components/mapa/Camino'
 import MetaDelDia from '../components/mapa/MetaDelDia'
+import TarjetaRetos from '../components/mapa/TarjetaRetos'
 import { TOROGOZ_GREETINGS } from '../data/saludos'
 
 function formatClock(ms) {
@@ -170,8 +171,9 @@ export default function HomeScreen() {
       </header>
 
       <main className="mx-auto w-full max-w-[480px] space-y-4 pb-28 pt-4 lg:pb-12">
-        <div className="px-4">
+        <div className="space-y-3 px-4">
           <MetaDelDia greeting={greeting} />
+          <TarjetaRetos />
         </div>
         <Camino />
       </main>

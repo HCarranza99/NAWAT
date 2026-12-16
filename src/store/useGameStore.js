@@ -3,6 +3,7 @@ import { mezclarProgreso } from '../lib/mezclaDeProgreso'
 import { persist } from 'zustand/middleware'
 import { z } from 'zod'
 import { gradeCard } from '../lib/srs'
+import { alDia, aplicarTope, diaLocal, registrar, xpDeLeccion, xpDeRepaso } from '../lib/recompensas'
 import { computeStars, MIN_SCORE_TO_PASS } from '../data/gameConfig'
 import { REGISTRO_ACTIVO } from '../data/funciones'
 
@@ -131,6 +132,7 @@ const GameStateSchema = z.object({
   sectionProgress: z.record(z.any()).catch({}),
   srs: z.record(z.any()).catch({}),
   onboardingSeen: z.boolean().catch(false),
+  recompensas: z.record(z.any()).nullable().catch(null),
 }).passthrough()
 
 /** ¿Quedó algo del registro (nombre, edad o lugar) en este estado? */
@@ -142,7 +144,7 @@ function tieneDatosDeRegistro(state) {
 
 const useGameStore = create(
   persist(
-    (set) => ({
+    (set, get) => ({
       participantId: DEMO_MODE ? 'demo-user' : null,
       participantName: DEMO_MODE ? 'Demo' : null,
       // Registro de entrada (nombre / edad / residencia). Se piden una sola vez,
@@ -190,6 +192,9 @@ const useGameStore = create(
       sectionProgress: {},
       srs: {},
       onboardingSeen: false,
+      // Retos, cacao y tope diario de XP. Por ahora solo en este dispositivo:
+      // la columna en Supabase espera el sí de Hugo (ver lib/recompensas).
+      recompensas: null,
 
       setParticipant: (id, fullName) => set({ participantId: id, participantName: fullName }),
       setSessionId: (id) => set({ currentSessionId: id }),
@@ -287,6 +292,7 @@ const useGameStore = create(
         sectionProgress: {},
         srs: {},
         onboardingSeen: false,
+        recompensas: null,
       }),
 
       /**
@@ -466,7 +472,55 @@ const useGameStore = create(
         }
       }),
 
-      completeSectionLesson: (sectionId, lessonId, score, xpEarned) => set((state) => {
+      /**
+       * Cierra una lección con las reglas contra el farmeo y los retos.
+       * Devuelve el XP que de verdad entró, por qué, y los retos cumplidos,
+       * para que la pantalla de resultado lo cuente.
+       */
+      terminarLeccion: ({ sectionId, lessonId, score, xpBruto, sinPerder, mejorSeguidilla, quedanLecciones = true }) => {
+        const hoy = diaLocal()
+        const state = get()
+        const previa = state.sectionProgress[sectionId]?.lessonsCompleted?.[lessonId]
+        const regla = xpDeLeccion({ previa, score, xpBruto, hoy })
+        let rec = alDia(state.recompensas, hoy, { quedanLecciones })
+        let xp = regla.xp
+        if (regla.conTope) {
+          const tope = aplicarTope(xp, rec.bolsaXp, hoy)
+          xp = tope.xp
+          rec = { ...rec, bolsaXp: tope.bolsa }
+        }
+        const aprobada = score >= MIN_SCORE_TO_PASS
+        const { estado, cumplidos } = registrar(rec, {
+          tipo: 'leccion',
+          score,
+          sinPerder,
+          mejorSeguidilla,
+          nueva: !previa,
+          aprobadaNueva: aprobada && !previa?.completed,
+        }, hoy, { quedanLecciones })
+        // La marca del día solo limita mejoras e intentos fallidos: aprobar por
+        // primera vez no impide mejorar las estrellas ese mismo día.
+        get().completeSectionLesson(sectionId, lessonId, score, xp, regla.conTope && xp > 0 ? hoy : undefined)
+        set({ recompensas: estado })
+        const motivo = regla.xp > 0 && xp === 0 ? 'tope' : regla.motivo
+        return { xp, motivo, cumplidos }
+      },
+
+      /** Cierra un repaso: XP solo por palabras vencidas, con tope diario. */
+      terminarRepaso: ({ xpBruto, aciertosVencidos, aciertosTotales, vencidosRespondidos, quedanLecciones = true }) => {
+        const hoy = diaLocal()
+        const state = get()
+        let rec = alDia(state.recompensas, hoy, { quedanLecciones })
+        const bruto = xpDeRepaso({ xpBruto, aciertosVencidos, aciertosTotales })
+        const tope = aplicarTope(bruto, rec.bolsaXp, hoy)
+        rec = { ...rec, bolsaXp: tope.bolsa }
+        const { estado, cumplidos } = registrar(rec, { tipo: 'repaso', vencidos: vencidosRespondidos }, hoy, { quedanLecciones })
+        set({ xp: state.xp + tope.xp, recompensas: estado })
+        const motivo = bruto === 0 ? 'sin-vencidas' : tope.xp < bruto ? 'tope' : 'repaso'
+        return { xp: tope.xp, motivo, cumplidos }
+      },
+
+      completeSectionLesson: (sectionId, lessonId, score, xpEarned, xpDia) => set((state) => {
         const prev = state.sectionProgress[sectionId] || { lessonsCompleted: {}, bossCompleted: false }
         const prevLesson = prev.lessonsCompleted?.[lessonId] || {}
         return {
@@ -482,6 +536,8 @@ const useGameStore = create(
                   completed: prevLesson.completed || score >= MIN_SCORE_TO_PASS,
                   score: Math.max(prevLesson.score || 0, score),
                   stars: Math.max(prevLesson.stars || 0, computeStars(score)),
+                  // Último día en que esta lección dio XP: limita las repeticiones.
+                  ...(xpDia != null ? { xpDia } : prevLesson.xpDia != null ? { xpDia: prevLesson.xpDia } : {}),
                 },
               },
             },
@@ -515,6 +571,7 @@ const useGameStore = create(
         sectionProgress: {},
         srs: {},
         onboardingSeen: false,
+        recompensas: null,
       }),
     }),
     {
