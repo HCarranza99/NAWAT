@@ -922,6 +922,7 @@ button {
   .mapa-cofre-abierto { background: #fff1c9; animation: parada-entra 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) both, cofre-brilla 2.4s ease-in-out 1s infinite; }
   .mapa-torogoz {
     width: 78px;
+    max-width: none; /* el contenedor mide 0: sin esto el img queda en 0 px */
     animation: torogoz-posado 2.6s ease-in-out infinite;
     transform-origin: 50% 100%;
     filter: drop-shadow(0 8px 10px rgba(16, 47, 41, 0.25));
