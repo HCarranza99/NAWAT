@@ -56,9 +56,11 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
   const pos = (i) => ({ x: ZIGZAG[(i + index) % ZIGZAG.length], y: ARRIBA + i * PASO })
   const hechas = paradas.filter((p) => p.completed).length
 
-  // Al entrar, el mapa se centra en la lección que toca.
+  // Al entrar, la lección que toca queda a la vista. Solo se desplaza si no
+  // se ve: en el inicio, arriba están la meta y los retos, y no deben quedar
+  // fuera de la pantalla cuando la lección ya cabe debajo.
   useEffect(() => {
-    actualRef.current?.scrollIntoView?.({ block: 'center' })
+    actualRef.current?.scrollIntoView?.({ block: 'nearest' })
   }, [])
 
   const tramos = []
@@ -147,7 +149,8 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                   disabled={!p.onClick}
                   aria-label={`${p.lesson.title}${p.completed ? ', completada' : p.locked ? ', bloqueada' : ''}`}
                   className={`mapa-parada mapa-parada-${estado} ${p.boss ? 'mapa-parada-jefe' : ''}`}
-                  style={{ animationDelay: `${120 + i * 90}ms` }}
+                  // Margen para que la burbuja de arriba y la barra de abajo no la tapen.
+                  style={{ animationDelay: `${120 + i * 90}ms`, scrollMarginTop: 180, scrollMarginBottom: 130 }}
                 >
                   <Icono className="h-7 w-7" strokeWidth={p.completed ? 3.2 : 2.6} fill={estado === 'actual' || estado === 'abierta' ? 'currentColor' : 'none'} />
                 </button>
