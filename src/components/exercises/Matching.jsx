@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 
 function shuffle(arr) {
@@ -53,8 +53,13 @@ export default function Matching({ item, onComplete }) {
     }
   }
 
+  // Avisa UNA sola vez al terminar. Antes, si el padre se volvía a pintar
+  // (por ejemplo al mostrar el panel de acierto), el efecto se repetía con el
+  // nuevo onComplete y la lección festejaba en bucle.
+  const avisado = useRef(false)
   useEffect(() => {
-    if (matched.length === item.pairs.length) {
+    if (matched.length === item.pairs.length && !avisado.current) {
+      avisado.current = true
       setTimeout(onComplete, 500)
     }
   }, [matched, item.pairs.length, onComplete])

@@ -351,7 +351,14 @@
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .option-3d:not(:disabled):hover { border-color: color-mix(in srgb, var(--brand-pine) 35%, var(--hairline)); background: var(--surface-raise); }
+  /* Hover solo con mouse y solo en el estado neutro: en el teléfono el hover
+     se queda pegado después del toque y tapaba el color de seleccionada. */
+  @media (hover: hover) {
+    .option-3d:not(:disabled):not(.is-selected):not(.is-correct):not(.is-wrong):hover {
+      border-color: color-mix(in srgb, var(--brand-pine) 35%, var(--hairline));
+      background: var(--surface-raise);
+    }
+  }
   .option-3d:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hairline); }
   .option-3d:disabled { cursor: not-allowed; }
   .option-3d.is-correct {
