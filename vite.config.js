@@ -89,6 +89,16 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Que la versión nueva tome el control en cuanto termina de instalarse.
+        // El plugin solo los pone solo con `injectRegister: 'auto'`; con
+        // `injectRegister: false` (arriba) hay que pedirlos a mano. Sin ellos,
+        // el sw.js nuevo se queda "en espera" hasta que se cierren TODAS las
+        // ventanas de la versión vieja —en una PWA instalada en Android eso
+        // puede ser nunca— y `controllerchange` no se dispara. Así pasó del
+        // 19-ago al 19-dic-2026: teléfonos con builds de agosto y noviembre.
+        // scripts/verificar-sw.mjs rompe el build si estos dos faltan.
+        skipWaiting: true,
+        clientsClaim: true,
         // woff2: la fuente se sirve desde el sitio (src/styles/fuentes.css) y
         // tiene que estar en la precarga para que la app se vea igual sin conexión.
         globPatterns: ['**/*.{js,css,html,svg,ico,png,webp,woff2}'],
