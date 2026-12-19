@@ -71,6 +71,28 @@ export function debeRecargar({ hayActualizacion, yaRecargue, ruta, visible }) {
 }
 
 /**
+ * Si hay un service worker nuevo esperando, le pide que tome el control ya.
+ * El sw.js que genera workbox escucha este mensaje (`SKIP_WAITING`).
+ *
+ * @param {{ waiting?: { postMessage:(m:object)=>void } | null }} registro
+ * @returns {boolean} si había uno esperando
+ */
+export function pedirQueTomeElControl(registro) {
+  const esperando = registro?.waiting
+  if (!esperando) return false
+  try { esperando.postMessage({ type: 'SKIP_WAITING' }) } catch { return false }
+  return true
+}
+
+/** Navegadores que no son personas y que no registran service workers. */
+const ROBOTS = /bot\b|googlebot|google-read-aloud|crawler|spider|lighthouse|headlesschrome/i
+
+/** ¿Este navegador es un robot? Sus fallos de registro no dicen nada. */
+export function esRobot(userAgent) {
+  return ROBOTS.test(String(userAgent ?? ''))
+}
+
+/**
  * Arranca la vigilancia. Se llama una vez, desde main.jsx.
  * No lanza nunca: si algo falla, la app sigue con la versión que tenga.
  */
@@ -93,7 +115,9 @@ export function vigilarActualizaciones() {
   }
 
   // El service worker nuevo ya tomó el control: el documento en pantalla quedó
-  // viejo. `clientsClaim` hace que esto ocurra solo, sin esperar a nadie.
+  // viejo. Con `skipWaiting` + `clientsClaim` (vite.config.js) esto ocurre
+  // solo, sin esperar a nadie. Hasta el 19-dic-2026 faltaban y esto no se
+  // disparaba nunca con la app abierta.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     hayActualizacion = true
     intentar()
@@ -102,6 +126,16 @@ export function vigilarActualizaciones() {
   navigator.serviceWorker.register(SW_URL, SW_OPCIONES).then(
     (registro) => {
       if (!registro) return
+
+      // Respaldo de `skipWaiting`: si hay una versión esperando —instalada por
+      // un sw.js que no se activaba solo—, se le pide que tome el control.
+      pedirQueTomeElControl(registro)
+      registro.addEventListener?.('updatefound', () => {
+        const nuevo = registro.installing
+        nuevo?.addEventListener?.('statechange', () => {
+          if (nuevo.state === 'installed') pedirQueTomeElControl(registro)
+        })
+      })
 
       const preguntar = () => { try { registro.update() } catch { /* sin red */ } }
 
@@ -120,6 +154,9 @@ export function vigilarActualizaciones() {
       // Se registra el fallo en vez de tragárselo. Si el service worker no se
       // registra, nadie se actualiza nunca — y ese es exactamente el tipo de
       // avería silenciosa que ya costó caro dos veces en este proyecto.
+      // Los robots de Google (Googlebot, Read Aloud) no aceptan service workers
+      // y llenaban el registro con "Rejected": esos no son gente sin actualizar.
+      if (esRobot(globalThis.navigator?.userAgent)) return
       logError('registrarServiceWorker', e)
     },
   )
