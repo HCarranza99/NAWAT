@@ -8,7 +8,7 @@
  * del navegador y se verifica desplegando, no acá.
  */
 import { describe, it, expect } from 'vitest'
-import { debeRecargar, INTERVALO_MS } from '../lib/actualizacion'
+import { debeRecargar, INTERVALO_MS, pedirQueTomeElControl, esRobot } from '../lib/actualizacion'
 
 const base = { hayActualizacion: true, yaRecargue: false, ruta: '/', visible: true }
 
@@ -64,5 +64,38 @@ describe('el intervalo', () => {
     // Preguntar más seguido gasta datos de gente que paga por megabyte, y una
     // hora es de sobra: el disparo que de verdad importa es volver al frente.
     expect(INTERVALO_MS).toBe(3600000)
+  })
+})
+
+describe('versión nueva esperando', () => {
+  it('le pide que tome el control', () => {
+    const mensajes = []
+    const registro = { waiting: { postMessage: (m) => mensajes.push(m) } }
+    expect(pedirQueTomeElControl(registro)).toBe(true)
+    expect(mensajes).toEqual([{ type: 'SKIP_WAITING' }])
+  })
+
+  it('no hace nada si no hay ninguna esperando', () => {
+    expect(pedirQueTomeElControl({ waiting: null })).toBe(false)
+    expect(pedirQueTomeElControl(undefined)).toBe(false)
+  })
+
+  it('no lanza si el mensaje falla', () => {
+    const registro = { waiting: { postMessage: () => { throw new Error('x') } } }
+    expect(pedirQueTomeElControl(registro)).toBe(false)
+  })
+})
+
+describe('robots que no registran service workers', () => {
+  // User agents reales del registro de errores (nov-dic 2026).
+  it('reconoce a los de Google', () => {
+    expect(esRobot('Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')).toBe(true)
+    expect(esRobot('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)')).toBe(true)
+  })
+
+  it('no confunde a una persona con Chrome en Android', () => {
+    expect(esRobot('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36')).toBe(false)
+    expect(esRobot('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/30.0 Chrome/143.0.0.0 Mobile Safari/537.36')).toBe(false)
+    expect(esRobot(undefined)).toBe(false)
   })
 })
