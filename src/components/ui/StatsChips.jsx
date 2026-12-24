@@ -20,16 +20,16 @@ export default function StatsChips({ dark = false, className = '' }) {
     >
       <Chip icon={Flame} value={streak} iconClass={streak > 0 ? 'fill-ember text-ember' : dark ? 'text-white/45' : 'text-ink-faint'} label={`Racha de ${streak} días`} />
       <span className={`h-4 w-px ${sep}`} />
-      <Chip icon={Sparkles} value={xp} iconClass="text-brand-gold" label={`${xp} XP`} />
+      <Chip icon={Sparkles} value={xp} iconClass="text-brand-gold" label={`${xp} XP`} tutorial="progreso" />
       <span className={`h-4 w-px ${sep}`} />
-      <Chip icon={Mountain} value={level} iconClass={dark ? 'text-brand-mint' : 'text-brand-pine'} label={`Nivel ${level}`} />
+      <Chip icon={Mountain} value={level} iconClass={dark ? 'text-brand-mint' : 'text-brand-pine'} label={`Nivel ${level}`} tutorial="progreso" />
     </div>
   )
 }
 
-function Chip({ icon: Icon, value, iconClass, label }) {
+function Chip({ icon: Icon, value, iconClass, label, tutorial }) {
   return (
-    <span className="flex items-center gap-1" aria-label={label} title={label}>
+    <span className="flex items-center gap-1" aria-label={label} title={label} data-tutorial={tutorial}>
       <Icon className={`h-4 w-4 ${iconClass}`} strokeWidth={2.5} />
       <span className="text-sm font-black tabular-nums">{value}</span>
     </span>

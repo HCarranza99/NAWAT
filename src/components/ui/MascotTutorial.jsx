@@ -1,10 +1,14 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useRef, useState } from 'react'
+import { motion } from 'motion/react'
 import { Award, BookOpen, Heart, Sparkles, X } from 'lucide-react'
+import FocoTutorial from './FocoTutorial'
+import LivesBar from './LivesBar'
 import TorogozAnimado from './TorogozAnimado'
+import { GAME_CONFIG } from '../../data/gameConfig'
 
 export default function MascotTutorial({ onClose }) {
   const [step, setStep] = useState(0)
+  const tarjetaRef = useRef(null)
 
   const steps = [
     {
@@ -13,7 +17,6 @@ export default function MascotTutorial({ onClose }) {
       // alguien que llegó dice lo mismo con una palabra que sí se usa.
       title: '¡Padiush! (¡Gracias por venir!)',
       text: 'Soy tu guía en este hermoso viaje de aprendizaje. Juntos rescataremos y mantendremos viva la lengua Náhuat de nuestros ancestros en El Salvador.',
-      highlightClass: '', // no highlight, just intro
       gesto: 'saludar',
       emotion: 'greeting',
       icon: Sparkles,
@@ -21,8 +24,10 @@ export default function MascotTutorial({ onClose }) {
     },
     {
       title: 'Tus Vidas y Práctica',
-      text: 'Comienzas con 5 vidas. Si te equivocas en un ejercicio, perderás una. ¡Pero no te preocupes! Si te quedas sin vidas, podrás tomar una Práctica Correctiva Rápida para recuperar vidas de inmediato sin esperar horas.',
-      highlightClass: 'highlight-lives',
+      text: `Comienzas con ${GAME_CONFIG.lives.max} vidas. Si te equivocas en un ejercicio, perderás una. ¡Pero no te preocupes! Si te quedas sin vidas, podrás tomar una Práctica Correctiva Rápida para recuperar vidas de inmediato sin esperar horas.`,
+      // Las vidas son de cada lección y en el inicio no hay dónde señalarlas:
+      // se muestran en la tarjeta, igual que se verán al jugar.
+      vidas: true,
       gesto: 'casi',
       emotion: 'explaining',
       icon: Heart,
@@ -31,7 +36,8 @@ export default function MascotTutorial({ onClose }) {
     {
       title: 'Nivel y Progreso',
       text: 'Aquí verás tu nivel actual y tu XP (puntos de experiencia) acumulados. Responde correctamente para acumular XP y desbloquear insignias y estrellas de honor.',
-      highlightClass: 'highlight-xp',
+      objetivo: 'progreso',
+      borde: 'border-brand-gold',
       gesto: 'celebrar',
       emotion: 'achievement',
       icon: Award,
@@ -40,7 +46,8 @@ export default function MascotTutorial({ onClose }) {
     {
       title: 'Tu Próxima Lección',
       text: '¡Esta es tu meta de hoy! Toca la lección activa para iniciar tu aprendizaje con flashcards, audios nativos y retos interactivos. ¡Disfruta el proceso!',
-      highlightClass: 'highlight-next-lesson',
+      objetivo: 'leccion',
+      borde: 'border-brand-mint',
       gesto: 'feliz',
       emotion: 'happy',
       icon: BookOpen,
@@ -60,37 +67,22 @@ export default function MascotTutorial({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-end bg-black/60 p-5 backdrop-blur-xs">
-      {/* Círculos de Luces Guía (Highlight overlays) */}
-      <AnimatePresence mode="wait">
-        {currentStep.highlightClass === 'highlight-lives' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute top-[215px] left-5 w-[calc(50%-15px)] h-[54px] rounded-lg border-2 border-[#ff8b8b] bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
-          />
-        )}
-        {currentStep.highlightClass === 'highlight-xp' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute top-[16px] right-5 w-[76px] h-[52px] rounded-lg border-2 border-brand-gold bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
-          />
-        )}
-        {currentStep.highlightClass === 'highlight-next-lesson' && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute top-[324px] left-5 w-[calc(100%-40px)] h-[110px] rounded-lg border-2 border-brand-pine bg-white/10 ring-[9999px] ring-black/60 pointer-events-none z-10"
-          />
-        )}
-      </AnimatePresence>
+    <div className={`fixed inset-0 z-[100] flex flex-col items-center justify-end p-5 ${
+      // Con algo señalado, la sombra la pone el foco: el desenfoque lo taparía.
+      currentStep.objetivo ? '' : 'bg-black/60 backdrop-blur-xs'
+    }`}>
+      {currentStep.objetivo && (
+        <FocoTutorial
+          key={currentStep.objetivo}
+          objetivo={currentStep.objetivo}
+          borde={currentStep.borde}
+          tarjetaRef={tarjetaRef}
+        />
+      )}
 
       {/* Tarjeta del Diálogo del Avatar */}
       <motion.div
+        ref={tarjetaRef}
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
@@ -117,6 +109,12 @@ export default function MascotTutorial({ onClose }) {
             <Icon className={`h-5 w-5 ${currentStep.iconColor}`} />
             <h2 className="text-xl font-black text-brand-forest">{currentStep.title}</h2>
           </div>
+
+          {currentStep.vidas && (
+            <div className="mt-3">
+              <LivesBar lives={GAME_CONFIG.lives.max} max={GAME_CONFIG.lives.max} />
+            </div>
+          )}
 
           <p className="mt-3.5 text-center text-sm font-semibold leading-relaxed text-[#5f6b63] min-h-[72px]">
             {currentStep.text}

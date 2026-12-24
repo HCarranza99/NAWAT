@@ -156,7 +156,7 @@ export default function HomeScreen() {
     >
       {showCompletarPerfil && <CompletarPerfilBanner onDismiss={dismissRegistrationPrompt} />}
 
-      <header className="sticky top-0 z-30 border-b border-hairline bg-surface-cream/92 px-4 pb-3 pt-4 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:pt-9">
+      <header data-tutorial-barra className="sticky top-0 z-30 border-b border-hairline bg-surface-cream/92 px-4 pb-3 pt-4 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:pt-9">
         <div className="mx-auto flex max-w-[480px] items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
             <TorogozBadge size={40} />

@@ -144,6 +144,7 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
               <div key={p.key} className="absolute" style={{ left: `${x}%`, top: y }}>
                 <button
                   ref={p.current ? actualRef : null}
+                  data-tutorial={p.current ? 'leccion' : undefined}
                   type="button"
                   onClick={p.onClick || undefined}
                   disabled={!p.onClick}
@@ -164,6 +165,7 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                 {p.current && (
                   <>
                     <div
+                      data-tutorial="leccion"
                       className="mapa-torogoz pointer-events-none absolute"
                       style={x > 50 ? { right: 26, top: -44 } : { left: 26, top: -44 }}
                     >
@@ -172,6 +174,7 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                     <button
                       type="button"
                       onClick={p.onClick || undefined}
+                      data-tutorial="leccion"
                       className="mapa-burbuja absolute bottom-[50px] left-1/2 -translate-x-1/2"
                     >
                       <span className="block max-w-[170px] truncate text-xs font-bold text-ink-soft">{p.lesson.title}</span>
