@@ -144,7 +144,7 @@ export default function ResultScreen() {
   return (
     <div className="screen justify-between bg-surface-cream px-5 py-5 lg:mx-auto lg:w-full lg:max-w-[560px] lg:py-10">
       {passed && <Confetti active={confeti} />}
-      <main className="flex flex-1 flex-col items-center justify-center gap-5 text-center" onClick={() => setSaltar(true)}>
+      <main className={`flex flex-1 flex-col items-center justify-center text-center ${retosCumplidos.length > 0 ? 'gap-3' : 'gap-5'}`} onClick={() => setSaltar(true)}>
         <div className="relative flex items-center justify-center">
           {passed && (
             <>
@@ -301,8 +301,10 @@ export default function ResultScreen() {
         )}
       </main>
 
+      {/* Fijo abajo: con retos cumplidos el contenido no cabe en la pantalla y
+          los botones quedaban fuera de la vista. */}
       <motion.footer
-        className="space-y-3"
+        className="sticky bottom-0 z-10 -mx-5 -mb-5 space-y-3 bg-surface-cream px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-gradient-to-t before:from-surface-cream before:to-transparent"
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: d(2.7), duration: 0.35 }}

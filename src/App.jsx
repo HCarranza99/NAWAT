@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import useGameStore, { PHASES, DEMO_MODE } from './store/useGameStore'
 import ErrorBoundary from './components/ErrorBoundary'
 import ConsentScreen from './screens/ConsentScreen'
@@ -312,6 +312,10 @@ function StudyThanksNotice({ onClose }) {
   )
 }
 
+// Pestañas que se leen desde el encabezado. El inicio no va aquí: el camino se
+// ubica solo en la lección que toca.
+const ABREN_ARRIBA = ['/logros', '/profile']
+
 /* ── Marco responsivo: móvil (columna) vs escritorio (sidebar) ──── */
 function AppChrome({ children }) {
   const location = useLocation()
@@ -321,10 +325,21 @@ function AppChrome({ children }) {
 
   const showSidebar = isDesktop && !focused
 
+  // Sin esto heredan el desplazamiento del camino y se abren por la mitad. Al
+  // volver atrás (POP) no se toca: el navegador devuelve a donde se estaba.
+  const panelRef = useRef(null)
+  const tipoDeNavegacion = useNavigationType()
+  useLayoutEffect(() => {
+    if (tipoDeNavegacion === 'POP' || !ABREN_ARRIBA.includes(location.pathname)) return
+    ;(document.scrollingElement || document.documentElement).scrollTop = 0
+    if (panelRef.current) panelRef.current.scrollTop = 0 // en computadora se desplaza el panel
+  }, [location.pathname, tipoDeNavegacion])
+
   return (
     <div className="mx-auto flex w-full max-w-[480px] bg-surface-cream shadow-[0_0_60px_rgba(0,0,0,0.18)] lg:min-h-svh lg:max-w-[1440px] lg:shadow-[0_0_80px_rgba(0,0,0,0.4)]">
       {showSidebar && <DesktopSidebar />}
       <div
+        ref={panelRef}
         className={`min-w-0 flex-1 ${
           focused ? 'lg:min-h-svh' : 'lg:h-svh lg:overflow-y-auto'
         }`}

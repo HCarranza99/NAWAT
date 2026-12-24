@@ -14,6 +14,7 @@ import { rutaDeLaLeccion } from '../../lib/lessonPath'
 
 const PASO = 104 // separación vertical entre paradas, en px
 const ARRIBA = 128 // espacio sobre la primera parada (cabe la burbuja)
+const AIRE_BURBUJA = 64 // espacio extra para que la burbuja no tape la parada anterior
 const ZIGZAG = [50, 28, 50, 72] // posición horizontal de cada parada, en %
 // Cada módulo muestra otra franja del paisaje y alterna su orientación, para
 // que el camino no se vea igual de un módulo a otro.
@@ -52,8 +53,12 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
     })
   }
   const total = paradas.length + 1 // + cofre
-  const alto = ARRIBA + (total - 1) * PASO + 70
-  const pos = (i) => ({ x: ZIGZAG[(i + index) % ZIGZAG.length], y: ARRIBA + i * PASO })
+  const actual = paradas.findIndex((p) => p.current)
+  const pos = (i) => ({
+    x: ZIGZAG[(i + index) % ZIGZAG.length],
+    y: ARRIBA + i * PASO + (actual > 0 && i >= actual ? AIRE_BURBUJA : 0),
+  })
+  const alto = pos(total - 1).y + 70
   const hechas = paradas.filter((p) => p.completed).length
 
   // Al entrar, la lección que toca queda a la vista. Solo se desplaza si no
