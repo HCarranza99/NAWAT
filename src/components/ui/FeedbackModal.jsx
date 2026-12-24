@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, HeartCrack, XCircle } from 'lucide-react'
-import Torogoz from './Torogoz'
+import TorogozAnimado from './TorogozAnimado'
 
 /**
  * Frase de ejemplo bajo el veredicto: muestra la palabra USADA de verdad, en el
@@ -43,6 +43,7 @@ export default function FeedbackModal({
         title: '¡Correcto!',
         text: 'Muy bien. Sigamos con la siguiente.',
         mascot: 'happy',
+        gesto: 'feliz',
         panel: 'border-[#52b788]/35 bg-[#f0fbf4]',
         iconWrap: 'bg-[#d8f3dc] text-[#1f7a57]',
         button: 'bg-[#1f7a57] text-white shadow-[0_10px_22px_rgba(31,122,87,0.2)]',
@@ -53,6 +54,7 @@ export default function FeedbackModal({
           title: 'Sin vidas',
           text: 'No pasa nada: puedes reintentar la lección al instante.',
           mascot: 'tired',
+          gesto: 'casi',
           panel: 'border-[#e63946]/30 bg-[#fff0f1]',
           iconWrap: 'bg-[#ffe0e3] text-[#b91c1c]',
           button: 'bg-[#b91c1c] text-white shadow-[0_10px_22px_rgba(185,28,28,0.18)]',
@@ -62,6 +64,7 @@ export default function FeedbackModal({
           title: 'Respuesta correcta',
           text: correctAnswer,
           mascot: 'sad',
+          gesto: 'casi',
           panel: 'border-[#e63946]/30 bg-[#fff0f1]',
           iconWrap: 'bg-[#ffe0e3] text-[#b91c1c]',
           button: 'bg-[#b91c1c] text-white shadow-[0_10px_22px_rgba(185,28,28,0.18)]',
@@ -81,7 +84,7 @@ export default function FeedbackModal({
             <p className="mt-1 text-sm font-semibold leading-snug text-[#46524a]">{tone.text}</p>
           </div>
           <div className="-mt-7 -mr-1 shrink-0 drop-shadow-[0_8px_16px_rgba(37,48,42,0.18)]">
-            <Torogoz emotion={tone.mascot} size={82} />
+            <TorogozAnimado gesto={tone.gesto} emotion={tone.mascot} size={82} />
           </div>
         </div>
 

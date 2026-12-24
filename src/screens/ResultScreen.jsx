@@ -1,9 +1,10 @@
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, Flame, Medal, RotateCcw, Star, Target, Zap } from 'lucide-react'
 
 import useGameStore, { DEMO_MODE } from '../store/useGameStore'
-import Torogoz from '../components/ui/Torogoz'
+import TorogozAnimado from '../components/ui/TorogozAnimado'
+import { GOLPES_LLEGADA } from '../lib/motorTorogoz'
 import { computeStars, MIN_SCORE_TO_PASS } from '../data/gameConfig'
 import { useSections } from '../hooks/useSections'
 import { findNextLesson, rutaDeLaLeccion } from '../lib/lessonPath'
@@ -24,6 +25,7 @@ export default function ResultScreen() {
   const { state } = useLocation()
   const navigate = useNavigate()
   const sections = useSections()
+  const menosMovimiento = useReducedMotion()
   const streak = useGameStore((store) => store.streak)
   const sectionProgress = useGameStore((store) => store.sectionProgress)
   const participantId = useGameStore((store) => store.participantId)
@@ -39,6 +41,10 @@ export default function ResultScreen() {
   const pct = Math.round(score * 100)
   const stars = computeStars(score)
   const passed = score >= MIN_SCORE_TO_PASS
+
+  // Al aprobar, el torogoz llega volando y cada vez que cae se enciende una estrella.
+  const llegaVolando = passed && !menosMovimiento
+  const esperaEstrella = (i) => (llegaVolando ? GOLPES_LLEGADA[i] : 0.25 + i * 0.16)
 
   /**
    * La encuesta de entrada se ofrece al salir de la PRIMERA lección aprobada:
@@ -107,12 +113,16 @@ export default function ResultScreen() {
           )}
           <div className="absolute inset-x-0 bottom-2 mx-auto h-12 w-36 rounded-full bg-[#102f29]/10 blur-xl" />
           <motion.div
-            initial={{ scale: 0.7, y: 8, opacity: 0 }}
+            initial={llegaVolando ? false : { scale: 0.7, y: 8, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 220, damping: 16 }}
             className="relative"
           >
-            <Torogoz emotion={passed ? 'celebrate' : 'sad'} size={132} />
+            <TorogozAnimado
+              gesto={passed ? 'llegada' : 'triste'}
+              emotion={passed ? 'celebrate' : 'sad'}
+              size={132}
+            />
           </motion.div>
         </div>
 
@@ -124,7 +134,7 @@ export default function ResultScreen() {
                 key={index}
                 initial={{ scale: 0, rotate: -30 }}
                 animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.25 + index * 0.16, type: 'spring', stiffness: 320, damping: 14 }}
+                transition={{ delay: esperaEstrella(index), type: 'spring', stiffness: 320, damping: 14 }}
                 className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
                   earned
                     ? 'border-[#f4a261]/45 bg-gradient-to-b from-[#fff8ec] to-[#ffeccf] text-[#c77918] shadow-[0_8px_18px_rgba(244,162,97,0.28)]'
