@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react'
+import { useEffect, useState, useRef, useMemo } from 'react'
 import { ArrowRight, BookOpen, Crown, Heart, RotateCcw, Sparkles, X } from 'lucide-react'
 
 import { GAME_CONFIG } from '../../data/gameConfig'
@@ -15,6 +15,8 @@ import FeedbackModal from './FeedbackModal'
 import TutorChat from './TutorChat'
 import { TUTOR_ACTIVO } from '../../data/funciones'
 import Torogoz from './Torogoz'
+import TorogozAnimado from './TorogozAnimado'
+import { cargarMotor } from '../../lib/motorTorogoz'
 import ReviewBadge from './ReviewBadge'
 import MultipleChoiceText from '../exercises/MultipleChoiceText'
 import Flashcard from '../exercises/Flashcard'
@@ -60,6 +62,11 @@ export default function LessonRunner({
   const [failedItems, setFailedItems] = useState([])
   const [retryMode, setRetryMode] = useState(false)
   const [tutorOpen, setTutorOpen] = useState(false)
+
+  // Para que el primer acierto no espere la descarga. Si falla, quedan las imágenes.
+  useEffect(() => {
+    cargarMotor().catch(() => {})
+  }, [])
 
   const attemptIdRef = useRef(null)
   const lessonStartRef = useRef(null)
@@ -168,7 +175,11 @@ export default function LessonRunner({
                   </div>
                   <div className="relative flex h-24 items-end justify-center">
                     <div className="absolute bottom-1 h-9 w-20 rounded-full bg-[#102f29]/10 blur-md" />
-                    <Torogoz emotion={isBoss ? 'proud' : 'greeting'} size={108} />
+                    {isBoss ? (
+                      <Torogoz emotion="proud" size={108} />
+                    ) : (
+                      <TorogozAnimado gesto="saludar" emotion="greeting" size={92} />
+                    )}
                   </div>
                 </div>
 
