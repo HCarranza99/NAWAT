@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Check, Flame, RotateCcw } from 'lucide-react'
 
 import useGameStore from '../../store/useGameStore'
-import { torogozSrc } from '../ui/torogozPoses'
+import TorogozAnimado from '../ui/TorogozAnimado'
 import { textoDeUltimaSesion } from '../../lib/ultimaSesion'
 import { buildItemsByKey, reviewStats } from '../../lib/srs'
 import { useSections } from '../../hooks/useSections'
@@ -13,7 +13,7 @@ import { useSections } from '../../hooks/useSections'
  * mantiene viva la racha. No guarda nada nuevo: "hecha" sale de lastPlayedDate,
  * que ya marcan las lecciones y el repaso.
  */
-export default function MetaDelDia({ greeting }) {
+export default function MetaDelDia({ greeting, pausa = false }) {
   const navigate = useNavigate()
   const sections = useSections()
   const { streak, lastPlayedDate, srs } = useGameStore()
@@ -38,7 +38,8 @@ export default function MetaDelDia({ greeting }) {
       }`}
     >
       <div className="relative shrink-0">
-        <img src={torogozSrc(hecha ? 'happy' : 'greeting')} alt="" className="h-14 w-14 object-contain" />
+        {/* Sin la lección hecha solo espera: quien saluda es el del camino. */}
+        <TorogozAnimado gesto={hecha ? 'feliz' : 'reposo'} emotion={hecha ? 'happy' : 'greeting'} size={56} pausa={pausa} />
         <span className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white ${
           hecha ? 'bg-correct text-white' : 'bg-ember text-white'
         }`}>

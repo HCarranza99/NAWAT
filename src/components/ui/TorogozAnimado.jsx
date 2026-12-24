@@ -15,12 +15,15 @@ const quiereMenosMovimiento = () =>
  * - `gesto`: saludar, feliz, casi, triste, celebrar, llegada, reposo. `feliz`
  *   alterna solo entre salto, guiño y bailecito. Al terminar vuelve a reposo.
  * - `emotion`: la imagen de siempre, por si el motor no se puede cargar.
+ * - `pausa`: espera quieto y arranca el gesto al quitarla.
  */
-export default function TorogozAnimado({ gesto = 'reposo', emotion = 'idle', size = 132 }) {
+export default function TorogozAnimado({ gesto = 'reposo', emotion = 'idle', size = 132, pausa = false }) {
   const caja = useRef(null)
+  const ave = useRef(null)
   const sufijo = useId().replace(/[^\w-]/g, '')
   const [motor, setMotor] = useState(motorListo)
   const [fallo, setFallo] = useState(false)
+  const [aLaVista, setALaVista] = useState(true)
 
   useEffect(() => {
     if (motor) return undefined
@@ -34,6 +37,14 @@ export default function TorogozAnimado({ gesto = 'reposo', emotion = 'idle', siz
     }
   }, [motor])
 
+  // Fuera de la pantalla no se anima: el camino es largo y sería gastar batería.
+  useEffect(() => {
+    if (!caja.current || !window.IntersectionObserver) return undefined
+    const ojo = new IntersectionObserver((vistos) => setALaVista(vistos.at(-1).isIntersecting))
+    ojo.observe(caja.current)
+    return () => ojo.disconnect()
+  }, [fallo])
+
   useEffect(() => {
     if (!motor || !caja.current) return undefined
     const nodo = caja.current
@@ -41,42 +52,45 @@ export default function TorogozAnimado({ gesto = 'reposo', emotion = 'idle', siz
     const svg = nodo.firstElementChild
     svg.setAttribute('viewBox', `${ENCUADRE.x} ${ENCUADRE.y} ${ENCUADRE.lado} ${ENCUADRE.lado}`)
     Object.assign(svg.style, { display: 'block', width: '100%', height: '100%', overflow: 'visible' })
-
-    const ave = motor.crear(svg)
-    const vaciar = () => {
+    ave.current = motor.crear(svg)
+    ave.current.ir('reposo', 0)
+    return () => {
+      ave.current = null
       nodo.innerHTML = ''
     }
+  }, [motor, sufijo])
 
+  // El dibujo se conserva al cambiar de gesto, así uno se funde con el otro.
+  useEffect(() => {
+    if (!ave.current) return
     if (quiereMenosMovimiento()) {
       const fijo = gesto === 'llegada' ? 'celebrar' : gesto
-      ave.ir(fijo, POSE_FIJA[fijo] ?? 0)
-      return vaciar
-    }
-
-    if (gesto === 'llegada') {
+      ave.current.ir(fijo, POSE_FIJA[fijo] ?? 0)
+    } else if (gesto === 'llegada') {
       // Cuánto hay, en unidades del dibujo, hasta quedar fuera por la derecha.
-      const r = nodo.getBoundingClientRect()
+      const r = caja.current.getBoundingClientRect()
       const escala = r.width / ENCUADRE.lado || 1
-      ave.ancho = Math.max(0, window.innerWidth - (r.left + r.width / 2)) / escala + 900
-      ave.ir('llegada', 0)
+      ave.current.ancho = Math.max(0, window.innerWidth - (r.left + r.width / 2)) / escala + 900
+      ave.current.ir('llegada', 0)
     } else {
-      ave.variar(gesto)
+      ave.current.variar(gesto)
     }
+  }, [motor, gesto, sufijo])
 
+  const andando = aLaVista && !pausa
+  useEffect(() => {
+    if (!motor || !andando || quiereMenosMovimiento()) return undefined
     let cuadro
     let antes = performance.now()
     const animar = (ahora) => {
       // Tope de 50 ms: al volver de otra pestaña no salta al final del gesto.
-      ave.avanzar(Math.min(0.05, Math.max(0, (ahora - antes) / 1000)))
+      ave.current?.avanzar(Math.min(0.05, Math.max(0, (ahora - antes) / 1000)))
       antes = ahora
       cuadro = requestAnimationFrame(animar)
     }
     cuadro = requestAnimationFrame(animar)
-    return () => {
-      cancelAnimationFrame(cuadro)
-      vaciar()
-    }
-  }, [motor, gesto, sufijo])
+    return () => cancelAnimationFrame(cuadro)
+  }, [motor, andando])
 
   if (fallo) return <Torogoz emotion={emotion} size={size} />
 

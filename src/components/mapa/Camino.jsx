@@ -30,7 +30,7 @@ function estadoDelModulo(section, sectionProgress) {
   return { totalLessons, completedLessons, allLessonsDone, bossAvailable, bossCompleted, sectionCompleted, progressPct }
 }
 
-export default function Camino() {
+export default function Camino({ pausa = false }) {
   const sections = useSections()
   const sectionProgress = useGameStore((s) => s.sectionProgress)
 
@@ -48,6 +48,7 @@ export default function Camino() {
           stats={estadoDelModulo(section, sectionProgress)}
           progress={sectionProgress[section.id]}
           nextLessonId={nextLessonId}
+          pausa={pausa}
         />
       ))}
     </div>

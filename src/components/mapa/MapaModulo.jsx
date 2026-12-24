@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Check, Crown, Lock, Play, Star } from 'lucide-react'
 
 import paisaje from '../../assets/mapa/paisaje.svg'
-import { torogozSrc } from '../ui/torogozPoses'
+import TorogozAnimado from '../ui/TorogozAnimado'
 import { rutaDeLaLeccion } from '../../lib/lessonPath'
 
 /**
@@ -19,7 +19,7 @@ const ZIGZAG = [50, 28, 50, 72] // posición horizontal de cada parada, en %
 // que el camino no se vea igual de un módulo a otro.
 const FRANJAS = ['50% 0%', '50% 52%', '50% 100%']
 
-export default function MapaModulo({ section, index, unlocked, stats, progress, nextLessonId }) {
+export default function MapaModulo({ section, index, unlocked, stats, progress, nextLessonId, pausa = false }) {
   const navigate = useNavigate()
   const actualRef = useRef(null)
   const prog = progress || { lessonsCompleted: {} }
@@ -163,13 +163,12 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                 )}
                 {p.current && (
                   <>
-                    <img
-                      src={torogozSrc('greeting')}
-                      alt=""
-                      aria-hidden="true"
+                    <div
                       className="mapa-torogoz pointer-events-none absolute"
                       style={x > 50 ? { right: 26, top: -44 } : { left: 26, top: -44 }}
-                    />
+                    >
+                      <TorogozAnimado gesto="saludar" emotion="greeting" size={78} pausa={pausa} />
+                    </div>
                     <button
                       type="button"
                       onClick={p.onClick || undefined}

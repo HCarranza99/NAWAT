@@ -62,6 +62,23 @@ describe('Torogoz animado', () => {
     expect(cancelar).toHaveBeenCalled()
   })
 
+  it('en pausa espera quieto y arranca al quitarla', async () => {
+    const cuadro = vi.spyOn(window, 'requestAnimationFrame')
+    const { container, rerender } = render(<TorogozAnimado gesto="saludar" pausa />)
+    await waitFor(() => expect(container.querySelector('svg')).toBeInTheDocument())
+    expect(cuadro).not.toHaveBeenCalled()
+    rerender(<TorogozAnimado gesto="saludar" />)
+    expect(cuadro).toHaveBeenCalled()
+  })
+
+  it('al cambiar de gesto conserva el dibujo, sin parpadeo', async () => {
+    const { container, rerender } = render(<TorogozAnimado gesto="saludar" />)
+    await waitFor(() => expect(container.querySelector('svg')).toBeInTheDocument())
+    const antes = container.querySelector('svg')
+    rerender(<TorogozAnimado gesto="casi" />)
+    expect(container.querySelector('svg')).toBe(antes)
+  })
+
   it('con movimiento reducido queda quieto en una pose', async () => {
     conMenosMovimiento(true)
     const cuadro = vi.spyOn(window, 'requestAnimationFrame')

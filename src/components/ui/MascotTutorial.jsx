@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Award, BookOpen, Heart, Sparkles, X } from 'lucide-react'
-import Torogoz from './Torogoz'
+import TorogozAnimado from './TorogozAnimado'
 
 export default function MascotTutorial({ onClose }) {
   const [step, setStep] = useState(0)
@@ -14,6 +14,7 @@ export default function MascotTutorial({ onClose }) {
       title: '¡Padiush! (¡Gracias por venir!)',
       text: 'Soy tu guía en este hermoso viaje de aprendizaje. Juntos rescataremos y mantendremos viva la lengua Náhuat de nuestros ancestros en El Salvador.',
       highlightClass: '', // no highlight, just intro
+      gesto: 'saludar',
       emotion: 'greeting',
       icon: Sparkles,
       iconColor: 'text-brand-gold',
@@ -22,6 +23,7 @@ export default function MascotTutorial({ onClose }) {
       title: 'Tus Vidas y Práctica',
       text: 'Comienzas con 5 vidas. Si te equivocas en un ejercicio, perderás una. ¡Pero no te preocupes! Si te quedas sin vidas, podrás tomar una Práctica Correctiva Rápida para recuperar vidas de inmediato sin esperar horas.',
       highlightClass: 'highlight-lives',
+      gesto: 'casi',
       emotion: 'explaining',
       icon: Heart,
       iconColor: 'text-heart',
@@ -30,6 +32,7 @@ export default function MascotTutorial({ onClose }) {
       title: 'Nivel y Progreso',
       text: 'Aquí verás tu nivel actual y tu XP (puntos de experiencia) acumulados. Responde correctamente para acumular XP y desbloquear insignias y estrellas de honor.',
       highlightClass: 'highlight-xp',
+      gesto: 'celebrar',
       emotion: 'achievement',
       icon: Award,
       iconColor: 'text-brand-gold',
@@ -38,6 +41,7 @@ export default function MascotTutorial({ onClose }) {
       title: 'Tu Próxima Lección',
       text: '¡Esta es tu meta de hoy! Toca la lección activa para iniciar tu aprendizaje con flashcards, audios nativos y retos interactivos. ¡Disfruta el proceso!',
       highlightClass: 'highlight-next-lesson',
+      gesto: 'feliz',
       emotion: 'happy',
       icon: BookOpen,
       iconColor: 'text-brand-pine',
@@ -106,7 +110,7 @@ export default function MascotTutorial({ onClose }) {
         <div className="flex flex-col items-center">
           <div className="relative -mt-20 mb-3 flex justify-center">
             <div className="absolute inset-0 -z-10 h-36 w-36 scale-110 rounded-full bg-gradient-to-tr from-brand-forest/10 to-brand-mint/40 blur-lg animate-pulse" />
-            <Torogoz emotion={currentStep.emotion} size={150} />
+            <TorogozAnimado gesto={currentStep.gesto} emotion={currentStep.emotion} size={150} />
           </div>
 
           <div className="flex items-center gap-2">

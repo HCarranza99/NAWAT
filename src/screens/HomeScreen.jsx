@@ -172,10 +172,11 @@ export default function HomeScreen() {
 
       <main className="mx-auto w-full max-w-[480px] space-y-4 pb-28 pt-4 lg:pb-12">
         <div className="space-y-3 px-4">
-          <MetaDelDia greeting={greeting} />
+          <MetaDelDia greeting={greeting} pausa={showTutorial} />
           <TarjetaRetos />
         </div>
-        <Camino />
+        {/* Con el tutorial encima esperan: saludan cuando ya se los ve. */}
+        <Camino pausa={showTutorial} />
       </main>
 
       {msLeft != null && <StudyTimerBubble msLeft={msLeft} />}
