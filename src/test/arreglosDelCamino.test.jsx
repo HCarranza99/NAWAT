@@ -4,6 +4,7 @@
  */
 import { fireEvent, render, screen } from '@testing-library/react'
 import App from '../App'
+import TarjetaRetos from '../components/mapa/TarjetaRetos'
 import MapaModulo from '../components/mapa/MapaModulo'
 import { MemoryRouter } from 'react-router-dom'
 import useGameStore, { PHASES } from '../store/useGameStore'
@@ -51,5 +52,20 @@ describe('Burbuja «Empezar»', () => {
   it('si toca la primera, las paradas quedan parejas', () => {
     const [a, b, c] = tops('a', [])
     expect(b - a).toBe(c - b)
+  })
+})
+
+describe('Retos en una línea', () => {
+  it('empieza cerrada y al tocarla muestra los de hoy y los de la semana', () => {
+    render(<TarjetaRetos />)
+    const linea = screen.getByRole('button', { name: /Retos de hoy: \d de 3/ })
+    expect(linea).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+    fireEvent.click(linea)
+    expect(screen.getAllByRole('listitem')).toHaveLength(3)
+    fireEvent.click(screen.getByRole('tab', { name: 'Semana' }))
+    expect(screen.getByText(/el lunes/)).toBeInTheDocument()
+    fireEvent.click(linea)
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
   })
 })
