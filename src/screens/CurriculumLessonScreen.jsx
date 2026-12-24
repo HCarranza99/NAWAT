@@ -5,6 +5,8 @@ import LessonRunner from '../components/ui/LessonRunner'
 import useGameStore from '../store/useGameStore'
 import { getLesson, toRunnerItems } from '../data/curriculum'
 import { buildResultState } from '../lib/resultState'
+import { findNextLesson } from '../lib/lessonPath'
+import { useSections } from '../hooks/useSections'
 import { computeStars } from '../data/gameConfig'
 import { startLessonAttempt, completeLessonAttempt } from '../services/analytics'
 
@@ -24,8 +26,9 @@ export default function CurriculumLessonScreen() {
   const { lessonId } = useParams()
   const navigate = useNavigate()
   const {
-    recordPlay, completeSectionLesson, participantId, currentSessionId,
+    recordPlay, terminarLeccion, participantId, currentSessionId, sectionProgress,
   } = useGameStore()
+  const sections = useSections()
 
   const lesson = getLesson(lessonId)
   const items = useMemo(() => toRunnerItems(lesson), [lesson])
@@ -45,11 +48,11 @@ export default function CurriculumLessonScreen() {
 
   if (!lesson) {
     return (
-      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-[#f7f5ef] px-6 text-center">
-        <p className="text-sm font-bold text-[#46524a]">No encontramos esa lección.</p>
+      <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-surface-cream px-6 text-center">
+        <p className="text-sm font-bold text-ink-soft">No encontramos esa lección.</p>
         <button
           onClick={() => navigate('/')}
-          className="rounded-lg bg-[#1f7a57] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white"
+          className="btn-3d btn-3d-primary w-auto px-6 py-3 text-sm"
         >
           Volver al inicio
         </button>
@@ -72,12 +75,20 @@ export default function CurriculumLessonScreen() {
        * la app parecía estar midiendo cuando no lo estaba.
        */
       onStart={() => startLessonAttempt(participantId, currentSessionId, lessonParaRunner)}
-      onComplete={(ratio, xpEarned, attemptId, lessonStartMs) => {
+      onComplete={(ratio, xpBruto, attemptId, lessonStartMs, stats = {}) => {
         recordPlay()
-        // Suma el XP y marca la lección: `completeSectionLesson` hace las dos
-        // cosas. Antes acá se llamaba a addXP por separado y no se guardaba nada
-        // más, porque el currículo vivía suelto detrás de una URL.
-        completeSectionLesson(lesson.moduleId, lesson.id, ratio, xpEarned)
+        // Suma el XP y marca la lección con las reglas contra el farmeo
+        // (repetir una aprobada solo da XP si sube las estrellas, una vez al
+        // día) y anota el avance de los retos. Ver lib/recompensas.
+        const { xp: xpEarned, motivo: motivoXp, cumplidos } = terminarLeccion({
+          sectionId: lesson.moduleId,
+          lessonId: lesson.id,
+          score: ratio,
+          xpBruto,
+          sinPerder: stats.sinPerder,
+          mejorSeguidilla: stats.mejorSeguidilla,
+          quedanLecciones: Boolean(findNextLesson(sections, sectionProgress)),
+        })
 
         // Sin attemptId no hay nada que cerrar: el intento nunca llegó a
         // abrirse (sin participante, o falló el insert). La lección igual
@@ -86,9 +97,11 @@ export default function CurriculumLessonScreen() {
           completeLessonAttempt(attemptId, lessonStartMs, ratio, computeStars(ratio), xpEarned)
         }
 
-        navigate('/result', { state: buildResultState(lesson, items, ratio, xpEarned) })
+        navigate('/result', {
+          state: { ...buildResultState(lesson, items, ratio, xpEarned), motivoXp, retosCumplidos: cumplidos },
+        })
       }}
-      onExit={() => navigate('/sections')}
+      onExit={() => navigate('/')}
     />
   )
 }

@@ -23,6 +23,7 @@
 import { useState } from 'react'
 import { signUpWithEmail, signInWithGoogle } from '../services/auth'
 import { saveProgressToCloud } from '../services/auth'
+import Torogoz from '../components/ui/Torogoz'
 import useGameStore from '../store/useGameStore'
 
 export default function AccountPromptScreen({ onDone }) {
@@ -112,22 +113,22 @@ export default function AccountPromptScreen({ onDone }) {
   if (view === 'register') {
     return (
       <div className="screen bg-background min-h-svh flex flex-col">
-        <div className="relative bg-gradient-to-br from-[#1f4f3b] via-primary to-[#3a8461] px-6 pt-12 pb-10 rounded-b-[32px]">
+        <div className="brand-header px-6 pb-8 pt-10">
           <button
-            className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 text-white text-[1.2rem] flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
+            className="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
             onClick={() => { setView('prompt'); setError('') }}
           >←</button>
-          <div className="flex flex-col items-center gap-2 text-center text-white">
-            <span className="text-5xl drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]">🔐</span>
-            <h1 className="text-[1.6rem] font-extrabold tracking-[-0.5px] mt-1">Crea tu cuenta</h1>
-            <p className="text-[0.9rem] opacity-85">Tu progreso quedará guardado en la nube</p>
+          <div className="relative z-10 flex flex-col items-center gap-2 text-center text-white">
+            <Torogoz emotion="happy" size={96} eager />
+            <h1 className="text-2xl font-extrabold tracking-[-0.5px] mt-1">Crea tu cuenta</h1>
+            <p className="text-sm opacity-85">Tu progreso quedará guardado en la nube</p>
           </div>
         </div>
 
         <div className="flex-1 flex flex-col gap-4 px-5 pt-6 pb-8">
           <form className="flex flex-col gap-3.5" onSubmit={handleRegister} noValidate>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.82rem] font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="reg-email">Correo electrónico</label>
+              <label className="text-sm font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="reg-email">Correo electrónico</label>
               <input
                 id="reg-email"
                 className="w-full px-4 py-3.5 border-[1.5px] border-border rounded-sm text-base text-foreground bg-white outline-none transition-all focus:border-nahuat-green-light focus:shadow-[0_0_0_3px_rgba(82,183,136,0.15)]"
@@ -140,7 +141,7 @@ export default function AccountPromptScreen({ onDone }) {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.82rem] font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="reg-password">Contraseña</label>
+              <label className="text-sm font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="reg-password">Contraseña</label>
               <input
                 id="reg-password"
                 className="w-full px-4 py-3.5 border-[1.5px] border-border rounded-sm text-base text-foreground bg-white outline-none transition-all focus:border-nahuat-green-light focus:shadow-[0_0_0_3px_rgba(82,183,136,0.15)]"
@@ -152,7 +153,7 @@ export default function AccountPromptScreen({ onDone }) {
                 disabled={loading}
               />
             </div>
-            {error && <p className="text-[0.85rem] text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5">{error}</p>}
+            {error && <p className="text-sm text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5">{error}</p>}
             <button type="submit" className="btn btn-primary" disabled={!canSubmit}>
               {loading ? 'Creando cuenta…' : 'Crear cuenta →'}
             </button>
@@ -167,7 +168,7 @@ export default function AccountPromptScreen({ onDone }) {
     <div className="screen px-7 pt-12 pb-10 justify-between bg-background">
       <div className="onboarding-body-wrap">
         <div className="onboarding-slide">
-          <span className="onboarding-icon">{vieneDelEstudio ? '🎉' : '🌿'}</span>
+          <span className="onboarding-icon"><Torogoz emotion={vieneDelEstudio ? 'celebrate' : 'happy'} size={120} eager /></span>
           <h1 className="onboarding-title">
             {vieneDelEstudio ? '¡Gracias por participar!' : '¡Listo!'}
           </h1>
@@ -187,16 +188,16 @@ export default function AccountPromptScreen({ onDone }) {
           )}
         </div>
 
-        <div className="bg-white rounded-[20px] px-5 py-6 shadow-[0_4px_24px_rgba(0,0,0,0.12)] border border-border flex flex-col items-center gap-3 text-center my-4">
+        <div className="bg-white rounded-xl px-5 py-6 shadow-[0_4px_24px_rgba(0,0,0,0.12)] border border-border flex flex-col items-center gap-3 text-center my-4">
           <div className="text-5xl">☁️</div>
-          <h2 className="text-[1.2rem] font-extrabold text-primary">¿Quieres guardar tu progreso?</h2>
-          <p className="text-[0.88rem] text-muted-foreground leading-[1.5]">
+          <h2 className="text-xl font-extrabold text-primary">¿Quieres guardar tu progreso?</h2>
+          <p className="text-sm text-muted-foreground leading-[1.5]">
             Crea una cuenta gratuita y accede a tu avance desde cualquier dispositivo.
           </p>
 
           <div className="w-full flex flex-col gap-2.5 mt-1">
             <button
-              className="flex items-center justify-center gap-2.5 w-full px-5 py-3.5 rounded-sm text-[0.95rem] font-semibold text-foreground bg-white border-[1.5px] border-border shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-all hover:enabled:bg-[#f8f8f8] hover:enabled:shadow-[0_4px_24px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn btn-secondary text-ink disabled:opacity-60 disabled:cursor-not-allowed"
               onClick={handleGoogle}
               disabled={loadingGoogle}
             >
@@ -220,17 +221,17 @@ export default function AccountPromptScreen({ onDone }) {
             </button>
           </div>
 
-          {error && <p className="text-[0.85rem] text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5 mt-2">{error}</p>}
+          {error && <p className="text-sm text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5 mt-2">{error}</p>}
         </div>
       </div>
 
       <div className="onboarding-actions">
-        <button className="text-[0.88rem] text-muted-foreground underline py-2" onClick={salir}>
+        <button className="text-sm text-muted-foreground underline py-2" onClick={salir}>
           Continuar sin cuenta
         </button>
         {/* Decir dónde queda el progreso no basta: hay que decir cómo se
             pierde, que es lo que la gente no anticipa. */}
-        <p className="text-[0.78rem] text-muted-foreground text-center leading-[1.5]">
+        <p className="text-xs text-muted-foreground text-center leading-[1.5]">
           ⚠️ Sin cuenta, tu avance queda solo en este dispositivo: si cambias de
           teléfono, borras los datos del navegador o desinstalas la app, se pierde.
         </p>

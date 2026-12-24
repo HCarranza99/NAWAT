@@ -11,21 +11,22 @@
 :root {
   --radius: 1rem; /* 16px — equivalente a --radius original */
 
-  /* Náhuat raw tokens */
-  --nahuat-green: #2D6A4F;
-  --nahuat-green-light: #52B788;
-  --nahuat-green-pale: #D8F3DC;
+  /* Náhuat raw tokens — ahora son alias del sistema de marca de abajo,
+     para que haya UNA sola paleta (antes convivían dos verdes: #2D6A4F y #1f7a57). */
+  --nahuat-green: var(--brand-pine);
+  --nahuat-green-light: var(--correct);
+  --nahuat-green-pale: var(--correct-pale);
   --nahuat-terra: #E76F51;
-  --nahuat-gold: #F4A261;
-  --nahuat-bg: #FFF8F0;
+  --nahuat-gold: var(--brand-gold);
+  --nahuat-bg: var(--surface-cream);
   --nahuat-card: #FFFFFF;
-  --nahuat-text: #1B1B1E;
-  --nahuat-text-muted: #6B7280;
-  --nahuat-border: #E5E7EB;
-  --nahuat-correct: #52B788;
-  --nahuat-correct-bg: #D8F3DC;
-  --nahuat-wrong: #E63946;
-  --nahuat-wrong-bg: #FFE0E3;
+  --nahuat-text: var(--ink);
+  --nahuat-text-muted: var(--ink-muted);
+  --nahuat-border: var(--hairline);
+  --nahuat-correct: var(--correct);
+  --nahuat-correct-bg: var(--correct-pale);
+  --nahuat-wrong: var(--wrong);
+  --nahuat-wrong-bg: var(--wrong-pale);
 
   /* ── Sistema de profundidad y marca (rediseño 2026) ──
      Semantiza los hexadecimales repetidos en pantallas para
@@ -43,6 +44,30 @@
   --ink-soft: #46524a;       /* texto secundario */
   --ink-muted: #6d756e;      /* texto terciario */
   --hairline: #e3ded2;       /* borde sutil sobre crema */
+  --edge: #d8ddd5;           /* borde de controles (botones de ícono, chips) */
+  --track: #e0e5dd;          /* fondo de barras de progreso */
+  --ink-faint: #8b938c;      /* texto de apoyo muy suave */
+  --muted-wash: #eef0ea;     /* relleno neutro */
+
+  /* Acentos */
+  --brand-pine-light: #2fae7e;
+  --brand-gold-light: #f7b076;
+  --pine-wash: #eef8f2;      /* relleno verde muy claro */
+  --gold-wash: #fff8ec;
+  --gold-wash-strong: #fff1de;
+  --gold-line: #f4d7ad;
+  --gold-ink: #8a4b12;       /* texto sobre fondo dorado claro */
+  --ember: #c77918;          /* racha / XP */
+  --heart: #d94848;          /* vidas */
+
+  /* Respuesta: acierto y error */
+  --correct: #52b788;
+  --correct-pale: #d8f3dc;
+  --correct-wash: #f0fbf4;
+  --wrong: #e63946;
+  --wrong-ink: #b91c1c;
+  --wrong-pale: #ffe0e3;
+  --wrong-wash: #fff0f1;
 
   /* Elevación: tres niveles + glow de marca */
   --elev-1: 0 1px 2px rgba(16,47,41,0.04), 0 4px 12px rgba(16,47,41,0.05);
@@ -169,6 +194,26 @@
   --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
   --color-hairline: var(--hairline);
+  --color-edge: var(--edge);
+  --color-track: var(--track);
+  --color-ink-faint: var(--ink-faint);
+  --color-muted-wash: var(--muted-wash);
+  --color-brand-pine-light: var(--brand-pine-light);
+  --color-brand-gold-light: var(--brand-gold-light);
+  --color-pine-wash: var(--pine-wash);
+  --color-gold-wash: var(--gold-wash);
+  --color-gold-wash-strong: var(--gold-wash-strong);
+  --color-gold-line: var(--gold-line);
+  --color-gold-ink: var(--gold-ink);
+  --color-ember: var(--ember);
+  --color-heart: var(--heart);
+  --color-correct: var(--correct);
+  --color-correct-pale: var(--correct-pale);
+  --color-correct-wash: var(--correct-wash);
+  --color-wrong: var(--wrong);
+  --color-wrong-ink: var(--wrong-ink);
+  --color-wrong-pale: var(--wrong-pale);
+  --color-wrong-wash: var(--wrong-wash);
 
   /* Sombras semánticas (shadow-e1/e2/e3, shadow-glow-pine, shadow-glow-gold) */
   --shadow-e1: var(--elev-1);
@@ -184,6 +229,16 @@
   --radius-2xl: calc(var(--radius) + 12px); /* 28px */
 
   --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Escala tipográfica: los ~40 tamaños sueltos quedan en estos pasos.
+     text-2xs (10px) y text-label (11px) son para etiquetas en mayúsculas;
+     el resto usa la escala de Tailwind (xs, sm, base, lg, xl, 2xl, 3xl). */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.2;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.25;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -202,25 +257,29 @@
     @apply flex min-h-[100svh] flex-col;
   }
 
+  /* Botones de las pantallas de acceso, registro y cuestionarios. Mismo
+     aspecto que .btn-3d (canto que se hunde) para que toda la app use un solo
+     botón; se conservan los nombres para no tocar cada pantalla. */
   .btn {
-    @apply rounded-sm px-6 py-4 text-base font-bold text-center;
-    letter-spacing: 0.2px;
-    transition: all 0.2s ease;
+    @apply relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-extrabold text-center;
+    letter-spacing: 0.1px;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
   .btn-primary {
-    background-color: #2D6A4F;
+    background: linear-gradient(180deg, var(--brand-pine-light) 0%, var(--brand-pine) 100%);
     color: #FFFFFF;
-    /* Sombra inferior fija (#1a4a35 = verde más oscuro que --primary) */
-    box-shadow: 0 3px 0 #1a4a35;
+    box-shadow: 0 5px 0 var(--brand-pine-deep), var(--glow-pine);
   }
-  .btn-primary:active { box-shadow: none; }
+  .btn-primary:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-pine-deep); }
 
   .btn-secondary {
-    @apply bg-card text-primary border-2 border-primary;
+    @apply bg-white text-brand-pine border-2 border-hairline;
+    box-shadow: 0 4px 0 var(--hairline);
   }
+  .btn-secondary:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hairline); }
 
   /* ── Botones táctiles 3D (rediseño 2026) ──────────────────────
      Borde inferior sólido que se “hunde” al presionar, como en las
@@ -230,11 +289,24 @@
     letter-spacing: 0.1px;
     transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
     will-change: transform;
+    -webkit-tap-highlight-color: transparent;
   }
+  /* Brillo superior: le da volumen de "ficha" al botón. */
+  .btn-3d::after {
+    content: '';
+    position: absolute;
+    inset: 3px 10px auto;
+    height: 38%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+  .btn-3d:not(:disabled):hover { filter: brightness(1.04); }
   .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-3d:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 3px; }
 
   .btn-3d-primary {
-    background: linear-gradient(180deg, #24895f 0%, var(--brand-pine) 100%);
+    background: linear-gradient(180deg, var(--brand-pine-light) 0%, var(--brand-pine) 100%);
     color: #fff;
     box-shadow: 0 5px 0 var(--brand-pine-deep), var(--glow-pine);
   }
@@ -244,7 +316,7 @@
   }
 
   .btn-3d-gold {
-    background: linear-gradient(180deg, #f7b076 0%, var(--brand-gold) 100%);
+    background: linear-gradient(180deg, var(--brand-gold-light) 0%, var(--brand-gold) 100%);
     color: var(--brand-forest);
     box-shadow: 0 5px 0 var(--brand-gold-deep), var(--glow-gold);
   }
@@ -253,15 +325,66 @@
     box-shadow: 0 1px 0 var(--brand-gold-deep), 0 4px 12px rgba(244,162,97,0.2);
   }
 
+  .btn-3d-danger {
+    background: linear-gradient(180deg, #e8545f 0%, var(--wrong) 100%);
+    color: #fff;
+    box-shadow: 0 5px 0 var(--wrong-ink), 0 12px 26px rgba(185,28,28,0.22);
+  }
+  .btn-3d-danger:not(:disabled):active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--wrong-ink), 0 4px 12px rgba(185,28,28,0.16);
+  }
+
   .btn-3d-soft {
     @apply bg-white text-ink;
     box-shadow: 0 4px 0 #e0dccf, var(--elev-1);
     border: 1px solid var(--hairline);
   }
+  .btn-3d-soft::after { display: none; }
   .btn-3d-soft:not(:disabled):active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #e0dccf;
   }
+
+  /* Opción de respuesta: ficha blanca con canto, que se hunde al tocarla
+     y cambia de color al revelar acierto o error. */
+  .option-3d {
+    @apply relative w-full rounded-2xl border-2 bg-white text-left font-black text-ink;
+    border-color: var(--hairline);
+    box-shadow: 0 4px 0 var(--hairline);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Hover solo con mouse y solo en el estado neutro: en el teléfono el hover
+     se queda pegado después del toque y tapaba el color de seleccionada. */
+  @media (hover: hover) {
+    .option-3d:not(:disabled):not(.is-selected):not(.is-correct):not(.is-wrong):hover {
+      border-color: color-mix(in srgb, var(--brand-pine) 35%, var(--hairline));
+      background: var(--surface-raise);
+    }
+  }
+  .option-3d:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hairline); }
+  .option-3d:disabled { cursor: not-allowed; }
+  .option-3d.is-correct {
+    border-color: var(--correct);
+    background: var(--correct-wash);
+    color: var(--brand-pine);
+    box-shadow: 0 4px 0 var(--correct);
+  }
+  .option-3d.is-wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-wash);
+    color: var(--wrong-ink);
+    box-shadow: 0 4px 0 var(--wrong);
+  }
+  .option-3d.is-selected {
+    border-color: var(--brand-pine);
+    background: var(--pine-wash);
+    color: var(--brand-pine);
+    box-shadow: 0 2px 0 var(--brand-pine);
+    transform: translateY(2px);
+  }
+  .option-3d.is-dimmed { opacity: 0.5; color: var(--ink-faint); }
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -663,13 +786,14 @@ button {
   }
 
   /* Superficie elevada estándar sobre crema */
+  /* Tarjetas con canto inferior, como fichas de juego (auditoría visual). */
   .surface-card {
-    @apply rounded-2xl border border-hairline bg-white;
-    box-shadow: var(--elev-1);
+    @apply rounded-2xl border-2 border-hairline bg-white;
+    box-shadow: 0 4px 0 var(--hairline);
   }
   .surface-card-lg {
-    @apply rounded-[1.6rem] border border-hairline bg-white;
-    box-shadow: var(--elev-2);
+    @apply rounded-3xl border-2 border-hairline bg-white;
+    box-shadow: 0 5px 0 var(--hairline), var(--elev-1);
   }
 
   /* Chip glassy sobre la cabecera verde */
@@ -692,5 +816,156 @@ button {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Sensación de juego (auditoría visual, dic 2026).
+   pop-in: chips de XP y racha · mascot-hop: Torogoz salta al acertar
+   heart-break: el corazón perdido se rompe · xp-fly: "+10 XP" que sube
+   combo-pop: la racha late al crecer · progress-shine: brillo en la barra
+   ───────────────────────────────────────────────────────────── */
+@keyframes pop-in {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes mascot-hop {
+  0%, 100% { transform: translateY(0); }
+  35%      { transform: translateY(-14px) rotate(-4deg); }
+  60%      { transform: translateY(0) rotate(0); }
+  78%      { transform: translateY(-5px); }
+}
+@keyframes heart-break {
+  0%   { transform: scale(1); opacity: 1; }
+  25%  { transform: scale(1.45); }
+  55%  { transform: scale(0.8) rotate(-18deg) translateY(2px); opacity: 0.9; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes xp-fly {
+  0%   { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20%  { transform: translate(-50%, -18px) scale(1.15); opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translate(-50%, -110px) scale(0.9); opacity: 0; }
+}
+@keyframes combo-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes progress-shine {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(320%); }
+}
+
+@theme inline {
+  --animate-pop-in: pop-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-mascot-hop: mascot-hop 0.7s ease both;
+  --animate-heart-break: heart-break 0.6s ease both;
+  --animate-xp-fly: xp-fly 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-combo-pop: combo-pop 0.35s ease both;
+}
+
+@layer components {
+  .progress-fill { transition: width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.3s ease; }
+  .progress-shine { animation: progress-shine 2.4s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in, .animate-mascot-hop, .animate-heart-break, .animate-xp-fly, .animate-combo-pop,
+  .progress-shine {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mapa de módulos (components/mapa/MapaModulo.jsx)
+   Paradas redondas con canto, como fichas: verde = hecha, dorada = la que
+   toca (con halo), gris = cerrada. El camino se dibuja al entrar y las
+   paradas aparecen una tras otra.
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+  .mapa-parada {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #fff;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    animation: parada-entra 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) both;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mapa-parada:not(:disabled):active { transform: translateY(4px); }
+  .mapa-parada:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 3px; }
+  .mapa-parada-hecha { background: var(--brand-pine); color: #fff; box-shadow: 0 6px 0 var(--brand-pine-deep), 0 10px 20px rgba(16,47,41,0.25); }
+  .mapa-parada-hecha:active { box-shadow: 0 2px 0 var(--brand-pine-deep); }
+  .mapa-parada-abierta { background: var(--brand-pine-light); color: #fff; box-shadow: 0 6px 0 var(--brand-pine-deep); }
+  .mapa-parada-actual { background: linear-gradient(180deg, var(--brand-gold-light), var(--brand-gold)); color: var(--brand-forest); box-shadow: 0 6px 0 var(--brand-gold-deep), 0 12px 26px rgba(244,162,97,0.45); }
+  .mapa-parada-actual:active { box-shadow: 0 2px 0 var(--brand-gold-deep); }
+  .mapa-parada-actual::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 999px;
+    border: 6px solid rgba(244, 162, 97, 0.45);
+    animation: parada-halo 1.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .mapa-parada-cerrada { background: #e6e3da; color: var(--ink-faint); box-shadow: 0 6px 0 #c9c5b9; cursor: not-allowed; }
+  .mapa-parada-jefe.mapa-parada-actual { background: linear-gradient(180deg, #e8743a, var(--ember)); color: #fff; box-shadow: 0 6px 0 #8a3b0a; }
+  .mapa-cofre { background: #fff8ec; box-shadow: 0 6px 0 var(--gold-line), 0 10px 20px rgba(16,47,41,0.18); border-color: #fff; }
+  .mapa-cofre-abierto { background: #fff1c9; animation: parada-entra 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) both, cofre-brilla 2.4s ease-in-out 1s infinite; }
+  .mapa-torogoz {
+    width: 78px;
+    max-width: none; /* el contenedor mide 0: sin esto el img queda en 0 px */
+    animation: torogoz-posado 2.6s ease-in-out infinite;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 8px 10px rgba(16, 47, 41, 0.25));
+  }
+  .mapa-burbuja {
+    white-space: nowrap;
+    border-radius: 16px;
+    background: #fff;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 0 4px 0 var(--hairline), 0 10px 24px rgba(16, 47, 41, 0.18);
+    animation: pop-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+  }
+  .mapa-burbuja::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+  .mapa-burbuja:active { translate: -50% 2px; }
+  .mapa-tramo {
+    stroke-dasharray: 1;
+    animation: tramo-dibuja 0.5s ease-out both;
+  }
+}
+
+@keyframes parada-entra { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes parada-halo { 50% { transform: scale(1.15); opacity: 0.45; } }
+@keyframes torogoz-posado {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-4px) rotate(-3deg); }
+  70% { transform: translateY(-1px) rotate(2deg); }
+}
+@keyframes tramo-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cofre-brilla { 50% { box-shadow: 0 6px 0 var(--gold-line), 0 0 26px rgba(244, 194, 91, 0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-parada, .mapa-parada-actual::before, .mapa-torogoz, .mapa-burbuja, .mapa-tramo, .mapa-cofre-abierto {
+    animation: none !important;
   }
 }

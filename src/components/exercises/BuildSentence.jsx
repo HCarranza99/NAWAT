@@ -6,7 +6,7 @@ function shuffle(arr) {
 }
 
 const tokenBase =
-  'rounded-md border px-3.5 py-2.5 text-sm font-black transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60'
+  'option-3d w-auto rounded-xl px-3.5 py-2.5 text-sm disabled:opacity-60'
 
 function BankToken({ token, hint, onAdd }) {
   const [showHint, setShowHint] = useState(false)
@@ -14,19 +14,19 @@ function BankToken({ token, hint, onAdd }) {
   return (
     <div className="relative flex items-center gap-1">
       {showHint && hint && (
-        <span className="absolute bottom-[calc(100%+8px)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#102f29] px-3 py-2 text-xs font-bold text-white shadow-lg pointer-events-none animate-hint-pop after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-[6px] after:border-transparent after:border-t-[#102f29] after:content-['']">
+        <span className="absolute bottom-[calc(100%+8px)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-brand-forest px-3 py-2 text-xs font-bold text-white shadow-lg pointer-events-none animate-hint-pop after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-[6px] after:border-transparent after:border-t-brand-forest after:content-['']">
           {hint}
         </span>
       )}
       <button
-        className={`${tokenBase} border-[#e3ded2] bg-white text-[#17211d] shadow-sm hover:border-[#1f7a57]/35 hover:bg-[#fbfaf7]`}
+        className={tokenBase}
         onClick={() => onAdd(token)}
       >
         {token.w}
       </button>
       {hint && (
         <button
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#d8ddd5] bg-[#fbfaf7] text-[#1f7a57] transition active:scale-95"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-edge bg-surface-raise text-brand-pine transition active:scale-95"
           onClick={() => setShowHint((value) => !value)}
           aria-label={`Pista: ${hint}`}
         >
@@ -71,16 +71,16 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
   }
 
   const areaTone = !verified
-    ? 'border-[#e3ded2] bg-white'
+    ? 'border-hairline bg-white'
     : isCorrect
-      ? 'animate-bounce-in border-[#52b788] bg-[#f0fbf4]'
-      : 'animate-shake border-[#e63946] bg-[#fff0f1]'
+      ? 'animate-bounce-in border-correct bg-correct-wash'
+      : 'animate-shake border-wrong bg-wrong-wash'
 
   return (
     <div className="flex flex-1 flex-col gap-5">
       <div>
         <p className="exercise-instruction">{item.instruction}</p>
-        <p className="mt-3 rounded-lg border border-[#e3ded2] bg-white px-4 py-3 text-center text-lg font-black italic text-[#46524a] shadow-sm">
+        <p className="mt-3 rounded-lg border border-hairline bg-white px-4 py-3 text-center text-lg font-black italic text-ink-soft shadow-sm">
           "{item.spanish_translation}"
         </p>
       </div>
@@ -89,7 +89,7 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
         className={`min-h-[106px] rounded-lg border border-dashed p-3 transition-colors ${areaTone}`}
       >
         {sentence.length === 0 ? (
-          <span className="flex h-full min-h-[78px] items-center justify-center text-center text-sm font-semibold text-[#8b938c]">
+          <span className="flex h-full min-h-[78px] items-center justify-center text-center text-sm font-semibold text-ink-faint">
             Toca las palabras para ordenarlas
           </span>
         ) : (
@@ -97,7 +97,7 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
             {sentence.map((token) => (
               <button
                 key={token.key}
-                className={`${tokenBase} border-[#1f7a57] bg-[#eef8f2] text-[#1f7a57] shadow-sm`}
+                className={`${tokenBase} is-selected`}
                 onClick={() => removeWord(token)}
               >
                 {token.w}
@@ -107,8 +107,8 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
         )}
       </div>
 
-      <div className="rounded-lg border border-[#e3ded2] bg-[#fbfaf7] p-3">
-        <p className="mb-3 text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">Banco de palabras</p>
+      <div className="rounded-lg border border-hairline bg-surface-raise p-3">
+        <p className="mb-3 text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">Banco de palabras</p>
         <div className="flex min-h-[52px] flex-wrap gap-2">
           {bank.map((token) => (
             <BankToken
@@ -122,7 +122,7 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
       </div>
 
       <button
-        className="mt-auto rounded-lg bg-[#1f7a57] px-5 py-4 text-base font-black text-white shadow-[0_10px_22px_rgba(31,122,87,0.18)] transition active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#b8c3bc] disabled:shadow-none"
+        className="btn-3d btn-3d-primary mt-auto"
         onClick={verify}
         disabled={sentence.length === 0 || verified}
       >

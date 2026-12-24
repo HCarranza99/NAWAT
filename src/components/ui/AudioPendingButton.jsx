@@ -13,7 +13,7 @@ export default function AudioPendingButton({ light = false, className = 'h-11 w-
       aria-label="Audio próximamente"
       title="Audio próximamente — este sonido del náhuat aún no tiene grabación"
       className={`inline-flex shrink-0 cursor-not-allowed items-center justify-center rounded-md border opacity-50 ${
-        light ? 'border-white/20 bg-white/10 text-white' : 'border-[#d8ddd5] bg-[#f4f3ee] text-[#8b938c]'
+        light ? 'border-white/20 bg-white/10 text-white' : 'border-edge bg-[#f4f3ee] text-ink-faint'
       } ${className}`}
     >
       <VolumeX className={iconClassName} />

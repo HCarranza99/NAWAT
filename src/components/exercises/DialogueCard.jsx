@@ -27,18 +27,18 @@ export default function DialogueCard({ item, onContinue }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-lg border border-[#e3ded2] bg-white p-4">
-        <p className="flex items-start gap-2 text-sm leading-relaxed text-[#46524a]">
-          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" />
+      <div className="rounded-lg border border-hairline bg-white p-4">
+        <p className="flex items-start gap-2 text-sm leading-relaxed text-ink-soft">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" />
           <span>{situation}</span>
         </p>
-        <p className="mt-3 flex items-start gap-2 border-t border-[#f0ece2] pt-3 text-sm font-bold leading-relaxed text-[#1f4d3a]">
-          <Target className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" />
+        <p className="mt-3 flex items-start gap-2 border-t border-[#f0ece2] pt-3 text-sm font-bold leading-relaxed text-brand-forest-2">
+          <Target className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" />
           <span>{objective}</span>
         </p>
       </div>
 
-      <p className="text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">
+      <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">
         Escuchá la conversación
       </p>
 
@@ -55,8 +55,8 @@ export default function DialogueCard({ item, onContinue }) {
               className={[
                 'max-w-[86%] rounded-2xl px-4 py-3 shadow-sm',
                 turno.speaker === 'a'
-                  ? 'rounded-bl-sm border border-[#d8ddd5] bg-white'
-                  : 'rounded-br-sm border border-[#1f7a57]/25 bg-[#eef8f2]',
+                  ? 'rounded-bl-sm border border-edge bg-white'
+                  : 'rounded-br-sm border border-brand-pine/25 bg-pine-wash',
               ].join(' ')}
             >
               {turno.lineas.map((linea, j) => (
@@ -69,7 +69,7 @@ export default function DialogueCard({ item, onContinue }) {
 
       <button
         onClick={onContinue}
-        className="mt-2 w-full rounded-lg bg-[#1f7a57] py-3.5 text-sm font-black uppercase tracking-[0.08em] text-white shadow-sm transition active:scale-[0.98]"
+        className="mt-2 btn-3d btn-3d-primary"
       >
         Ya la escuché
       </button>
@@ -83,7 +83,7 @@ function Linea({ linea, primera }) {
   return (
     <div className={primera ? '' : 'mt-2.5 border-t border-black/5 pt-2.5'}>
       <div className="flex items-start gap-2">
-        <p className="flex-1 text-base font-black leading-snug text-[#1f4d3a]">{linea.nawat}</p>
+        <p className="flex-1 text-base font-black leading-snug text-brand-forest-2">{linea.nawat}</p>
         {/* Una línea muda sin explicación se lee como un fallo. Cuando el
             sintetizador no puede con el sonido (tz, tl, sh) se muestra el botón
             deshabilitado, igual que en el resto de la app. */}
@@ -91,7 +91,7 @@ function Linea({ linea, primera }) {
           <button
             onClick={() => speak(false)}
             aria-label={`Escuchar "${linea.nawat}"`}
-            className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#d8ddd5] bg-white text-[#1f7a57] transition active:scale-95"
+            className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-edge bg-white text-brand-pine transition active:scale-95"
           >
             <Volume2 className={`h-3.5 w-3.5 ${isSpeaking ? 'animate-pulse' : ''}`} />
           </button>
@@ -99,7 +99,7 @@ function Linea({ linea, primera }) {
           <AudioPendingButton className="mt-0.5 h-7 w-7" iconClassName="h-3.5 w-3.5" />
         )}
       </div>
-      <p className="mt-0.5 text-sm leading-snug text-[#6d756e]">{linea.es}</p>
+      <p className="mt-0.5 text-sm leading-snug text-ink-muted">{linea.es}</p>
     </div>
   )
 }

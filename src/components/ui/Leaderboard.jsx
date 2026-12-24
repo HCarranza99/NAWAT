@@ -69,24 +69,24 @@ export default function Leaderboard() {
   return (
     <section>
       <div className="mb-3 flex items-center gap-2">
-        <Trophy className="h-5 w-5 text-[#d89a1d]" />
-        <h2 className="text-sm font-black uppercase tracking-[0.12em] text-[#17211d]">
+        <Trophy className="h-5 w-5 text-ember" />
+        <h2 className="text-sm font-black uppercase tracking-[0.12em] text-ink">
           Tabla de clasificación
         </h2>
       </div>
 
       <div className="surface-card overflow-hidden p-0">
         {top === null && (
-          <p className="px-4 py-6 text-center text-[0.82rem] font-semibold text-[#6d756e]">
+          <p className="px-4 py-6 text-center text-sm font-semibold text-ink-muted">
             Cargando…
           </p>
         )}
 
         {top?.length === 0 && (
           <div className="flex flex-col items-center gap-2 px-4 py-7 text-center">
-            <Users className="h-6 w-6 text-[#a8b0a8]" />
-            <p className="text-[0.85rem] font-bold text-[#3d4a44]">Todavía no hay tabla</p>
-            <p className="text-[0.78rem] font-medium leading-snug text-[#6d756e]">
+            <Users className="h-6 w-6 text-ink-faint" />
+            <p className="text-sm font-bold text-ink-soft">Todavía no hay tabla</p>
+            <p className="text-xs font-medium leading-snug text-ink-muted">
               En cuanto haya gente completando lecciones, aparecen acá los diez primeros.
             </p>
           </div>
@@ -102,24 +102,24 @@ export default function Leaderboard() {
 
         {/* Mi puesto, si no estoy entre los diez */}
         {mi && !estoyEnElTop && (
-          <div className="flex items-center gap-3 border-t border-hairline bg-[#f0fbf4] px-4 py-3">
-            <span className="w-7 shrink-0 text-center text-[0.9rem] font-black tabular-nums text-[#1f7a57]">
+          <div className="flex items-center gap-3 border-t border-hairline bg-correct-wash px-4 py-3">
+            <span className="w-7 shrink-0 text-center text-sm font-black tabular-nums text-brand-pine">
               {mi.posicion}
             </span>
-            <span className="min-w-0 flex-1 text-[0.88rem] font-black text-[#17211d]">
+            <span className="min-w-0 flex-1 text-sm font-black text-ink">
               Vos
-              <span className="ml-1.5 font-semibold text-[#6d756e]">
+              <span className="ml-1.5 font-semibold text-ink-muted">
                 de {mi.total}
               </span>
             </span>
-            <span className="shrink-0 text-[0.88rem] font-black tabular-nums text-[#1f7a57]">
+            <span className="shrink-0 text-sm font-black tabular-nums text-brand-pine">
               {mi.xp}
             </span>
           </div>
         )}
       </div>
 
-      <p className="mt-2 px-1 text-[0.72rem] font-medium leading-snug text-[#6d756e]">
+      <p className="mt-2 px-1 text-label font-medium leading-snug text-ink-muted">
         XP de lecciones completadas. Podés salir de la tabla desde Perfil.
       </p>
     </section>
@@ -139,15 +139,15 @@ function Fila({ posicion, nombre, xp }) {
             ? <Crown className="h-5 w-5" style={{ color: colorPodio }} />
             : <Medal className="h-5 w-5" style={{ color: colorPodio }} />
         ) : (
-          <span className="text-[0.86rem] font-black tabular-nums text-[#6d756e]">{posicion}</span>
+          <span className="text-sm font-black tabular-nums text-ink-muted">{posicion}</span>
         )}
       </span>
 
-      <span className="min-w-0 flex-1 truncate text-[0.9rem] font-black text-[#17211d]">
+      <span className="min-w-0 flex-1 truncate text-sm font-black text-ink">
         {nombre}
       </span>
 
-      <span className="shrink-0 text-[0.88rem] font-black tabular-nums text-[#1f7a57]">
+      <span className="shrink-0 text-sm font-black tabular-nums text-brand-pine">
         {xp}
       </span>
     </li>

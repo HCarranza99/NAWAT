@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 
 function shuffle(arr) {
@@ -6,7 +6,7 @@ function shuffle(arr) {
 }
 
 const matchBase =
-  'min-h-[56px] w-full rounded-md border px-3 py-3 text-center text-sm font-black leading-snug transition active:scale-[0.99] disabled:cursor-not-allowed'
+  'option-3d min-h-[56px] rounded-xl px-3 py-3 text-center text-sm leading-snug'
 
 export default function Matching({ item, onComplete }) {
   const [nahuatWords] = useState(() => shuffle(item.pairs.map((pair) => pair.nahuat)))
@@ -53,8 +53,13 @@ export default function Matching({ item, onComplete }) {
     }
   }
 
+  // Avisa UNA sola vez al terminar. Antes, si el padre se volvía a pintar
+  // (por ejemplo al mostrar el panel de acierto), el efecto se repetía con el
+  // nuevo onComplete y la lección festejaba en bucle.
+  const avisado = useRef(false)
   useEffect(() => {
-    if (matched.length === item.pairs.length) {
+    if (matched.length === item.pairs.length && !avisado.current) {
+      avisado.current = true
       setTimeout(onComplete, 500)
     }
   }, [matched, item.pairs.length, onComplete])
@@ -64,28 +69,22 @@ export default function Matching({ item, onComplete }) {
     matched.some((m) => item.pairs.find((pair) => pair.nahuat === m)?.spanish === word)
 
   const tone = (selected, done, wrong) => {
-    if (done) {
-      return 'border-[#52b788] bg-[#f0fbf4] text-[#1f7a57] opacity-75 shadow-sm'
-    }
-    if (wrong) {
-      return 'animate-shake border-[#e63946] bg-[#fff0f1] text-[#b91c1c] shadow-sm'
-    }
-    if (selected) {
-      return 'border-[#1f7a57] bg-[#eef8f2] text-[#1f7a57] shadow-sm'
-    }
-    return 'border-[#e3ded2] bg-white text-[#17211d] shadow-sm hover:border-[#1f7a57]/35 hover:bg-[#fbfaf7]'
+    if (done) return 'is-correct opacity-75'
+    if (wrong) return 'is-wrong animate-shake'
+    if (selected) return 'is-selected'
+    return ''
   }
 
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div>
         <p className="exercise-instruction">{item.instruction}</p>
-        <p className="mt-1 text-sm font-medium text-[#6d756e]">Selecciona una palabra de cada columna para formar pares.</p>
+        <p className="mt-1 text-sm font-medium text-ink-muted">Selecciona una palabra de cada columna para formar pares.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2.5">
-          <p className="text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">{item.left_label || 'Náhuat'}</p>
+          <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">{item.left_label || 'Náhuat'}</p>
           {nahuatWords.map((word) => (
             <button
               key={word}
@@ -102,7 +101,7 @@ export default function Matching({ item, onComplete }) {
           ))}
         </div>
         <div className="space-y-2.5">
-          <p className="text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#6d756e]">{item.right_label || 'Español'}</p>
+          <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">{item.right_label || 'Español'}</p>
           {spanishWords.map((word) => (
             <button
               key={word}
@@ -120,14 +119,14 @@ export default function Matching({ item, onComplete }) {
         </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-between rounded-lg border border-[#e3ded2] bg-white px-4 py-3 shadow-sm">
+      <div className="mt-auto flex items-center justify-between rounded-lg border border-hairline bg-white px-4 py-3 shadow-sm">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-[#1f7a57]" />
-          <p className="text-sm font-black text-[#17211d]">{matched.length}/{item.pairs.length} pares encontrados</p>
+          <CheckCircle2 className="h-5 w-5 text-brand-pine" />
+          <p className="text-sm font-black text-ink">{matched.length}/{item.pairs.length} pares encontrados</p>
         </div>
-        <div className="h-2 w-20 overflow-hidden rounded-full bg-[#e8ece6]">
+        <div className="h-2 w-20 overflow-hidden rounded-full bg-muted-wash">
           <div
-            className="h-full rounded-full bg-[#1f7a57] transition-[width] duration-300"
+            className="h-full rounded-full bg-brand-pine transition-[width] duration-300"
             style={{ width: `${(matched.length / item.pairs.length) * 100}%` }}
           />
         </div>

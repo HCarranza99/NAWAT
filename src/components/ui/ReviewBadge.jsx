@@ -22,11 +22,11 @@ export default function ReviewBadge({ variant = 'chip', className = '' }) {
         className={`rounded-md border border-[#cfd8e3] bg-[#f4f7fa] p-3 ${className}`}
         role="note"
       >
-        <p className="flex items-center gap-1.5 text-[0.62rem] font-black uppercase tracking-[0.14em] text-[#4a6076]">
+        <p className="flex items-center gap-1.5 text-2xs font-black uppercase tracking-[0.14em] text-[#4a6076]">
           <FlaskConical className="h-3.5 w-3.5" />
           {REVIEW_LABEL}
         </p>
-        <p className="mt-1.5 text-[0.8rem] font-semibold leading-snug text-[#5a6b7a]">
+        <p className="mt-1.5 text-xs font-semibold leading-snug text-[#5a6b7a]">
           {REVIEW_EXPLANATION}
         </p>
       </div>
@@ -37,7 +37,7 @@ export default function ReviewBadge({ variant = 'chip', className = '' }) {
     return (
       <span
         title={REVIEW_EXPLANATION}
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-2.5 py-1 text-[0.6rem] font-black uppercase tracking-[0.12em] text-white/70 ${className}`}
+        className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-2.5 py-1 text-2xs font-black uppercase tracking-[0.12em] text-white/70 ${className}`}
       >
         <FlaskConical className="h-3 w-3" />
         {REVIEW_LABEL}
@@ -48,7 +48,7 @@ export default function ReviewBadge({ variant = 'chip', className = '' }) {
   return (
     <span
       title={REVIEW_EXPLANATION}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-[#cfd8e3] bg-[#eef2f7] px-2 py-0.5 text-[0.52rem] font-black uppercase tracking-[0.1em] text-[#5a6b7a] ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-[#cfd8e3] bg-[#eef2f7] px-2 py-0.5 text-2xs font-black uppercase tracking-[0.1em] text-[#5a6b7a] ${className}`}
     >
       <FlaskConical className="h-2.5 w-2.5" />
       {REVIEW_LABEL}

@@ -81,19 +81,19 @@ export default function TutorChat({ lesson, open, onClose }) {
       <section className="relative flex h-[80vh] w-full flex-col overflow-hidden rounded-t-3xl border border-hairline bg-surface-cream shadow-[0_-8px_40px_rgba(16,47,41,0.28)] sm:h-[560px] sm:max-w-[440px] sm:rounded-3xl">
         {/* Encabezado */}
         <header className="flex items-center gap-3 border-b border-hairline bg-white px-4 py-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#dff3e7]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-correct-pale">
             <Torogoz emotion="greeting" size={40} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 text-sm font-black text-[#17211d]">
-              Tutor Nawat <Sparkles className="h-3.5 w-3.5 text-[#f4a261]" />
+            <p className="flex items-center gap-1.5 text-sm font-black text-ink">
+              Tutor Nawat <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
             </p>
-            <p className="truncate text-[0.7rem] font-semibold text-[#6d756e]">
+            <p className="truncate text-label font-semibold text-ink-muted">
               {lesson?.title || 'Pregúntame sobre esta lección'}
             </p>
           </div>
           <button
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#d8ddd5] bg-white text-[#46524a] transition active:scale-95"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-edge bg-white text-ink-soft transition active:scale-95"
             onClick={onClose}
             aria-label="Cerrar"
           >
@@ -104,7 +104,7 @@ export default function TutorChat({ lesson, open, onClose }) {
         {/* Mensajes */}
         <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {messages.length === 0 && (
-            <div className="mt-2 rounded-2xl border border-[#9ddfc6]/40 bg-[#eef8f2] p-4 text-sm font-semibold leading-snug text-[#102f29]">
+            <div className="mt-2 rounded-2xl border border-brand-mint/40 bg-pine-wash p-4 text-sm font-semibold leading-snug text-brand-forest">
               <p className="mb-1 font-black">¡Hola! Soy tu tutor. 🌿</p>
               <p className="text-[#2d4d44]">
                 Puedo ayudarte con las palabras de esta lección: su significado, pronunciación y ejemplos.
@@ -116,7 +116,7 @@ export default function TutorChat({ lesson, open, onClose }) {
           {messages.length === 0 && (
             <div
               role="note"
-              className="flex gap-2 rounded-2xl border border-[#f4a261]/40 bg-[#fff7ee] p-3 text-[0.78rem] font-semibold leading-snug text-[#5c3b17]"
+              className="flex gap-2 rounded-2xl border border-brand-gold/40 bg-[#fff7ee] p-3 text-xs font-semibold leading-snug text-[#5c3b17]"
             >
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#d9822b]" aria-hidden="true" />
               <p>
@@ -133,10 +133,10 @@ export default function TutorChat({ lesson, open, onClose }) {
               <div
                 className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm font-medium leading-snug shadow-sm ${
                   m.role === 'user'
-                    ? 'rounded-br-md bg-[#1f7a57] text-white'
+                    ? 'rounded-br-md bg-brand-pine text-white'
                     : m.isError
-                      ? 'rounded-bl-md border border-[#e63946]/30 bg-[#fff0f1] text-[#b91c1c]'
-                      : 'rounded-bl-md border border-hairline bg-white text-[#17211d]'
+                      ? 'rounded-bl-md border border-wrong/30 bg-wrong-wash text-wrong-ink'
+                      : 'rounded-bl-md border border-hairline bg-white text-ink'
                 }`}
               >
                 {m.content}
@@ -147,9 +147,9 @@ export default function TutorChat({ lesson, open, onClose }) {
           {loading && (
             <div className="flex justify-start">
               <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-hairline bg-white px-4 py-3 shadow-sm">
-                <span className="h-2 w-2 animate-bounce rounded-full bg-[#9aa39c] [animation-delay:-0.3s]" />
-                <span className="h-2 w-2 animate-bounce rounded-full bg-[#9aa39c] [animation-delay:-0.15s]" />
-                <span className="h-2 w-2 animate-bounce rounded-full bg-[#9aa39c]" />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-ink-faint [animation-delay:-0.3s]" />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-ink-faint [animation-delay:-0.15s]" />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-ink-faint" />
               </div>
             </div>
           )}
@@ -162,7 +162,7 @@ export default function TutorChat({ lesson, open, onClose }) {
               <button
                 key={s}
                 onClick={() => send(s)}
-                className="rounded-full border border-[#1f7a57]/25 bg-[#eef8f2] px-3 py-1.5 text-[0.72rem] font-bold text-[#1f7a57] transition active:scale-95"
+                className="rounded-full border border-brand-pine/25 bg-pine-wash px-3 py-1.5 text-label font-bold text-brand-pine transition active:scale-95"
               >
                 {s}
               </button>
@@ -186,12 +186,12 @@ export default function TutorChat({ lesson, open, onClose }) {
             maxLength={MAX_CARACTERES_MENSAJE}
             aria-label="Tu pregunta para el tutor"
             disabled={loading}
-            className="min-w-0 flex-1 rounded-full border border-[#d8ddd5] bg-[#f7f5ef] px-4 py-2.5 text-sm font-medium text-[#17211d] outline-none focus:border-[#1f7a57] disabled:opacity-60"
+            className="min-w-0 flex-1 rounded-full border border-edge bg-surface-cream px-4 py-2.5 text-sm font-medium text-ink outline-none focus:border-brand-pine disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1f7a57] text-white shadow-sm transition active:scale-95 disabled:opacity-40"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-pine text-white shadow-sm transition active:scale-95 disabled:opacity-40"
             aria-label="Enviar"
           >
             <Send className="h-5 w-5" />

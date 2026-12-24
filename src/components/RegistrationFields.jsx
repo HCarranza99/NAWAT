@@ -206,14 +206,14 @@ function Campo({ id, label, error, children }) {
   return (
     <div className="flex flex-col gap-1.5">
       <label
-        className="text-[0.82rem] font-bold uppercase tracking-[0.5px] text-muted-foreground"
+        className="text-sm font-bold uppercase tracking-[0.5px] text-muted-foreground"
         htmlFor={id}
       >
         {label}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-[0.8rem] font-semibold text-destructive">
+        <p id={`${id}-error`} role="alert" className="text-xs font-semibold text-destructive">
           {error}
         </p>
       )}
