@@ -13,6 +13,7 @@
  */
 import { useState } from 'react'
 import { signInWithEmail, signInWithGoogle } from '../services/auth'
+import { ES_ANDROID } from '../lib/plataforma'
 import Torogoz from '../components/ui/Torogoz'
 import useGameStore from '../store/useGameStore'
 
@@ -75,7 +76,9 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
       </div>
 
       <div className="flex-1 flex flex-col gap-4 px-5 pt-6 pb-8">
-        {/* Google Button */}
+        {/* Google no deja iniciar sesión desde dentro de una app: en Android,
+            solo correo hasta hacerlo con el acceso nativo. */}
+        {!ES_ANDROID && (<>
         <button
           className="btn btn-secondary text-ink disabled:opacity-60 disabled:cursor-not-allowed"
           onClick={handleGoogleLogin}
@@ -95,6 +98,7 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
         <div className="flex items-center gap-3 text-muted-foreground text-sm before:content-[''] before:flex-1 before:h-px before:bg-border after:content-[''] after:flex-1 after:h-px after:bg-border">
           <span>o con tu correo</span>
         </div>
+        </>)}
 
         <form className="flex flex-col gap-3.5" onSubmit={handleEmailLogin} noValidate>
           <div className="flex flex-col gap-1.5">

@@ -1,0 +1,14 @@
+{
+  "appId": "sv.dstudio.aprendenawat",
+  "appName": "Aprende Nawat",
+  "webDir": "dist-android",
+  "backgroundColor": "#f7f5ef",
+  "android": {
+    "minWebViewVersion": 111
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
+}

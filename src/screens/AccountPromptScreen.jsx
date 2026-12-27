@@ -22,6 +22,7 @@
  */
 import { useState } from 'react'
 import { signUpWithEmail, signInWithGoogle } from '../services/auth'
+import { ES_ANDROID } from '../lib/plataforma'
 import { saveProgressToCloud } from '../services/auth'
 import Torogoz from '../components/ui/Torogoz'
 import useGameStore from '../store/useGameStore'
@@ -196,6 +197,8 @@ export default function AccountPromptScreen({ onDone }) {
           </p>
 
           <div className="w-full flex flex-col gap-2.5 mt-1">
+            {/* En Android, solo correo: ver LoginScreen. */}
+            {!ES_ANDROID && (
             <button
               className="btn btn-secondary text-ink disabled:opacity-60 disabled:cursor-not-allowed"
               onClick={handleGoogle}
@@ -211,6 +214,7 @@ export default function AccountPromptScreen({ onDone }) {
               </span>
               {loadingGoogle ? 'Redirigiendo…' : 'Continuar con Google'}
             </button>
+            )}
 
             <button
               className="btn btn-primary"

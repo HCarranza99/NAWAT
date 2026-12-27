@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aprende Nawat</string>
+    <string name="title_activity_main">Aprende Nawat</string>
+    <string name="package_name">sv.dstudio.aprendenawat</string>
+    <string name="custom_url_scheme">sv.dstudio.aprendenawat</string>
+</resources>

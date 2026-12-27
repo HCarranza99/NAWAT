@@ -11,6 +11,7 @@
  * comparte), por eso puede vivir en el repo. La variable de entorno permite
  * apuntar a otro botón (p. ej. una cuenta sandbox) sin tocar código.
  */
+import { ES_ANDROID } from '../lib/plataforma'
 
 export const PAYPAL_BUTTON_ID =
   import.meta.env.VITE_PAYPAL_BUTTON_ID || 'JQMYCLY64XANE'
@@ -23,8 +24,11 @@ const PAYPAL_LOCALE = 'es_XC'
 
 const PAYPAL_DONATE_BASE = 'https://www.paypal.com/donate/'
 
-/** Si no hay botón configurado, la app esconde toda la UI de donación. */
-export const DONATION_ENABLED = Boolean(PAYPAL_BUTTON_ID)
+/**
+ * Si no hay botón configurado, la app esconde toda la UI de donación. En Android
+ * también: Google Play no permite con claridad llevar a PayPal desde la app.
+ */
+export const DONATION_ENABLED = Boolean(PAYPAL_BUTTON_ID) && !ES_ANDROID
 
 /**
  * Montos que ofrece la página de PayPal. Se muestran solo como referencia:

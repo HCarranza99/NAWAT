@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import useGameStore, { PHASES, DEMO_MODE } from './store/useGameStore'
 import ErrorBoundary from './components/ErrorBoundary'
 import ConsentScreen from './screens/ConsentScreen'
@@ -31,6 +31,7 @@ import { sincronizarConLaNube } from './services/sincronizacion'
 import { useAuth } from './hooks/useAuth'
 import { usePwaInstall } from './hooks/usePwaInstall'
 import { esIOS, puedeInvitarAInstalar } from './lib/instalacion'
+import { ES_ANDROID } from './lib/plataforma'
 import { INTERVENTION_MS } from './data/questionnaires'
 import { REGISTRO_ACTIVO } from './data/funciones'
 
@@ -274,6 +275,7 @@ export default function App() {
     // 'playing' o 'free' → app con router normal + chrome responsivo
     return (
       <BrowserRouter>
+        {ES_ANDROID && <PuenteBotonAtras />}
         <AppChrome>{appRoutes}</AppChrome>
         <BottomNav />
       </BrowserRouter>
@@ -315,6 +317,16 @@ function StudyThanksNotice({ onClose }) {
 // Pestañas que se leen desde el encabezado. El inicio no va aquí: el camino se
 // ubica solo en la lección que toca.
 const ABREN_ARRIBA = ['/logros', '/profile']
+
+/* ── Le presta el router al botón "atrás" de Android ─────────────── */
+function PuenteBotonAtras() {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  useEffect(() => {
+    import('./lib/botonAtras').then((m) => m.usarRouter({ ruta: pathname, navigate }))
+  }, [pathname, navigate])
+  return null
+}
 
 /* ── Marco responsivo: móvil (columna) vs escritorio (sidebar) ──── */
 function AppChrome({ children }) {

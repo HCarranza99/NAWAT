@@ -77,7 +77,19 @@ npm run build    # production build → dist/
 npm run preview  # preview the production build
 ```
 
-### 4. Export data for R
+### 4. Android app
+
+The Android app wraps this same code with [Capacitor](https://capacitorjs.com) (`android/`). Needs Android Studio and Node 24+.
+
+```bash
+npm run android:web          # Android build of the web code → android/
+cd android
+./gradlew assembleDebug      # test APK → app/build/outputs/apk/debug/
+```
+
+`ES_ANDROID` (`src/lib/plataforma.js`) marks what differs from the website: native voice, back button, no service worker, no PayPal, no Google sign-in.
+
+### 5. Export data for R
 
 In Supabase: **Table Editor → select table → Export as CSV**, then in R:
 

@@ -521,6 +521,7 @@ function ConfirmarSalida({ loading, onCancel, onConfirm }) {
             className="btn-3d btn-3d-soft text-sm"
             onClick={onCancel}
             disabled={loading}
+            data-atras
           >
             Cancelar
           </button>
@@ -547,6 +548,7 @@ function EditorDeDatos({ initial, loading, error, onSubmit, onClose }) {
             onClick={onClose}
             disabled={loading}
             aria-label="Cerrar"
+            data-atras
           >
             ← Volver
           </button>

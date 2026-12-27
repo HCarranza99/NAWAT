@@ -26,7 +26,27 @@ function versionDeLaApp() {
   }
 }
 
-export default defineConfig({
+/**
+ * Sin `viewport-fit=cover`, Android deja la app debajo de la barra de estado y
+ * encima de la de gestos. Las pantallas no reservan ese espacio por su cuenta.
+ */
+function paraAndroid() {
+  return {
+    name: 'html-android',
+    transformIndexHtml: (html) => html.replace(', viewport-fit=cover', ''),
+  }
+}
+
+/** El sitio web nunca usa lo de Android: que nadie lo descargue ahí. */
+function sinAndroid() {
+  return {
+    name: 'sin-android',
+    apply: 'build',
+    load: (id) => (/\/lib\/(vozAndroid|botonAtras)\.js$/.test(id) ? 'export {}' : null),
+  }
+}
+
+export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(versionDeLaApp()),
   },
@@ -38,7 +58,8 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    VitePWA({
+    // La app de Android trae los archivos adentro y no usa service worker.
+    ...(mode === 'android' ? [paraAndroid()] : [sinAndroid(), VitePWA({
       registerType: 'autoUpdate',
       // El registro lo hace src/lib/actualizacion.js, NO el script que inyecta
       // el plugin. Aquel solo preguntaba por una versión nueva al cargar el
@@ -108,7 +129,7 @@ export default defineConfig({
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api/],
       },
-    }),
+    })]),
   ],
   server: {
     // Respeta el puerto asignado por el entorno (p. ej. preview/autoPort);
@@ -116,6 +137,7 @@ export default defineConfig({
     port: Number(process.env.PORT) || 5173,
   },
   build: {
+    outDir: mode === 'android' ? 'dist-android' : 'dist',
     rollupOptions: {
       output: {
         // Separa las dependencias en chunks propios para que las actualizaciones
@@ -136,4 +158,4 @@ export default defineConfig({
     css: true,
     include: ['src/test/**/*.{test,spec}.{js,jsx,ts,tsx}'],
   },
-})
+}))

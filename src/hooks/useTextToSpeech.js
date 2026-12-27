@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
+import { ES_ANDROID } from '../lib/plataforma'
 
 const VOWELS = 'aeiouáéíóú'
 const KW_MARK = '§'
@@ -76,7 +77,7 @@ export function isTtsSafe(nahuatWord = '') {
  *
  * Returns { speak, isSpeaking, isSupported }
  */
-export function useTextToSpeech(text) {
+function useVozNavegador(text) {
   const [isSpeaking, setIsSpeaking] = useState(false)
   const isSupported = typeof window !== 'undefined' && 'speechSynthesis' in window
 
@@ -124,3 +125,39 @@ export function useTextToSpeech(text) {
 
   return { speak, isSpeaking, isSupported }
 }
+
+/** Lo mismo con la voz del teléfono: ver lib/vozAndroid.js. */
+function useVozAndroid(text) {
+  const [isSpeaking, setIsSpeaking] = useState(false)
+  // Optimista: casi todo teléfono habla español. Si no, el botón se apaga.
+  const [isSupported, setIsSupported] = useState(true)
+  const finRef = useRef(null)
+
+  useEffect(() => {
+    let vivo = true
+    import('../lib/vozAndroid')
+      .then((voz) => voz.buscarIdioma())
+      .then((idioma) => { if (vivo) setIsSupported(Boolean(idioma)) })
+      .catch(() => { if (vivo) setIsSupported(false) })
+    return () => {
+      vivo = false
+      const fin = finRef.current
+      if (fin) import('../lib/vozAndroid').then((voz) => voz.callar(fin))
+    }
+  }, [])
+
+  const speak = useCallback(async (isSlow = false) => {
+    if (!text) return
+    const onFin = () => setIsSpeaking(false)
+    finRef.current = onFin
+    setIsSpeaking(true)
+    const voz = await import('../lib/vozAndroid')
+    if (finRef.current !== onFin) return
+    voz.hablar({ text: toNahuatSpeechText(text), rate: isSlow ? 0.52 : 0.78, onFin })
+  }, [text])
+
+  return { speak, isSpeaking, isSupported }
+}
+
+// Se elige al construir, así que siempre se llama al mismo hook.
+export const useTextToSpeech = ES_ANDROID ? useVozAndroid : useVozNavegador
