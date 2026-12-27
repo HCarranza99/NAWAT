@@ -40,7 +40,7 @@ export default function Flashcard({ item, onKnew, onDidntKnow }) {
       </div>
 
       <div
-        className="h-[300px] shrink-0 cursor-pointer outline-none perspective-[1200px] focus-visible:ring-2 focus-visible:ring-brand-pine focus-visible:ring-offset-2"
+        className="max-h-[460px] min-h-[300px] flex-1 cursor-pointer outline-none perspective-[1200px] focus-visible:ring-2 focus-visible:ring-brand-pine focus-visible:ring-offset-2"
         onClick={() => { if (!flipped) setFlipped(true) }}
         role="button"
         tabIndex={0}
@@ -85,8 +85,9 @@ export default function Flashcard({ item, onKnew, onDidntKnow }) {
         </div>
       </div>
 
-      {flipped && (
-        <div className="grid grid-cols-2 gap-3">
+      {/* Mismo alto antes y después de voltear, para que la tarjeta no salte. */}
+      {flipped ? (
+        <div className="mt-auto grid grid-cols-2 gap-3">
           <button
             className="option-3d is-wrong flex items-center justify-center gap-2 px-4 py-4 text-sm"
             onClick={onDidntKnow}
@@ -102,6 +103,10 @@ export default function Flashcard({ item, onKnew, onDidntKnow }) {
             Lo sabía
           </button>
         </div>
+      ) : (
+        <button className="btn-3d btn-3d-primary mt-auto px-4 py-4 text-sm" onClick={() => setFlipped(true)}>
+          Ver el significado
+        </button>
       )}
     </div>
   )

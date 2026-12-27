@@ -14,7 +14,7 @@ import { rutaDeLaLeccion } from '../../lib/lessonPath'
 
 const PASO = 104 // separación vertical entre paradas, en px
 const ARRIBA = 128 // espacio sobre la primera parada (cabe la burbuja)
-const AIRE_BURBUJA = 64 // espacio extra para que la burbuja no tape la parada anterior
+const AIRE_BURBUJA = 80 // espacio extra para que la burbuja no tape la parada anterior
 const ZIGZAG = [50, 28, 50, 72] // posición horizontal de cada parada, en %
 // Cada módulo muestra otra franja del paisaje y alterna su orientación, para
 // que el camino no se vea igual de un módulo a otro.
@@ -92,7 +92,7 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
       >
         <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
         <div className="flex items-center gap-3">
-          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-white/20 bg-white/10">
+          <div className="h-14 w-14 shrink-0 overflow-hidden max-[359px]:hidden rounded-xl border-2 border-white/20 bg-white/10">
             <img src={section.image} alt="" className={`h-full w-full object-cover ${unlocked ? '' : 'opacity-60'}`} />
           </div>
           <div className="min-w-0 flex-1">
@@ -182,7 +182,7 @@ export default function MapaModulo({ section, index, unlocked, stats, progress, 
                       data-tutorial="leccion"
                       className="mapa-burbuja absolute bottom-[50px] left-1/2 -translate-x-1/2"
                     >
-                      <span className="block max-w-[170px] truncate text-xs font-bold text-ink-soft">{p.lesson.title}</span>
+                      <span className="line-clamp-2 w-max max-w-[190px] whitespace-normal text-balance text-xs leading-tight font-bold text-ink-soft">{p.lesson.title}</span>
                       <span className="mt-0.5 block text-sm font-black uppercase tracking-[0.08em] text-brand-pine">Empezar</span>
                     </button>
                   </>

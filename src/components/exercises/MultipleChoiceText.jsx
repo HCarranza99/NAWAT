@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { CheckCircle2, Volume2, XCircle } from 'lucide-react'
 
 import { useTextToSpeech, isTtsSafe } from '../../hooks/useTextToSpeech'
+import AveEnElHueco from '../ui/AveEnElHueco'
 import AudioPendingButton from '../ui/AudioPendingButton'
 import WordHint from '../ui/WordHint'
 
 const optionBase =
-  'option-3d group min-h-[74px] px-4 py-4 text-sm leading-snug'
+  'option-3d group min-h-[68px] px-4 py-3 text-base leading-snug'
 
 export default function MultipleChoiceText({ item, onCorrect, onWrong }) {
   const [selected, setSelected] = useState(null)
@@ -41,7 +42,9 @@ export default function MultipleChoiceText({ item, onCorrect, onWrong }) {
     <div className="flex flex-1 flex-col">
       <p className="exercise-instruction">{item.instruction || '¿Qué significa en español?'}</p>
 
-      <section className="my-6 rounded-lg border border-hairline bg-white p-5 text-center shadow-[0_12px_32px_rgba(37,48,42,0.06)]">
+      <AveEnElHueco />
+
+      <section className="mb-5 mt-4 rounded-lg border border-hairline bg-white p-5 text-center shadow-[0_12px_32px_rgba(37,48,42,0.06)]">
         <div className="word-with-speaker">
           <h2 className="word-nahuat text-ink">
             <WordHint word={item.nahuat_word} translation={item.spanish_translation} />

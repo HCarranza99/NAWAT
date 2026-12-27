@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { Award, BookOpen, Heart, Sparkles, X } from 'lucide-react'
+import { BookOpen, Sparkles, X } from 'lucide-react'
 import FocoTutorial from './FocoTutorial'
 import LivesBar from './LivesBar'
 import TorogozAnimado from './TorogozAnimado'
@@ -16,36 +16,18 @@ export default function MascotTutorial({ onClose }) {
       // diccionario: cero coincidencias. «Padiush» sí (p.160), y agradecerle a
       // alguien que llegó dice lo mismo con una palabra que sí se usa.
       title: '¡Padiush! (¡Gracias por venir!)',
-      text: 'Soy tu guía en este hermoso viaje de aprendizaje. Juntos rescataremos y mantendremos viva la lengua Náhuat de nuestros ancestros en El Salvador.',
+      text: 'Soy tu guía. Vamos a aprender náhuat, la lengua de nuestros ancestros en El Salvador, con una lección al día.',
       gesto: 'saludar',
       emotion: 'greeting',
       icon: Sparkles,
       iconColor: 'text-brand-gold',
     },
     {
-      title: 'Tus Vidas y Práctica',
-      text: `Comienzas con ${GAME_CONFIG.lives.max} vidas. Si te equivocas en un ejercicio, perderás una. ¡Pero no te preocupes! Si te quedas sin vidas, podrás tomar una Práctica Correctiva Rápida para recuperar vidas de inmediato sin esperar horas.`,
+      title: 'Tu primera lección',
+      text: `Toca Empezar. Tienes ${GAME_CONFIG.lives.max} vidas por lección; si se acaban, la intentas de nuevo al instante.`,
       // Las vidas son de cada lección y en el inicio no hay dónde señalarlas:
       // se muestran en la tarjeta, igual que se verán al jugar.
       vidas: true,
-      gesto: 'casi',
-      emotion: 'explaining',
-      icon: Heart,
-      iconColor: 'text-heart',
-    },
-    {
-      title: 'Nivel y Progreso',
-      text: 'Aquí verás tu nivel actual y tu XP (puntos de experiencia) acumulados. Responde correctamente para acumular XP y desbloquear insignias y estrellas de honor.',
-      objetivo: 'progreso',
-      borde: 'border-brand-gold',
-      gesto: 'celebrar',
-      emotion: 'achievement',
-      icon: Award,
-      iconColor: 'text-brand-gold',
-    },
-    {
-      title: 'Tu Próxima Lección',
-      text: '¡Esta es tu meta de hoy! Toca la lección activa para iniciar tu aprendizaje con flashcards, audios nativos y retos interactivos. ¡Disfruta el proceso!',
       objetivo: 'leccion',
       borde: 'border-brand-mint',
       gesto: 'feliz',
@@ -116,7 +98,7 @@ export default function MascotTutorial({ onClose }) {
             </div>
           )}
 
-          <p className="mt-3.5 text-center text-sm font-semibold leading-relaxed text-[#5f6b63] min-h-[72px]">
+          <p className="mt-3.5 text-center text-sm font-semibold leading-relaxed text-[#5f6b63]">
             {currentStep.text}
           </p>
         </div>

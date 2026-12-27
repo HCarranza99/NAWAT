@@ -11,7 +11,7 @@
  * cuando se vuelva a encender.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 
 const invoke = vi.fn()
@@ -47,9 +47,8 @@ describe('tutor apagado', () => {
       </MemoryRouter>,
     )
 
-    // Pasa la introducción: el botón del tutor vive en la barra de los ejercicios.
-    fireEvent.click(await screen.findByText('Empezar lección'))
-    // La lección sí arrancó: está el botón para salir de ella.
+    // La primera lección entra directo a los ejercicios, en cuya barra vive el
+    // botón del tutor. Sí arrancó: está el botón para salir de ella.
     expect(await screen.findByLabelText('Salir de la lección')).toBeInTheDocument()
     expect(screen.queryByLabelText('Abrir el tutor')).not.toBeInTheDocument()
     expect(screen.queryByText('Tutor Nawat')).not.toBeInTheDocument()

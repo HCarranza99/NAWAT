@@ -1,5 +1,7 @@
 import { Lightbulb } from 'lucide-react'
 
+import AveEnElHueco from '../ui/AveEnElHueco'
+
 /**
  * La nota teórica va DESPUÉS del diálogo y del vocabulario, nunca antes.
  *
@@ -14,7 +16,7 @@ export default function NoteCard({ item, onContinue }) {
   const { title, body, examples = [], kicker = 'Ahora sí, ¿qué pasó ahí?' } = item
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">
         {kicker}
       </p>
@@ -25,7 +27,7 @@ export default function NoteCard({ item, onContinue }) {
           {title}
         </h3>
         {body.split('\n\n').map((parrafo, i) => (
-          <p key={i} className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#5c4a20]">
+          <p key={i} className="mt-3 whitespace-pre-line text-base leading-relaxed text-[#5c4a20]">
             {parrafo}
           </p>
         ))}
@@ -47,9 +49,11 @@ export default function NoteCard({ item, onContinue }) {
         </div>
       )}
 
+      <AveEnElHueco />
+
       <button
         onClick={onContinue}
-        className="btn-3d btn-3d-primary"
+        className="btn-3d btn-3d-primary shrink-0"
       >
         Entendido
       </button>

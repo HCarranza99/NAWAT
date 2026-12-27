@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 
+import AveEnElHueco from '../ui/AveEnElHueco'
+
 function shuffle(arr) {
   return [...arr].sort(() => Math.random() - 0.5)
 }
 
 const matchBase =
-  'option-3d min-h-[56px] rounded-xl px-3 py-3 text-center text-sm leading-snug'
+  'option-3d rounded-xl px-3 py-3 text-center leading-snug'
 
 export default function Matching({ item, onComplete }) {
   const [nahuatWords] = useState(() => shuffle(item.pairs.map((pair) => pair.nahuat)))
@@ -75,6 +77,9 @@ export default function Matching({ item, onComplete }) {
     return ''
   }
 
+  // Con pocos pares sobra alto: fichas más grandes, más fáciles de tocar.
+  const talla = item.pairs.length <= 4 ? 'min-h-[72px] text-base' : 'min-h-[56px] text-sm'
+
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div>
@@ -88,7 +93,7 @@ export default function Matching({ item, onComplete }) {
           {nahuatWords.map((word) => (
             <button
               key={word}
-              className={`${matchBase} ${tone(
+              className={`${matchBase} ${talla} ${tone(
                 selNahuat === word,
                 isMatchedNahuat(word),
                 wrongFlash && selNahuat === word,
@@ -105,7 +110,7 @@ export default function Matching({ item, onComplete }) {
           {spanishWords.map((word) => (
             <button
               key={word}
-              className={`${matchBase} ${tone(
+              className={`${matchBase} ${talla} ${tone(
                 selSpanish === word,
                 isMatchedSpanish(word),
                 wrongFlash && selSpanish === word,
@@ -119,7 +124,9 @@ export default function Matching({ item, onComplete }) {
         </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-between rounded-lg border border-hairline bg-white px-4 py-3 shadow-sm">
+      <AveEnElHueco />
+
+      <div className="flex shrink-0 items-center justify-between rounded-lg border border-hairline bg-white px-4 py-3 shadow-sm">
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-5 w-5 text-brand-pine" />
           <p className="text-sm font-black text-ink">{matched.length}/{item.pairs.length} pares encontrados</p>

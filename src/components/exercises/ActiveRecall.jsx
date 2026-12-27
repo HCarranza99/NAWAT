@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { motion } from 'motion/react'
 import { CheckCircle2, HelpCircle, Volume2, XCircle } from 'lucide-react'
 import { useTextToSpeech, isTtsSafe } from '../../hooks/useTextToSpeech'
+import AveEnElHueco from '../ui/AveEnElHueco'
 import AudioPendingButton from '../ui/AudioPendingButton'
 
 function normalizeText(str = '') {
@@ -155,8 +156,10 @@ export default function ActiveRecall({ item, onCorrect, onWrong }) {
         </motion.div>
       )}
 
+      <AveEnElHueco />
+
       <button
-        className="btn-3d btn-3d-primary mt-auto"
+        className="btn-3d btn-3d-primary shrink-0"
         onClick={handleVerify}
         disabled={!value.trim() || verified}
       >

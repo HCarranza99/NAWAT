@@ -4,9 +4,11 @@
  */
 import { fireEvent, render, screen } from '@testing-library/react'
 import App from '../App'
+import CurriculumLessonScreen from '../screens/CurriculumLessonScreen'
+import ResultScreen from '../screens/ResultScreen'
 import TarjetaRetos from '../components/mapa/TarjetaRetos'
 import MapaModulo from '../components/mapa/MapaModulo'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import useGameStore, { PHASES } from '../store/useGameStore'
 
 describe('Pestañas que abren desde arriba', () => {
@@ -67,5 +69,37 @@ describe('Retos en una línea', () => {
     expect(screen.getByText(/el lunes/)).toBeInTheDocument()
     fireEvent.click(linea)
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+  })
+})
+
+describe('Entrada y salida de una lección', () => {
+  const abrir = (sectionProgress) => {
+    useGameStore.setState({ sectionProgress })
+    render(
+      <MemoryRouter initialEntries={['/curriculo/m0-l1']}>
+        <Routes><Route path="/curriculo/:lessonId" element={<CurriculumLessonScreen />} /></Routes>
+      </MemoryRouter>,
+    )
+  }
+
+  it('la primera de todas entra directo al ejercicio', () => {
+    abrir({})
+    expect(screen.queryByText('Empezar lección')).toBeNull()
+    expect(screen.getByLabelText('Salir de la lección')).toBeInTheDocument()
+  })
+
+  it('las siguientes conservan la pantalla previa', () => {
+    abrir({ m0: { lessonsCompleted: { otra: { completed: true } } } })
+    expect(screen.getByText('Empezar lección')).toBeInTheDocument()
+  })
+
+  it('al reprobar, el botón principal es intentar de nuevo', () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/result', state: { lessonTitle: 'L', score: 0.2, xpEarned: 0, retryTo: '/x' } }]}>
+        <ResultScreen />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('button', { name: 'Intentar de nuevo' })).toHaveClass('btn-3d-primary')
+    expect(screen.getByRole('button', { name: 'Volver al inicio' })).not.toHaveClass('btn-3d-primary')
   })
 })

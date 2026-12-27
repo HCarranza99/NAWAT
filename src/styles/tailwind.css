@@ -590,6 +590,18 @@
    Fase 3 — Primitivas compartidas entre los 4 ejercicios.
    ───────────────────────────────────────────────────────────── */
 @layer components {
+  /* Hueco libre de un ejercicio (AveEnElHueco): el torogoz solo si cabe. */
+  .hueco-ave {
+    container-type: size;
+    position: relative;
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+  .hueco-ave-dentro { display: none; }
+  @container (min-height: 124px) {
+    .hueco-ave-dentro { position: absolute; inset: auto 0 0; display: flex; justify-content: center; }
+  }
+
   .exercise-instruction {
     @apply text-[0.72rem] font-black uppercase tracking-[0.16em] text-[#6d756e];
   }

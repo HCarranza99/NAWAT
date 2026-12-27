@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { HelpCircle } from 'lucide-react'
 
+import AveEnElHueco from '../ui/AveEnElHueco'
+
 function shuffle(arr) {
   return [...arr].sort(() => Math.random() - 0.5)
 }
@@ -121,8 +123,10 @@ export default function BuildSentence({ item, hints = {}, onCorrect, onWrong }) 
         </div>
       </div>
 
+      <AveEnElHueco />
+
       <button
-        className="btn-3d btn-3d-primary mt-auto"
+        className="btn-3d btn-3d-primary shrink-0"
         onClick={verify}
         disabled={sentence.length === 0 || verified}
       >

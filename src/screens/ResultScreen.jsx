@@ -201,9 +201,9 @@ export default function ResultScreen() {
           })}
         </div>
 
-        <span className="inline-flex max-w-full items-center gap-2 rounded-md border border-hairline bg-white px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-ink-muted shadow-sm">
-          <Medal className="h-4 w-4 text-brand-pine" />
-          <span className="truncate">{lessonTitle}</span>
+        <span className="inline-flex max-w-full items-center gap-2 rounded-md border border-hairline bg-white px-3 py-2 text-xs font-black uppercase tracking-[0.06em] text-ink-muted shadow-sm">
+          <Medal className="h-4 w-4 shrink-0 text-brand-pine" />
+          <span className="text-balance">{lessonTitle}</span>
         </span>
 
         <div>
@@ -283,7 +283,7 @@ export default function ResultScreen() {
                   <span className="block text-2xs font-black uppercase tracking-[0.12em] text-brand-pine">
                     {r.semanal ? 'Reto de la semana' : r.id === 'bono' ? 'Bono del día' : 'Reto de hoy'}
                   </span>
-                  <span className="block truncate text-sm font-black text-ink">{r.texto}</span>
+                  <span className="block text-sm font-black leading-tight text-ink">{r.texto}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 rounded-full bg-gold-wash px-2.5 py-1 text-sm font-black text-gold-ink">
                   <Bean className="h-4 w-4 text-ember" /> +{r.premio}
@@ -309,17 +309,23 @@ export default function ResultScreen() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: d(2.7), duration: 0.35 }}
       >
-        {!passed && (
+        {!passed ? (
+          <>
           <button
-            className="btn-3d btn-3d-soft"
+            className="btn-3d btn-3d-primary"
             onClick={() => navigate(review ? '/review' : retryTo || '/')}
           >
             <RotateCcw className="h-5 w-5" />
             Intentar de nuevo
           </button>
-        )}
-
-        {passed && nextLesson ? (
+          <button
+            className="w-full py-2 text-sm font-bold text-ink-muted transition active:scale-[0.99]"
+            onClick={() => salir('/')}
+          >
+            Volver al inicio
+          </button>
+          </>
+        ) : nextLesson ? (
           <>
             <button
               className="btn-3d btn-3d-primary"

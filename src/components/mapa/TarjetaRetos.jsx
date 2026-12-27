@@ -106,7 +106,7 @@ export default function TarjetaRetos() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <p className={`truncate text-sm font-bold ${r.hecho ? 'text-ink-muted line-through' : 'text-ink'}`}>{r.texto}</p>
+                      <p className={`text-sm font-bold leading-tight ${r.hecho ? 'text-ink-muted line-through' : 'text-ink'}`}>{r.texto}</p>
                       <span className="shrink-0 text-2xs font-black tabular-nums text-ink-muted">{r.avance}/{r.meta}</span>
                     </div>
                     <div className="mt-1 h-2 overflow-hidden rounded-full bg-track">

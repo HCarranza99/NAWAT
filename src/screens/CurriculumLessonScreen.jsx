@@ -1,9 +1,10 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import LessonRunner from '../components/ui/LessonRunner'
 import useGameStore from '../store/useGameStore'
 import { getLesson, toRunnerItems } from '../data/curriculum'
+import { isLessonUnverified } from '../lib/verification'
 import { buildResultState } from '../lib/resultState'
 import { findNextLesson } from '../lib/lessonPath'
 import { useSections } from '../hooks/useSections'
@@ -46,6 +47,12 @@ export default function CurriculumLessonScreen() {
     [lesson, items],
   )
 
+  // La primera vez de todas se entra directo a jugar: el tutorial del inicio ya
+  // dijo lo que diría la pantalla previa. Se mira una sola vez, al entrar.
+  const [primeraVez] = useState(() => !Object.values(sectionProgress || {}).some(
+    (s) => Object.values(s?.lessonsCompleted || {}).some((l) => l?.completed),
+  ))
+
   if (!lesson) {
     return (
       <div className="flex h-[100dvh] flex-col items-center justify-center gap-4 bg-surface-cream px-6 text-center">
@@ -64,6 +71,8 @@ export default function CurriculumLessonScreen() {
     <LessonRunner
       lesson={lessonParaRunner}
       orderedItems={items}
+      // Lo que falta validar se avisa en la pantalla previa: esa no se salta.
+      sinIntro={primeraVez && !isLessonUnverified(lessonParaRunner)}
       /**
        * Abre el intento en `lesson_attempts`. El runner guarda el id que esto
        * devuelve y se lo pasa de vuelta a `onComplete`, y de paso se lo cuelga

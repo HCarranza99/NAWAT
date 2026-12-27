@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo, useEffect } from 'react'
+import { useState, useRef, useMemo, useEffect, useLayoutEffect } from 'react'
 import { ArrowRight, BookOpen, Crown, Flame, Heart, RotateCcw, Sparkles, X } from 'lucide-react'
 
 import { GAME_CONFIG } from '../../data/gameConfig'
@@ -52,6 +52,7 @@ export default function LessonRunner({
   isBoss = false,
   sectionWords = [],
   orderedItems = null,
+  sinIntro = false,
   onStart = async () => null,
   onComplete = () => {},
   onExit = () => {},
@@ -62,7 +63,7 @@ export default function LessonRunner({
   // No tocan el estado global; al agotarse, el intento termina y se reintenta.
   const [lives, setLives] = useState(GAME_CONFIG.lives.max)
 
-  const [phase, setPhase] = useState('intro')
+  const [phase, setPhase] = useState(sinIntro ? 'playing' : 'intro')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [score, setScore] = useState({ correct: 0, xp: 0 })
   const [feedback, setFeedback] = useState(null)
@@ -89,6 +90,18 @@ export default function LessonRunner({
     })
   }, [])
 
+  // El panel de respuesta sale sobre la parte de abajo, donde están las
+  // opciones: se le hace lugar para que se siga viendo cuál era la correcta.
+  const panelRef = useRef(null)
+  const mainRef = useRef(null)
+  useLayoutEffect(() => {
+    const main = mainRef.current
+    if (!main || !feedback) return undefined
+    main.style.paddingBottom = `${(panelRef.current?.offsetHeight ?? 0) + 8}px`
+    main.scrollTop = main.scrollHeight
+    return () => { main.style.paddingBottom = '' }
+  }, [feedback])
+
   // Para los retos: mejor seguidilla del intento y palabras acertadas (el repaso
   // da XP solo por las que tocaba repasar).
   const mejorSeguidillaRef = useRef(0)
@@ -100,6 +113,16 @@ export default function LessonRunner({
 
   // Secuencia de ejercicios generada POR INTENTO (semilla nueva en cada montaje):
   // distinta mezcla de tipos y distinto orden cada vez que se repite la lección.
+  // Sin la pantalla previa (primera lección de todas), el intento se abre solo.
+  const abiertoRef = useRef(false)
+  useEffect(() => {
+    if (!sinIntro || abiertoRef.current) return
+    abiertoRef.current = true
+    lessonStartRef.current = Date.now()
+    exerciseStartRef.current = Date.now()
+    onStart().then((id) => { attemptIdRef.current = id })
+  }, [sinIntro, onStart])
+
   const [seed] = useState(() => (Date.now() >>> 0) ^ Math.floor(Math.random() * 0xffffffff))
   const exercises = useMemo(() => {
     // Currículo v2: el orden ES el contenido (diálogo → vocabulario → nota →
@@ -239,9 +262,9 @@ export default function LessonRunner({
                     <div className="space-y-2">
                       {previewWords.map((word) => (
                         <div key={`${word.nahuat_word}-${word.spanish_translation}`} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-md bg-white px-3 py-2 text-sm shadow-sm">
-                          <span className="truncate font-black text-ink">{word.nahuat_word}</span>
+                          <span className="font-black text-ink">{word.nahuat_word}</span>
                           <ArrowRight className="h-4 w-4 text-ink-faint" />
-                          <span className="truncate text-right font-semibold text-ink-muted">{word.spanish_translation}</span>
+                          <span className="text-right font-semibold text-ink-muted">{word.spanish_translation}</span>
                         </div>
                       ))}
                     </div>
@@ -477,12 +500,13 @@ export default function LessonRunner({
         </div>
       )}
 
-      <main key={`${retryMode ? 'retry' : 'main'}-${currentIndex}`} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4">
+      <main key={`${retryMode ? 'retry' : 'main'}-${currentIndex}`} ref={mainRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4">
         {renderExercise()}
       </main>
 
       {feedback && (
         <FeedbackModal
+          panelRef={panelRef}
           type={feedback}
           correctAnswer={correctAnswerFor(current)}
           onContinue={handleContinue}

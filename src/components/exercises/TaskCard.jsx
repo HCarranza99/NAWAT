@@ -1,5 +1,7 @@
 import { Footprints } from 'lucide-react'
 
+import AveEnElHueco from '../ui/AveEnElHueco'
+
 /**
  * La tarea cierra la lección y saca la lengua de la pantalla.
  *
@@ -9,7 +11,7 @@ import { Footprints } from 'lucide-react'
  */
 export default function TaskCard({ item, onContinue }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       <p className="text-2xs font-black uppercase tracking-[0.14em] text-ink-muted">
         Antes de cerrar
       </p>
@@ -19,16 +21,18 @@ export default function TaskCard({ item, onContinue }) {
           <Footprints className="h-4 w-4" />
           Tu tarea
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-brand-forest-2">{item.body}</p>
+        <p className="mt-2.5 text-base leading-relaxed text-brand-forest-2">{item.body}</p>
       </div>
 
       <p className="px-1 text-xs leading-relaxed text-ink-muted">
         Nadie la va a revisar. La lengua se sostiene por quien la usa, no por quien la aprueba.
       </p>
 
+      <AveEnElHueco gesto="saludar" />
+
       <button
         onClick={onContinue}
-        className="btn-3d btn-3d-primary"
+        className="btn-3d btn-3d-primary shrink-0"
       >
         Terminar la lección
       </button>

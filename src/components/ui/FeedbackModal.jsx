@@ -28,6 +28,7 @@ function ExampleUsage({ sentence, translation }) {
 
 export default function FeedbackModal({
   type,
+  panelRef,
   correctAnswer,
   onContinue,
   noLives = false,
@@ -81,7 +82,7 @@ export default function FeedbackModal({
   const Icon = tone.icon
 
   return (
-    <div className="fixed bottom-0 left-1/2 z-50 w-full max-w-[480px] -translate-x-1/2 px-4 pb-4">
+    <div ref={panelRef} className="fixed bottom-0 left-1/2 z-50 w-full max-w-[480px] -translate-x-1/2 px-4 pb-4">
       <div className={`animate-feedback-slide-up rounded-2xl border p-4 shadow-[0_-2px_0_rgba(255,255,255,0.6)_inset,0_24px_60px_rgba(37,48,42,0.28)] ${tone.panel}`}>
         <div className="flex items-start gap-3">
           <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tone.iconWrap}`}>
