@@ -73,7 +73,7 @@ export default function RegistrationScreen() {
         </p>
         <button
           type="button"
-          className="py-1 text-[0.88rem] font-bold text-primary underline"
+          className="py-1 text-sm font-bold text-primary underline"
           onClick={() => setShowLogin(true)}
         >
           ¿Ya tienes cuenta? Iniciar sesión
@@ -89,7 +89,7 @@ export default function RegistrationScreen() {
                sigue contando como usuario en la telemetría. */
             <button
               type="button"
-              className="py-2 text-[0.85rem] font-semibold text-muted-foreground underline"
+              className="py-2 text-sm font-semibold text-muted-foreground underline"
               onClick={() => cerrarRegistro(skipRegistration)}
             >
               Prefiero no decirlo

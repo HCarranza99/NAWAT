@@ -53,27 +53,27 @@ export default function LightningRound({ item, onComplete }) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-center gap-2">
-        <Zap className="h-5 w-5 text-[#f4a261]" />
-        <p className="text-sm font-black uppercase tracking-[0.12em] text-[#c77918]">Ronda relámpago</p>
-        <span className="ml-auto text-sm font-black tabular-nums text-[#17211d]">{timeLeft}s</span>
+        <Zap className="h-5 w-5 text-brand-gold" />
+        <p className="text-sm font-black uppercase tracking-[0.12em] text-ember">Ronda relámpago</p>
+        <span className="ml-auto text-sm font-black tabular-nums text-ink">{timeLeft}s</span>
       </div>
 
       {/* Barra de tiempo */}
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#eef0ea]">
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted-wash">
         <div
-          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${pct < 25 ? 'bg-[#e63946]' : 'bg-[#f4a261]'}`}
+          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${pct < 25 ? 'bg-wrong' : 'bg-brand-gold'}`}
           style={{ width: `${pct}%` }}
         />
       </div>
 
-      <p className="mt-3 text-[0.7rem] font-black uppercase tracking-[0.12em] text-[#6d756e]">
+      <p className="mt-3 text-label font-black uppercase tracking-[0.12em] text-ink-muted">
         {index + 1}/{total} · {correctCount} ✓
       </p>
 
       <section className={`my-4 rounded-lg border bg-white p-6 text-center shadow-sm transition ${
-        flash === 'right' ? 'border-[#52b788] bg-[#f0fbf4]' : flash === 'wrong' ? 'border-[#e63946] bg-[#fff0f1]' : 'border-[#e3ded2]'
+        flash === 'right' ? 'border-correct bg-correct-wash' : flash === 'wrong' ? 'border-wrong bg-wrong-wash' : 'border-hairline'
       }`}>
-        <h2 className="word-nahuat text-[#17211d]">{q.nahuat_word}</h2>
+        <h2 className="word-nahuat text-ink">{q.nahuat_word}</h2>
         {q.pronunciation && <span className="word-pronunciation">/{q.pronunciation}/</span>}
       </section>
 
@@ -83,13 +83,13 @@ export default function LightningRound({ item, onComplete }) {
             key={option.id}
             onClick={() => answer(option)}
             disabled={!!flash}
-            className="min-h-[60px] rounded-lg border border-[#e3ded2] bg-white px-4 py-3 text-left text-sm font-black text-[#17211d] shadow-sm transition hover:border-[#1f7a57]/35 hover:bg-[#fbfaf7] active:scale-[0.99] disabled:opacity-70"
+            className="option-3d min-h-[60px] px-4 py-3 text-sm disabled:opacity-70"
           >
             {option.text}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-center text-xs font-medium text-[#9aa39c]">Responde rápido — no cuesta vidas</p>
+      <p className="mt-3 text-center text-xs font-medium text-ink-faint">Responde rápido — no cuesta vidas</p>
     </div>
   )
 }

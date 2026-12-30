@@ -14,18 +14,18 @@ export default function ThanksScreen() {
   const navigate = useNavigate()
 
   return (
-    <div className="screen items-center justify-center gap-5 bg-[#f7f5ef] px-8 pb-28 text-center lg:mx-auto lg:w-full lg:max-w-[560px] lg:pb-12">
+    <div className="screen items-center justify-center gap-5 bg-surface-cream px-8 pb-28 text-center lg:mx-auto lg:w-full lg:max-w-[560px] lg:pb-12">
       <Torogoz emotion="celebrate" size={150} />
 
       <div>
-        <p className="flex items-center justify-center gap-1.5 text-[0.68rem] font-black uppercase tracking-[0.18em] text-[#1f7a57]">
+        <p className="flex items-center justify-center gap-1.5 text-label font-black uppercase tracking-[0.18em] text-brand-pine">
           <Heart className="h-3.5 w-3.5 fill-current" />
           Padiush
         </p>
-        <h1 className="mt-2 text-[1.9rem] font-black leading-tight tracking-tight text-[#17211d]">
+        <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-ink">
           ¡Gracias por tu apoyo!
         </h1>
-        <p className="mt-3 text-sm font-medium leading-relaxed text-[#6d756e]">
+        <p className="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
           Tu donación ayuda a mantener Aprende Nawat gratis y a seguir ampliando el
           contenido. PayPal te envía el comprobante por correo.
         </p>

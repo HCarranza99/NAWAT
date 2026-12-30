@@ -34,9 +34,9 @@ export default function DonateScreen() {
 
   if (!DONATION_ENABLED) {
     return (
-      <div className="screen items-center justify-center gap-4 bg-[#f7f5ef] px-8 text-center">
-        <h1 className="text-2xl font-black text-[#17211d]">Donaciones no disponibles</h1>
-        <p className="max-w-[320px] text-sm font-medium leading-snug text-[#6d756e]">
+      <div className="screen items-center justify-center gap-4 bg-surface-cream px-8 text-center">
+        <h1 className="text-2xl font-black text-ink">Donaciones no disponibles</h1>
+        <p className="max-w-[320px] text-sm font-medium leading-snug text-ink-muted">
           Todavía no hay una cuenta de donación configurada.
         </p>
         <button className="btn-3d btn-3d-primary mt-2" onClick={() => navigate('/')}>
@@ -47,12 +47,12 @@ export default function DonateScreen() {
   }
 
   return (
-    <div className="screen bg-[#f7f5ef] pb-28 lg:pb-12">
+    <div className="screen bg-surface-cream pb-28 lg:pb-12">
       {/* ── Cabecera ── */}
       <header className="brand-header px-5 pb-16 pt-5 lg:hidden">
         <button
           onClick={() => navigate(-1)}
-          className="relative z-10 flex items-center gap-1.5 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-white/70"
+          className="relative z-10 flex items-center gap-1.5 text-label font-extrabold uppercase tracking-[0.14em] text-white/70"
           aria-label="Volver"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -61,12 +61,12 @@ export default function DonateScreen() {
 
         <div className="relative z-10 mt-4 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#9ddfc6]">
+            <p className="flex items-center gap-1.5 text-label font-bold uppercase tracking-[0.18em] text-brand-mint">
               <Heart className="h-3.5 w-3.5" />
               Apoya el proyecto
             </p>
-            <h1 className="mt-1.5 text-[1.9rem] font-black leading-[1.05] tracking-tight">
-              Ayuda a que el náhuat <span className="text-[#9ddfc6]">siga vivo</span>
+            <h1 className="mt-1.5 text-3xl font-black leading-[1.05] tracking-tight">
+              Ayuda a que el náhuat <span className="text-brand-mint">siga vivo</span>
             </h1>
           </div>
           <div className="-mb-16 shrink-0 drop-shadow-[0_12px_22px_rgba(0,0,0,0.3)]">
@@ -80,30 +80,30 @@ export default function DonateScreen() {
         <div className="hidden lg:mb-2 lg:flex lg:items-center lg:gap-4">
           <TorogozBadge size={56} />
           <div>
-            <p className="text-[0.66rem] font-black uppercase tracking-[0.2em] text-[#6d756e]">Apoya el proyecto</p>
-            <h1 className="mt-1 text-3xl font-black tracking-tight text-[#17211d]">
+            <p className="text-label font-black uppercase tracking-[0.2em] text-ink-muted">Apoya el proyecto</p>
+            <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">
               Ayuda a que el náhuat siga vivo
             </h1>
           </div>
         </div>
 
-        <p className="text-[0.95rem] font-medium leading-relaxed text-[#3d4a44]">
+        <p className="text-base font-medium leading-relaxed text-ink-soft">
           Aprende Nawat es gratis y sin anuncios. Si te sirve, una donación ayuda a
           sostenerla y a seguir ampliando el contenido. Cualquier monto suma.
         </p>
 
         {/* ── En qué se usa ── */}
         <section className="surface-card p-4">
-          <h2 className="text-sm font-black uppercase tracking-[0.12em] text-[#17211d]">
+          <h2 className="text-sm font-black uppercase tracking-[0.12em] text-ink">
             En qué se usa
           </h2>
           <ul className="mt-3 space-y-2.5">
             {DONATION_USES.map((use) => (
               <li key={use} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef8f2] text-[#1f7a57]">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-pine-wash text-brand-pine">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} />
                 </span>
-                <span className="text-sm font-semibold leading-snug text-[#3d4a44]">{use}</span>
+                <span className="text-sm font-semibold leading-snug text-ink-soft">{use}</span>
               </li>
             ))}
           </ul>
@@ -111,23 +111,23 @@ export default function DonateScreen() {
 
         {/* ── Montos sugeridos ── */}
         <section className="surface-card p-4">
-          <h2 className="text-sm font-black uppercase tracking-[0.12em] text-[#17211d]">
+          <h2 className="text-sm font-black uppercase tracking-[0.12em] text-ink">
             Montos sugeridos
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {DONATION_AMOUNTS.map((amount) => (
               <span
                 key={amount}
-                className="rounded-xl border border-[#1f7a57]/20 bg-[#eef8f2] px-4 py-2.5 text-base font-black tabular-nums text-[#1f7a57]"
+                className="rounded-xl border border-brand-pine/20 bg-pine-wash px-4 py-2.5 text-base font-black tabular-nums text-brand-pine"
               >
                 ${amount}
               </span>
             ))}
-            <span className="rounded-xl border border-hairline bg-[#f7f5ef] px-4 py-2.5 text-base font-black text-[#6d756e]">
+            <span className="rounded-xl border border-hairline bg-surface-cream px-4 py-2.5 text-base font-black text-ink-muted">
               Otro
             </span>
           </div>
-          <p className="mt-3 text-[0.78rem] font-medium leading-snug text-[#6d756e]">
+          <p className="mt-3 text-xs font-medium leading-snug text-ink-muted">
             El monto lo elegís en PayPal, donde también podés cambiar a una donación
             mensual o anual.
           </p>
@@ -165,8 +165,8 @@ export default function DonateScreen() {
 function TrustLine({ icon: Icon, children }) {
   return (
     <li className="flex items-start gap-2.5">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" />
-      <span className="text-[0.82rem] font-semibold leading-snug text-[#6d756e]">{children}</span>
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" />
+      <span className="text-sm font-semibold leading-snug text-ink-muted">{children}</span>
     </li>
   )
 }

@@ -21,15 +21,15 @@ export default function PracticeScreen() {
         </div>
 
         <div className="bg-card border-[1.5px] border-border rounded-lg px-[18px] py-5 shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex flex-col gap-4">
-          <span className="text-[0.7rem] font-bold uppercase tracking-[0.8px] text-primary mb-0.5">
+          <span className="text-label font-bold uppercase tracking-[0.8px] text-primary mb-0.5">
             Ejemplo
           </span>
-          <h2 className="text-[1.1rem] font-bold text-foreground leading-[1.35] tracking-[-0.2px]">
+          <h2 className="text-base font-bold text-foreground leading-[1.35] tracking-[-0.2px]">
             {PRACTICE_ITEM.question_text}
           </h2>
           <LikertItem answer={answer} onChange={setAnswer} />
           {answered && (
-            <p className="text-[0.85rem] text-primary font-semibold text-center bg-secondary rounded-sm px-3 py-2.5 animate-practice-hint-fade">
+            <p className="text-sm text-primary font-semibold text-center bg-secondary rounded-sm px-3 py-2.5 animate-practice-hint-fade">
               ¡Listo! Así es como funciona la escala. Continúa cuando estés listo/a.
             </p>
           )}

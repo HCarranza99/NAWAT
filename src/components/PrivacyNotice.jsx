@@ -20,14 +20,14 @@ import { CLAUSULA_CORTA, SECCIONES } from '../data/privacidad'
  */
 export default function PrivacyNotice() {
   return (
-    <div className="rounded-2xl border border-hairline bg-[#f7f5ef] p-3.5">
-      <p className="flex items-start gap-2 text-[0.78rem] font-medium leading-snug text-[#3d4a44]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1f7a57]" aria-hidden="true" />
+    <div className="rounded-2xl border border-hairline bg-surface-cream p-3.5">
+      <p className="flex items-start gap-2 text-xs font-medium leading-snug text-ink-soft">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-pine" aria-hidden="true" />
         <span>{CLAUSULA_CORTA}</span>
       </p>
 
       <details className="group mt-2">
-        <summary className="flex cursor-pointer list-none items-center gap-1 text-[0.78rem] font-bold text-primary underline underline-offset-2 marker:content-none">
+        <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-bold text-primary underline underline-offset-2 marker:content-none">
           Leer el aviso completo
           <ChevronDown
             className="h-3.5 w-3.5 transition-transform group-open:rotate-180"
@@ -38,12 +38,12 @@ export default function PrivacyNotice() {
         <div className="mt-3 space-y-3 border-t border-hairline pt-3">
           {SECCIONES.map((seccion) => (
             <section key={seccion.id}>
-              <h3 className="text-[0.7rem] font-black uppercase tracking-[0.12em] text-[#17211d]">
+              <h3 className="text-label font-black uppercase tracking-[0.12em] text-ink">
                 {seccion.titulo}
               </h3>
               <div className="mt-1 space-y-1.5">
                 {seccion.parrafos.map((parrafo, i) => (
-                  <p key={i} className="text-[0.76rem] font-medium leading-snug text-[#6d756e]">
+                  <p key={i} className="text-xs font-medium leading-snug text-ink-muted">
                     {parrafo}
                   </p>
                 ))}

@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { BookOpen, Heart, Home, Layers3, Trophy, UserRound, Sparkles, Star } from 'lucide-react'
+import { BookOpen, Heart, Home, Trophy, UserRound, Sparkles, Star } from 'lucide-react'
 
 import useGameStore from '../../store/useGameStore'
 import TorogozBadge from './TorogozBadge'
@@ -8,7 +8,6 @@ import { DONATION_ENABLED } from '../../data/donation'
 
 const navItems = [
   { id: 'home', label: 'Inicio', icon: Home, path: '/' },
-  { id: 'sections', label: 'Módulos', icon: Layers3, path: '/sections' },
   { id: 'logros', label: 'Logros', icon: Trophy, path: '/logros' },
   { id: 'profile', label: 'Perfil', icon: UserRound, path: '/profile' },
 ]
@@ -35,7 +34,7 @@ export default function DesktopSidebar() {
       >
         <TorogozBadge size={50} />
         <div>
-          <p className="flex items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-[#9ddfc6]">
+          <p className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-[0.2em] text-brand-mint">
             <Sparkles className="h-3 w-3" />
             Aprende
           </p>
@@ -45,12 +44,12 @@ export default function DesktopSidebar() {
 
       {/* Tarjeta de usuario */}
       <div className="relative z-10 mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.07] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2fae7e] to-[#1f7a57] text-white shadow-[0_4px_12px_rgba(31,122,87,0.4)]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-pine-light to-brand-pine text-white shadow-[0_4px_12px_rgba(31,122,87,0.4)]">
           <UserRound className="h-5 w-5" strokeWidth={2.4} />
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-black leading-tight">Hola, {firstName}</p>
-          <p className="mt-0.5 text-[0.72rem] font-semibold text-[#9ddfc6]">¡Qué bueno verte!</p>
+          <p className="mt-0.5 text-label font-semibold text-brand-mint">¡Qué bueno verte!</p>
         </div>
       </div>
 
@@ -86,14 +85,14 @@ export default function DesktopSidebar() {
 
       {/* Tarjeta motivadora */}
       <div className="relative z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.07] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f7b076] to-[#f4a261] text-[#102f29] shadow-[0_6px_16px_rgba(244,162,97,0.4)]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-forest shadow-[0_6px_16px_rgba(244,162,97,0.4)]">
           <Star className="h-5 w-5 fill-current" />
         </span>
         <div className="min-w-0">
-          <p className="flex items-center gap-1 text-[0.82rem] font-black leading-tight">
-            ¡Sigue aprendiendo! <Sparkles className="h-3 w-3 text-[#9ddfc6]" />
+          <p className="flex items-center gap-1 text-sm font-black leading-tight">
+            ¡Sigue aprendiendo! <Sparkles className="h-3 w-3 text-brand-mint" />
           </p>
-          <p className="mt-1 text-[0.68rem] font-semibold leading-snug text-white/55">
+          <p className="mt-1 text-label font-semibold leading-snug text-white/55">
             Cada palabra te acerca a dominar el Náhuat.
           </p>
         </div>
@@ -103,7 +102,7 @@ export default function DesktopSidebar() {
       {DONATION_ENABLED && (
         <button
           onClick={() => navigate('/donar')}
-          className="relative z-10 mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#f4a261]/30 bg-[#f4a261]/12 px-4 py-3 text-[0.82rem] font-black text-[#f4a261] transition hover:bg-[#f4a261]/20 active:scale-[0.99]"
+          className="relative z-10 mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl border border-brand-gold/30 bg-brand-gold/12 px-4 py-3 text-sm font-black text-brand-gold transition hover:bg-brand-gold/20 active:scale-[0.99]"
         >
           <Heart className="h-4 w-4" />
           Apoya el proyecto
@@ -113,7 +112,7 @@ export default function DesktopSidebar() {
       {/* Créditos: enlace sobrio, sin fondo, para no competir con la donación */}
       <button
         onClick={() => navigate('/creditos')}
-        className="relative z-10 mt-2 flex w-full items-center justify-center gap-1.5 px-4 py-1.5 text-[0.72rem] font-bold text-white/45 transition hover:text-white/75"
+        className="relative z-10 mt-2 flex w-full items-center justify-center gap-1.5 px-4 py-1.5 text-label font-bold text-white/45 transition hover:text-white/75"
       >
         <BookOpen className="h-3.5 w-3.5" />
         Fuentes y créditos

@@ -214,6 +214,27 @@ describe('Matching', () => {
     expect(onComplete).toHaveBeenCalledTimes(1)
   })
 
+  it('calls onComplete only once even if the parent re-renders with a new callback', () => {
+    // La lección muestra el panel de acierto después de emparejar, lo que vuelve a
+    // pintar el ejercicio con otro onComplete. No debe festejar más de una vez.
+    const first = vi.fn()
+    const { rerender } = render(<Matching item={item} onComplete={first} />)
+    item.pairs.forEach((p) => {
+      fireEvent.click(screen.getByText(p.nahuat))
+      fireEvent.click(screen.getByText(p.spanish))
+    })
+    act(() => {
+      vi.advanceTimersByTime(600)
+    })
+    const second = vi.fn()
+    rerender(<Matching item={item} onComplete={second} />)
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(second).not.toHaveBeenCalled()
+  })
+
   it('does NOT call onComplete on a wrong pair', () => {
     const onComplete = vi.fn()
     render(<Matching item={item} onComplete={onComplete} />)

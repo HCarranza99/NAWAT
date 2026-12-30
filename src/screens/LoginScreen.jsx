@@ -13,6 +13,7 @@
  */
 import { useState } from 'react'
 import { signInWithEmail, signInWithGoogle } from '../services/auth'
+import Torogoz from '../components/ui/Torogoz'
 import useGameStore from '../store/useGameStore'
 
 export default function LoginScreen({ onBack, onSuccess, hint }) {
@@ -58,25 +59,25 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
 
   return (
     <div className="bg-background min-h-svh flex flex-col">
-      <div className="relative bg-gradient-to-br from-[#1f4f3b] via-primary to-[#3a8461] px-6 pt-12 pb-10 rounded-b-[32px]">
+      <div className="brand-header px-6 pb-8 pt-10">
         <button
-          className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 text-white text-[1.2rem] flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
+          className="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center backdrop-blur-md transition-colors hover:bg-white/25"
           onClick={onBack}
           aria-label="Volver"
         >
           ←
         </button>
-        <div className="flex flex-col items-center gap-2 text-center text-white">
-          <span className="text-5xl drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]">🌿</span>
-          <h1 className="text-[1.6rem] font-extrabold tracking-[-0.5px] mt-1">Bienvenido de nuevo</h1>
-          <p className="text-[0.9rem] opacity-85">Inicia sesión para continuar tu aprendizaje</p>
+        <div className="relative z-10 flex flex-col items-center gap-2 text-center text-white">
+          <Torogoz emotion="greeting" size={96} eager />
+          <h1 className="text-2xl font-extrabold tracking-[-0.5px] mt-1">Bienvenido de nuevo</h1>
+          <p className="text-sm opacity-85">Inicia sesión para continuar tu aprendizaje</p>
         </div>
       </div>
 
       <div className="flex-1 flex flex-col gap-4 px-5 pt-6 pb-8">
         {/* Google Button */}
         <button
-          className="flex items-center justify-center gap-2.5 w-full px-5 py-3.5 rounded-sm text-[0.95rem] font-semibold text-foreground bg-white border-[1.5px] border-border shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-all hover:enabled:bg-[#f8f8f8] hover:enabled:shadow-[0_4px_24px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="btn btn-secondary text-ink disabled:opacity-60 disabled:cursor-not-allowed"
           onClick={handleGoogleLogin}
           disabled={loadingGoogle || loading}
         >
@@ -91,13 +92,13 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
           {loadingGoogle ? 'Redirigiendo…' : 'Continuar con Google'}
         </button>
 
-        <div className="flex items-center gap-3 text-muted-foreground text-[0.82rem] before:content-[''] before:flex-1 before:h-px before:bg-border after:content-[''] after:flex-1 after:h-px after:bg-border">
+        <div className="flex items-center gap-3 text-muted-foreground text-sm before:content-[''] before:flex-1 before:h-px before:bg-border after:content-[''] after:flex-1 after:h-px after:bg-border">
           <span>o con tu correo</span>
         </div>
 
         <form className="flex flex-col gap-3.5" onSubmit={handleEmailLogin} noValidate>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.82rem] font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="login-email">
+            <label className="text-sm font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="login-email">
               Correo electrónico
             </label>
             <input
@@ -113,7 +114,7 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.82rem] font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="login-password">
+            <label className="text-sm font-semibold text-muted-foreground uppercase tracking-[0.5px]" htmlFor="login-password">
               Contraseña
             </label>
             <input
@@ -129,7 +130,7 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
           </div>
 
           {error && (
-            <p className="text-[0.85rem] text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5">
+            <p className="text-sm text-destructive font-semibold bg-nahuat-wrong-bg border border-destructive rounded-sm px-3.5 py-2.5">
               {error}
             </p>
           )}
@@ -144,7 +145,7 @@ export default function LoginScreen({ onBack, onSuccess, hint }) {
         </form>
 
         {hint && (
-          <p className="text-[0.82rem] text-muted-foreground text-center leading-[1.5] pt-2">
+          <p className="text-sm text-muted-foreground text-center leading-[1.5] pt-2">
             {hint}
           </p>
         )}

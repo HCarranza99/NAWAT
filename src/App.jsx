@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import useGameStore, { PHASES, DEMO_MODE } from './store/useGameStore'
 import ErrorBoundary from './components/ErrorBoundary'
 import ConsentScreen from './screens/ConsentScreen'
@@ -12,7 +12,6 @@ import AccountPromptScreen from './screens/AccountPromptScreen'
 import HomeScreen from './screens/HomeScreen'
 import ResultScreen from './screens/ResultScreen'
 import EntrySurveyScreen from './screens/EntrySurveyScreen'
-import SectionsScreen from './screens/SectionsScreen'
 import CurriculumLessonScreen from './screens/CurriculumLessonScreen'
 import ReviewScreen from './screens/ReviewScreen'
 import ProfileScreen from './screens/ProfileScreen'
@@ -203,14 +202,14 @@ export default function App() {
           lección aprobada (ver ResultScreen). */}
       <Route path="/encuesta" element={<EntrySurveyScreen />} />
       {/* La ruta de aprendizaje: los módulos del currículo v2 */}
-      <Route path="/sections" element={<SectionsScreen />} />
+      <Route path="/sections" element={<Navigate to="/" replace />} />
       <Route path="/curriculo/:lessonId" element={<CurriculumLessonScreen />} />
       {/* Las secciones 1–5 se jubilaron el 14-ago-2026, cuando el currículo v2
           quedó completo y validado por un hablante. Sus URLs se redirigen en vez
           de morir en un 404: pueden estar guardadas en marcadores o en la
           pantalla de inicio de un teléfono. */}
-      <Route path="/section/:sectionId/lesson/:lessonId" element={<Navigate to="/sections" replace />} />
-      <Route path="/section/:sectionId/boss" element={<Navigate to="/sections" replace />} />
+      <Route path="/section/:sectionId/lesson/:lessonId" element={<Navigate to="/" replace />} />
+      <Route path="/section/:sectionId/boss" element={<Navigate to="/" replace />} />
       <Route path="/review" element={<ReviewScreen />} />
       <Route path="/profile" element={<ProfileScreen />} />
       <Route path="/logros" element={<LogrosScreen />} />
@@ -293,12 +292,12 @@ export default function App() {
 function StudyThanksNotice({ onClose }) {
   return (
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm">
-      <div className="w-full max-w-[360px] rounded-[1.6rem] border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#52b788] to-[#1f7a57] text-white shadow-[0_10px_22px_rgba(31,122,87,0.3)]">
+      <div className="w-full max-w-[360px] rounded-2xl border border-hairline bg-white p-6 text-center shadow-[0_24px_60px_rgba(16,47,41,0.3)]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-correct to-brand-pine text-white shadow-[0_10px_22px_rgba(31,122,87,0.3)]">
           <span className="text-3xl">🌿</span>
         </div>
-        <h2 className="mt-4 text-xl font-black text-[#17211d]">¡Ya completaste el estudio!</h2>
-        <p className="mt-2 text-sm font-medium leading-snug text-[#6d756e]">
+        <h2 className="mt-4 text-xl font-black text-ink">¡Ya completaste el estudio!</h2>
+        <p className="mt-2 text-sm font-medium leading-snug text-ink-muted">
           Gracias por tu participación. Tus respuestas ya fueron registradas; no necesitas
           volver a contestar. Puedes seguir aprendiendo náhuat con total libertad.
         </p>
@@ -313,6 +312,10 @@ function StudyThanksNotice({ onClose }) {
   )
 }
 
+// Pestañas que se leen desde el encabezado. El inicio no va aquí: el camino se
+// ubica solo en la lección que toca.
+const ABREN_ARRIBA = ['/logros', '/profile']
+
 /* ── Marco responsivo: móvil (columna) vs escritorio (sidebar) ──── */
 function AppChrome({ children }) {
   const location = useLocation()
@@ -322,10 +325,21 @@ function AppChrome({ children }) {
 
   const showSidebar = isDesktop && !focused
 
+  // Sin esto heredan el desplazamiento del camino y se abren por la mitad. Al
+  // volver atrás (POP) no se toca: el navegador devuelve a donde se estaba.
+  const panelRef = useRef(null)
+  const tipoDeNavegacion = useNavigationType()
+  useLayoutEffect(() => {
+    if (tipoDeNavegacion === 'POP' || !ABREN_ARRIBA.includes(location.pathname)) return
+    ;(document.scrollingElement || document.documentElement).scrollTop = 0
+    if (panelRef.current) panelRef.current.scrollTop = 0 // en computadora se desplaza el panel
+  }, [location.pathname, tipoDeNavegacion])
+
   return (
     <div className="mx-auto flex w-full max-w-[480px] bg-surface-cream shadow-[0_0_60px_rgba(0,0,0,0.18)] lg:min-h-svh lg:max-w-[1440px] lg:shadow-[0_0_80px_rgba(0,0,0,0.4)]">
       {showSidebar && <DesktopSidebar />}
       <div
+        ref={panelRef}
         className={`min-w-0 flex-1 ${
           focused ? 'lg:min-h-svh' : 'lg:h-svh lg:overflow-y-auto'
         }`}
@@ -343,7 +357,7 @@ function DemoBanner() {
 
   return (
     <div className="fixed bottom-[76px] left-1/2 -translate-x-1/2 z-[200] pointer-events-none">
-      <div className="px-4 py-1 bg-[#F4A261] text-white text-[0.7rem] font-extrabold uppercase tracking-[1.5px] rounded-full shadow-lg pointer-events-auto">
+      <div className="px-4 py-1 bg-brand-gold text-white text-label font-extrabold uppercase tracking-[1.5px] rounded-full shadow-lg pointer-events-auto">
         MODO DEMO
       </div>
     </div>

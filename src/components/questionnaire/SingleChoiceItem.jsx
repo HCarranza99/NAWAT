@@ -5,7 +5,7 @@
  * answer = { valueText: option.value, valueOther?: customText } o null
  */
 const btnBase =
-  'px-4 py-3.5 rounded-sm text-[0.95rem] font-semibold border-2 text-left transition-all leading-[1.35] active:translate-y-0.5 active:shadow-none'
+  'px-4 py-3.5 rounded-sm text-base font-semibold border-2 text-left transition-all leading-[1.35] active:translate-y-0.5 active:shadow-none'
 
 export default function SingleChoiceItem({ item, answer, onChange }) {
   const selectedValue = answer?.valueText ?? null
