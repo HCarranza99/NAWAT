@@ -161,6 +161,9 @@ function gameStateToProfile(userId, state) {
     section_progress: state.sectionProgress ?? {},
     lesson_progress: state.lessonProgress ?? {},
     srs: state.srs ?? {},
+    // Cacao y retos. Si la columna todavía no existe, saveProgressToCloud
+    // reintenta sin ella (ver 20261230_recompensas.sql).
+    recompensas: state.recompensas ?? null,
     study_phase: state.studyPhase,
     consent_accepted_at: state.consentAcceptedAt ?? null,
     pretest_completed_at: state.pretestCompletedAt ?? null,
@@ -191,6 +194,9 @@ function profileToGameState(row) {
     sectionProgress: row.section_progress ?? {},
     lessonProgress: row.lesson_progress ?? {},
     srs: row.srs ?? {},
+    // undefined (no null) cuando la columna no existe: así la sincronización
+    // sabe que la nube no guarda cacao y no lo cuenta como diferencia.
+    recompensas: 'recompensas' in row ? row.recompensas : undefined,
     // Estudio cerrado: la nube nunca re-atasca a un usuario en una fase de
     // protocolo (ver STUDY_OPEN). Con el estudio abierto se respeta la fase guardada.
     studyPhase: STUDY_OPEN ? (row.study_phase ?? PHASES.CONSENT) : PHASES.FREE,
@@ -204,11 +210,21 @@ function profileToGameState(row) {
  * Silencioso: si falla, el progreso local sigue intacto.
  * @param {object} gameState - snapshot del useGameStore
  */
+function sinCampo(objeto, campo) {
+  const copia = { ...objeto }
+  delete copia[campo]
+  return copia
+}
+
+// Se aprende en el primer guardado: si la columna no existe, no se vuelve a mandar.
+let sinColumnaRecompensas = false
+
 export async function saveProgressToCloud(gameState) {
   try {
     const { data: { user }, error: userErr } = await supabase.auth.getUser()
     if (userErr || !user) return false
-    const profile = gameStateToProfile(user.id, gameState)
+    const completo = gameStateToProfile(user.id, gameState)
+    let profile = sinColumnaRecompensas ? sinCampo(completo, 'recompensas') : completo
     let result = await supabase
       .from('user_profiles')
       .upsert(profile, { onConflict: 'id' })
@@ -220,6 +236,16 @@ export async function saveProgressToCloud(gameState) {
       result = await supabase
         .from('user_profiles')
         .upsert({ ...profile, participant_id: null }, { onConflict: 'id' })
+    }
+
+    // Sin la columna `recompensas` (migración aún no aplicada), PostgREST
+    // responde PGRST204: se guarda el resto y el cacao sigue en el dispositivo.
+    if (result.error?.code === 'PGRST204' && /recompensas/.test(result.error.message || '')) {
+      sinColumnaRecompensas = true
+      profile = sinCampo(profile, 'recompensas')
+      result = await supabase
+        .from('user_profiles')
+        .upsert(profile, { onConflict: 'id' })
     }
 
     if (result.error) throw result.error

@@ -192,8 +192,9 @@ const useGameStore = create(
       sectionProgress: {},
       srs: {},
       onboardingSeen: false,
-      // Retos, cacao y tope diario de XP. Por ahora solo en este dispositivo:
-      // la columna en Supabase espera el sí de Hugo (ver lib/recompensas).
+      // Retos, cacao y tope diario de XP. Se sincronizan con la cuenta cuando
+      // existe la columna (supabase/migrations/20261230_recompensas.sql);
+      // sin ella se quedan en este dispositivo.
       recompensas: null,
 
       setParticipant: (id, fullName) => set({ participantId: id, participantName: fullName }),
